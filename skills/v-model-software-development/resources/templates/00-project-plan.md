@@ -1,11 +1,11 @@
-# Software Project Plan & Assurance Baseline (PSAC / SDP)
+# Software Project Plan & Baseline Configuration
 
 - **Project Name**: `<project-name>`
 - **Document Version**: `0.1.0`
 - **Baseline Tag**: `baseline-init-v0.1`
 - **Date**: `<YYYY-MM-DD>`
-- **Owner / Chief Engineer**: `<name>`
-- **Safety / Assurance Authority**: `<name>`
+- **Owner / Tech Lead**: `<name>`
+- **Safety / Assurance Authority** *(optional)*: `<name or N/A>`
 
 ---
 
@@ -16,18 +16,19 @@ and explicit in-scope vs. out-of-scope boundaries.
 
 ---
 
-## 2. Criticality Classification & Standards Tailoring
+## 2. Assurance Profile & Optional Standards Overlay
 
-- **Assigned Criticality**: `DAL A` | `DAL B` | `DAL C` | `DAL D` | `DAL E`
-- **Equivalent Classification**: `<NASA Class A–D / ECSS Cat A–D / N/A>`
-- **Applicable Standards**:
-  - [ ] RTCA DO-178C / EUROCAE ED-12C
+- **Assurance Profile**: `Standard` *(default)* | `High-Assurance` | `Aerospace Overlay`
+- **Coverage Target**: `<e.g., 100% requirement verification + >= 90% line/branch coverage>`
+- **Review Policy**: `<Peer review (Standard) | Independent review & verification (High-Assurance / DAL A–B)>`
+- **Criticality / DAL** *(optional — Aerospace Overlay only)*: `<N/A | DAL A–E | NASA Class A–D | ECSS Cat A–D>`
+- **Optional External Standards** *(check only if explicitly applicable)*:
+  - [ ] None — Standard V-Model (default)
+  - [ ] RTCA DO-178C / EUROCAE ED-12C (PSAC / SDP crosswalk)
   - [ ] SAE ARP4754A/B & ARP4761
   - [ ] NASA NPR 7150.2 / JPL Power of 10
   - [ ] ECSS-E-ST-40C
-  - [ ] Coding Standard: `<MISRA C:2023 / MISRA C++:2023 / JSF AV / Strict Rust / Custom>`
-- **Structural Coverage Target**: `<100% Statement + Decision + MC/DC + Data/Control Coupling>`
-- **Verification Independence**: `<Full Independence (DAL A/B) | Peer Review (DAL C–E)>`
+  - [ ] Coding Standard: `<Idiomatic project style | MISRA C/C++ | JSF AV | Custom>`
 
 ### Tailoring Deviations (if any)
 
@@ -48,7 +49,7 @@ and explicit in-scope vs. out-of-scope boundaries.
   1. Build with warnings-as-errors
   2. Static analysis & coding-standard checks
   3. Unit / Integration / System / Acceptance test suites + coverage threshold
-  4. `verify_traceability.py --root . --strict`
+  4. `verify_traceability.py --root . --strict` *(append `--safety-critical` for High-Assurance / Aerospace Overlay)*
 
 ---
 

@@ -32,8 +32,8 @@ flowchart LR
 
 ### ARCH-001: <Component Name>
 
-- **Traces-To**: HLR-001, SSR-001
-- **DAL**: `<A–E>`
+- **Traces-To**: HLR-001
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Partition / Execution Context**: `<Task/Core, Period, Priority>`
 - **Budgets**: `WCET <= <X> ms`, `RAM <= <Y> KiB`, `Stack <= <Z> KiB`
 - **Responsibilities**: `<Cohesive single-responsibility summary>`
@@ -77,16 +77,17 @@ flowchart LR
 ## 5. Derived Architectural Requirements (`DER-###`)
 
 > Every requirement introduced by the architecture that does not directly trace
-> to an `HLR`/`SYS-REQ` MUST be listed here with a Safety Impact Assessment.
+> to an `HLR`/`SYS-REQ` MUST be listed here with rationale. Add `Safety-Impact`
+> when using the `High-Assurance` or `Aerospace Overlay` profile.
 
 ### DER-001: <Derived Requirement Title>
 
 - **Traces-To**: ARCH-001, ADR-001
-- **Safety-Impact**: SIA-NONE | HAZ-001
-- **DAL**: `<A–E>`
+- **Safety-Impact** *(optional; required with `--safety-critical`)*: SIA-NONE | HAZ-001
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Verification-Method**: Test | Analysis | Inspection
 - **Statement**: The software shall `<derived architectural constraint>`.
-- **Safety-Rationale**: `<Proof that this introduces no new unmitigated hazard>`.
+- **Rationale**: `<Why this derived constraint is needed (and safety analysis if applicable)>`.
 
 ---
 
@@ -94,6 +95,6 @@ flowchart LR
 
 - [ ] 100% of `HLR-###` and `SSR-###` allocated to `ARCH-###`/`ICD-###`
 - [ ] All critical `RSK-###` technical risks retired via `SPIKE-###` or mitigated
-- [ ] All `DER-###` have documented Safety Impact Assessments
+- [ ] All `DER-###` documented with rationale *(and Safety Impact Assessments if applicable)*
 - [ ] WCET, RAM, and stack budgets fit within hardware envelope with margin
 - [ ] Approved by: `<Name / Role / Date>`

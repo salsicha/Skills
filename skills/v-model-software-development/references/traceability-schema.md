@@ -15,8 +15,8 @@ Never reuse retired IDs; mark deprecated items `DEPRECATED` with rationale.
 | :--- | :--- | :--- | :--- | :--- |
 | `SYS-REQ-###` | System Requirement | `01-conops-and-system-reqs.md` | Stakeholder / Mission | `HLR`, `SSR`, `AT` |
 | `HLR-###` | High-Level SW Requirement | `02-software-requirements-spec.md` | `SYS-REQ` | `ARCH`, `ICD`, `LLR`, `ST` |
-| `SSR-###` | Software Safety Requirement | `02-software-requirements-spec.md` | `SYS-REQ`, `HAZ` | `ARCH`, `LLR`, `ST` |
-| `HAZ-###` | System/SW Hazard | `03-derisk-and-hazard-plan.md` | System FHA | `SSR`, `HLR`, `ST`, `AT` |
+| `SSR-###` | Software Safety Requirement *(optional)* | `02-software-requirements-spec.md` | `SYS-REQ`, `HAZ` | `ARCH`, `LLR`, `ST` |
+| `HAZ-###` | System/SW Hazard *(optional)* | `03-derisk-and-hazard-plan.md` | Hazard Analysis | `SSR`, `HLR`, `ST`, `AT` |
 | `RSK-###` | Technical / Schedule Risk | `03-derisk-and-hazard-plan.md` | Project Scope | `SPIKE`, `ADR`, `TKT` |
 | `SPIKE-###` | De-Risk Spike / Prototype | `03-derisk-and-hazard-plan.md` | `RSK`, `ARCH` | `ADR`, `ARCH`, `LLR` |
 | `ARCH-###` | Architecture Component | `04-architecture-and-icd.md` | `HLR`, `SSR` | `LLR`, `DES`, `IT`, `SRC` |
@@ -27,7 +27,7 @@ Never reuse retired IDs; mark deprecated items `DEPRECATED` with rationale.
 | `TKT-###` | Issue Ticket / CR / PR | `tickets/TKT-###-*.md` | `HLR`, `SSR`, `ARCH`, `LLR`, `RSK`, `MS` | Commits, `SRC`, `VR` |
 | `LLR-###` | Low-Level SW Requirement | `07-detailed-design-spec.md` | `HLR`, `SSR`, `ARCH`, `ICD` | `DES`, `SRC`, `UT` |
 | `DES-###` | Detailed Design Unit | `07-detailed-design-spec.md` | `ARCH`, `LLR` | `SRC`, `UT` |
-| `DER-###` | Derived Requirement | `04-*` or `07-*` | `ARCH`, `DES`, `ADR` + Safety Impact (`HAZ-###` or `SIA-NONE`) | `LLR`, `SRC`, `UT`, `ST` |
+| `DER-###` | Derived Requirement | `04-*` or `07-*` | `ARCH`, `DES`, `ADR` *(+ `Safety-Impact` with `--safety-critical`)* | `LLR`, `SRC`, `UT`, `ST` |
 | `UT-###` | Unit Verification Case | `08-verification-plan.md` & `tests/unit/` | `LLR`, `DES`, `DER` | `VR` |
 | `IT-###` | Integration Verification Case | `08-verification-plan.md` & `tests/integration/` | `ARCH`, `ICD` | `VR` |
 | `ST-###` | System Verification Case | `08-verification-plan.md` & `tests/system/` | `HLR`, `SSR`, `HAZ`, `DER` | `VR` |
@@ -61,21 +61,24 @@ in `docs/v-model/*.md` and `tickets/*.md` using a heading with the ID followed
 immediately by structured metadata bullet lines:
 
 ```markdown
-### HLR-001: Flight Mode Transition Guard
+### HLR-001: Request Retry Timeout Guard
 
-- **Traces-To**: SYS-REQ-001, HAZ-002
-- **DAL**: A
+- **Traces-To**: SYS-REQ-001
 - **Verification-Method**: Test
 - **Status**: BASELINED
-- **Statement**: The flight software shall transition from `NOMINAL` to `SAFE` mode within 50 ms of detecting a dual-channel IMU disagreement exceeding 0.5 deg/s.
-- **Acceptance-Criteria**: Mode register equals `SAFE` within <= 50 ms across 100% of injected fault trials.
+- **Statement**: The service shall abort an upstream retry cycle and return `ERR_UPSTREAM_TIMEOUT` within 500 ms of the initial request timestamp.
+- **Acceptance-Criteria**: Elapsed latency is <= 500 ms and error code equals `ERR_UPSTREAM_TIMEOUT` across 100% of simulated stall trials.
+
+*(Optional safety-overlay fields such as `DAL: A` or `Mitigates: HAZ-###` can
+be added directly to the same block without changing the format.)*
 ```
 
 Recognized metadata keys parsed by `verify_traceability.py`:
 - `Traces-To` (parent links — backward traceability)
 - `Verifies` (for `UT`, `IT`, `ST`, `AT`, `VR` — links to verified IDs)
 - `Mitigates` (for `SSR`, `HLR`, `ARCH`, `SPIKE` — links to `HAZ`/`RSK`)
-- `Safety-Impact` (required for `DER-###`: `SIA-NONE` or `HAZ-###`)
+- `Safety-Impact` (optional in `Standard` mode; required for `DER-###` when
+  running with `--safety-critical`: `SIA-NONE` or `HAZ-###`)
 - `Milestone` (for `TKT-###`: `MS-###`)
 - `Depends-On` (for `TKT-###`: prerequisite `TKT-###`)
 - `Result` / `Status` (for `VR-###`: `PASS`, `FAIL`, `BLOCKED`, `WAIVED`)

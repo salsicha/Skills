@@ -10,7 +10,7 @@ Codex, Cursor, and other `agentskills.io`-compatible agents).
 
 | Skill | Description | Path |
 | :--- | :--- | :--- |
-| **`v-model-software-development`** | Aerospace-compatible, safety-critical V-Model software development lifecycle covering requirements planning, de-risk & hazard planning, architecture & ICD design, technical guide creation, timeline & milestone planning, issue ticket tracking, detailed design, traceable implementation, full V&V, and automated bidirectional traceability auditing (`DO-178C`, `ARP4754A`, `NASA NPR 7150.2`, `ECSS-E-ST-40C`). | [`skills/v-model-software-development/`](./skills/v-model-software-development/SKILL.md) |
+| **`v-model-software-development`** | Full V-Model software development lifecycle covering requirements planning, de-risk planning & quarantined spikes, architecture & ICD design, technical guide creation, timeline & milestone planning, issue ticket tracking, detailed design, traceable implementation, full V&V, and automated bidirectional traceability auditing. Defaults to regulation-free engineering while staying structurally compatible (via an opt-in overlay) with aerospace standards (`DO-178C`, `ARP4754A`, `NASA NPR 7150.2`, `ECSS-E-ST-40C`). | [`skills/v-model-software-development/`](./skills/v-model-software-development/SKILL.md) |
 
 ---
 

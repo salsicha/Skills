@@ -1,4 +1,4 @@
-# Software Requirements Specification (SRS — HLR & SSR)
+# Software Requirements Specification (SRS — HLR & Optional SSR)
 
 - **Document ID**: `SRS-001`
 - **Version**: `0.1.0`
@@ -24,7 +24,7 @@ Every High-Level Requirement (`HLR-###`) and Software Safety Requirement
 
 - **Traces-To**: SYS-REQ-001
 - **Category**: Functional | Performance | Interface | Mode-Control
-- **DAL**: `<A–E>`
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Verification-Method**: Test
 - **Status**: DRAFT
 - **Statement**: When in `NOMINAL` mode, the software shall `<behavior>` within `<bound + unit>`.
@@ -34,13 +34,15 @@ Every High-Level Requirement (`HLR-###`) and Software Safety Requirement
 
 ---
 
-## 3. Software Safety Requirements (`SSR-###`)
+## 3. Software Safety Requirements (`SSR-###`) *(Optional — High-Assurance / Aerospace Overlay)*
+
+*(Omit this section for non-safety-critical `Standard` projects.)*
 
 ### SSR-001: <Short Safety Requirement Title>
 
 - **Traces-To**: SYS-REQ-002
 - **Mitigates**: HAZ-001
-- **DAL**: `<A–E>`
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Verification-Method**: Test
 - **Status**: DRAFT
 - **Statement**: If `<fault or hazardous input condition>` persists for `<debounce count or time>`, the software shall transition to `SAFE` mode within `<bound>` ms and latch fault code `<FAULT_ID>`.

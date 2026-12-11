@@ -2,11 +2,11 @@
 
 - **Type**: FEATURE | DESIGN | SPIKE | VERIFICATION | DEFECT/PR | CHANGE_REQUEST
 - **Status**: BACKLOG | READY | IN_PROGRESS | IN_REVIEW | VERIFIED | CLOSED
-- **Priority**: P0-SAFETY | P1-CRITICAL | P2-HIGH | P3-NORMAL
-- **DAL**: `<A–E>`
+- **Priority**: P0-CRITICAL | P1-HIGH | P2-MEDIUM | P3-LOW
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Milestone**: MS-004
 - **Owner**: `<assignee>`
-- **Independent-Reviewer**: `<reviewer (required distinct from Owner for DAL A/B)>`
+- **Reviewer**: `<reviewer (independent from Owner under High-Assurance / DAL A–B)>`
 - **Traces-To**: HLR-001, ARCH-001, LLR-001
 - **Depends-On**: `<NONE or TKT-###>`
 - **External-Tracker-Ref**: `<Optional: GitHub #12 / JIRA-123>`
@@ -39,12 +39,12 @@ sections (`HLR`, `ARCH`, `ICD`, `LLR`, `DES`, or `RSK`).
 
 ## 4. Definition of Done (DoD) & Verification Evidence
 
-- [ ] Code/artifact conforms to `05-technical-guide.md` with zero warnings
+- [ ] Code/artifact conforms to `05-technical-guide.md`
 - [ ] All modified `src/` and `tests/` carry valid `@trace` tags
-- [ ] Static analysis & coding standard checks pass
-- [ ] Independent peer review completed (Reviewer: `<name>`, Date: `<date>`)
+- [ ] Lint / static analysis checks pass
+- [ ] Peer review completed *(independent reviewer if required by profile)* (Reviewer: `<name>`, Date: `<date>`)
 - [ ] Required tests executed and passing (`Verifies`: `UT-001`)
-- [ ] Structural coverage meets DAL target
+- [ ] Test coverage meets the target in `00-project-plan.md`
 - [ ] `rtm.csv` and `09-verification-report.md` updated
 - [ ] `verify_traceability.py --root . --strict` exits `0`
 

@@ -63,9 +63,9 @@
 | `5.0` | Unit & Integration Verification | `MS-005` | `TKT-010..` | `<Xd>` | `4.0` | Yes |
 | `6.0` | System Verification, Validation & Audit | `MS-006` | `TKT-020..` | `<Xd>` | `5.0` | Yes |
 
-> **Aerospace Scheduling Rule**: Allocate **40%–60%** of total engineering
-> schedule to Verification, Validation, independent reviews, and coverage
-> closure for DAL A–C programs.
+> **Scheduling Tip**: Size dedicated Verification & Validation time to match
+> system criticality (e.g., 25%–35% for typical `Standard` projects; 40%–60% is
+> common if targeting aerospace safety-critical DAL A–C programs).
 
 ---
 

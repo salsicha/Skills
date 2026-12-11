@@ -11,13 +11,13 @@
 
 - **Traces-To**: ARCH-001
 
-| Tool | Role | Exact Pinned Version | Qualification Level (DO-330) |
+| Tool | Role | Exact Pinned Version | Qualification Level *(optional, DO-330)* |
 | :--- | :--- | :--- | :--- |
-| Compiler / Runtime | Build | `<e.g., gcc-arm-none-eabi 13.2.1 / rustc 1.82.0>` | N/A (verified output) |
-| Build System | Reproducible Build | `<e.g., CMake 3.29.3 + Ninja 1.12.1 / Cargo>` | N/A |
-| Static Analyzer | Safety & Lint | `<e.g., clang-tidy + cppcheck / clippy / ruff+mypy>` | TQL-5 (if credit taken) |
-| Test & Coverage | V&V Execution | `<e.g., Unity + gcovr / pytest + coverage.py>` | TQL-5 |
-| Trace Auditor | RTM Audit | `verify_traceability.py` | TQL-5 |
+| Compiler / Runtime | Build | `<e.g., Python 3.12.7 / rustc 1.82.0 / gcc 13.2.1>` | N/A |
+| Build System | Reproducible Build | `<e.g., uv / Cargo / CMake 3.29.3>` | N/A |
+| Static Analyzer | Lint & Checks | `<e.g., ruff + mypy / clippy / clang-tidy>` | N/A *(or TQL-5)* |
+| Test & Coverage | V&V Execution | `<e.g., pytest + coverage.py / Unity + gcovr>` | N/A *(or TQL-5)* |
+| Trace Auditor | RTM Audit | `verify_traceability.py` | N/A *(or TQL-5)* |
 
 ### Reproducible Setup Commands
 ```bash
@@ -26,18 +26,16 @@
 
 ---
 
-## 2. Coding Standard & Safety-Critical Rules (`GUIDE-002`)
+## 2. Coding Standard & Engineering Rules (`GUIDE-002`)
 
-- **Traces-To**: SSR-001, ARCH-001
-- **Base Standard**: `<MISRA C:2023 / MISRA C++:2023 / NASA Power of 10 / Strict Rust / Typed Python>`
-- **Mandatory Rules**:
-  1. Zero compiler warnings (`-Wall -Wextra -Werror -Wconversion` or equivalent).
-  2. No recursion (direct or indirect); all loops statically bounded.
-  3. No dynamic heap allocation after `INIT` phase (for DAL A–C).
-  4. Explicit bounds checks, null/error handling, and `NaN`/`Inf`/overflow guards.
-  5. Functions kept concise (`<= 60 LOC`, cyclomatic complexity `<= 10`) to ensure MC/DC clarity.
-  6. Physical units suffixed on variables/types (e.g., `_ms`, `_mrad_s`, `_pa`).
-  7. Zero dead/unreachable code; defensive guards tagged with `@trace SSR-###`.
+- **Traces-To**: ARCH-001
+- **Base Standard**: `<Idiomatic language guide | MISRA C/C++ | NASA Power of 10 | Strict Rust | Typed Python>`
+- **Project Rules**:
+  1. Clean builds with warnings addressed (warnings-as-errors recommended).
+  2. Explicit input validation, error handling, and overflow/`NaN`/`null` guards.
+  3. Clear physical units on domain variables/types where applicable (e.g., `_ms`, `_mrad_s`, `_bytes`).
+  4. Small, modular, easily unit-testable functions with zero unexplained dead code.
+  5. *(Optional — Aerospace / DAL A–C overlay only)*: No recursion, statically bounded loops, and no dynamic heap allocation after initialization.
 
 ---
 
@@ -83,7 +81,7 @@ python3 <path-to-skill>/scripts/verify_traceability.py --root . --strict --requi
 
 ---
 
-## 5. SIL / PIL / HIL Execution & Hardware Safety Precautions (`GUIDE-005`)
+## 5. Runtime, Staging & Hardware Test Setup (`GUIDE-005`) *(as applicable)*
 
 - **Traces-To**: ICD-001
 - Document simulator setup, target flashing procedure, hardware-in-the-loop

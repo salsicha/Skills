@@ -15,7 +15,7 @@
 ### LLR-001: <Atomic Low-Level Requirement Title>
 
 - **Traces-To**: HLR-001, ARCH-001, ICD-001
-- **DAL**: `<A–E>`
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Verification-Method**: Test
 - **Status**: DRAFT
 - **Statement**: `evaluate_mode_guard(ch_a, ch_b)` shall return `MODE_SAFE` whenever `abs(ch_a.rate_x - ch_b.rate_x) > 500` mrad/s for `>= 5` consecutive 10 ms cycles.
@@ -63,19 +63,19 @@ struct ModeGuardState {
 ### DER-002: <Derived Low-Level Requirement>
 
 - **Traces-To**: DES-001
-- **Safety-Impact**: SIA-NONE | HAZ-001
-- **DAL**: `<A–E>`
+- **Safety-Impact** *(optional; required with `--safety-critical`)*: SIA-NONE | HAZ-001
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Verification-Method**: Test | Analysis
 - **Statement**: `<Exact requirement on internal counter saturation, endianness helper, etc.>`
-- **Safety-Rationale**: `<Analysis confirming no unmitigated hazard introduced>`
+- **Rationale**: `<Why required (and safety impact note if applicable)>`
 
 ---
 
 ## 4. CDR Sign-Off Checklist
 
-- [ ] 100% of `HLR-###`, `SSR-###`, `ARCH-###`, and `ICD-###` decomposed into `LLR`/`DES`
-- [ ] Every `LLR-###` has explicit normal + boundary + fault criteria
-- [ ] All `DER-###` have completed Safety Impact Assessments
-- [ ] No recursion, unbounded loops, or post-init heap allocation in DAL A–C designs
+- [ ] 100% of `HLR-###`, `ARCH-###`, and `ICD-###` (plus any `SSR-###`) decomposed into `LLR`/`DES`
+- [ ] Every `LLR-###` has explicit normal + boundary + error criteria
+- [ ] All `DER-###` documented with rationale *(and Safety Impact Assessments if applicable)*
+- [ ] Design conforms to the engineering rules in `05-technical-guide.md` *(e.g., static allocation / no recursion if DAL A–C overlay is active)*
 - [ ] `rtm.csv` updated with `LLR`/`DES` mappings
 - [ ] Approved by: `<Name / Role / Date>`

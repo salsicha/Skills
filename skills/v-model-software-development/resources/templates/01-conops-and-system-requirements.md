@@ -3,7 +3,7 @@
 - **Document ID**: `CONOPS-SYS-001`
 - **Version**: `0.1.0`
 - **Status**: `DRAFT` | `BASELINED (SRR)`
-- **Target DAL**: `<DAL A–E>`
+- **Assurance Profile** *(optional DAL)*: `Standard` *(or `DAL A–E`)*
 
 ---
 
@@ -36,8 +36,8 @@ mission success criteria.
 ### SYS-REQ-001: <Short Descriptive Title>
 
 - **Traces-To**: MISSION-GOAL-01
-- **Category**: Functional | Safety | Performance | Interface | Environmental
-- **DAL**: `<A–E>`
+- **Category**: Functional | Performance | Interface | Reliability | Security | Safety
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Allocated-To**: Software | Hardware | System
 - **Verification-Method**: Test | Analysis | Inspection | Demonstration
 - **Status**: DRAFT
@@ -45,11 +45,11 @@ mission success criteria.
 - **Acceptance-Criteria**: `<Exact measurable pass/fail condition for AT-###>`.
 - **Rationale**: `<Why this requirement exists>`.
 
-### SYS-REQ-002: <Safety / Fail-Safe Requirement Title>
+### SYS-REQ-002: <Fault-Handling / Degraded-Mode / Safety Requirement Title>
 
-- **Traces-To**: MISSION-SAFETY-01
-- **Category**: Safety
-- **DAL**: `<A–E>`
+- **Traces-To**: MISSION-GOAL-02
+- **Category**: Reliability | Safety
+- **DAL** *(optional)*: `<N/A or A–E>`
 - **Allocated-To**: Software
 - **Verification-Method**: Test
 - **Status**: DRAFT

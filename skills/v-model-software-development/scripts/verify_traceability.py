@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Bidirectional V-Model Requirements Traceability Auditor.
 
-Zero-dependency Python 3 utility for validating aerospace / safety-critical
-V-Model traceability across requirements, hazards, risks, architecture, ICDs,
-detailed design, tickets, production source code, tests, verification results,
-and the master Requirements Traceability Matrix (rtm.csv).
+Zero-dependency Python 3 utility for validating end-to-end V-Model traceability
+across requirements, risks, optional hazards, architecture, ICDs, detailed
+design, tickets, production source code, tests, verification results, and the
+master Requirements Traceability Matrix (rtm.csv). Pass --safety-critical to
+also enforce safety-critical/aerospace overlay checks (e.g., mandatory
+Safety-Impact assessments on derived DER-### requirements).
 
 Exit codes:
   0 - Audit passed (0 errors; and 0 warnings when --strict is set)
@@ -430,6 +432,7 @@ def audit_project(
     tests_dir: Path,
     rtm_path: Path,
     require_verified: bool,
+    safety_critical: bool = False,
 ) -> Dict[str, object]:
     findings: List[Finding] = []
     artifacts: Dict[str, Artifact] = {}
@@ -554,7 +557,7 @@ def audit_project(
             if not any(id_prefix(p) in allowed_parents for p in parent_pool):
                 findings.append(Finding("ERROR", "ORPHAN_ARTIFACT", art_id, msg))
 
-        if art.prefix == "DER":
+        if art.prefix == "DER" and safety_critical:
             sia_ok = ("SIA-NONE" in art.safety_impact_raw.upper()) or any(
                 id_prefix(x) == "HAZ" for x in art.safety_impact_ids
             )
@@ -564,7 +567,7 @@ def audit_project(
                         "ERROR",
                         "DERIVED_SAFETY_IMPACT",
                         art_id,
-                        "Derived requirement (DER) must declare Safety-Impact: SIA-NONE or a valid HAZ-###",
+                        "Derived requirement (DER) must declare Safety-Impact: SIA-NONE or a valid HAZ-### (--safety-critical)",
                     )
                 )
 
@@ -836,6 +839,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         help="Treat missing verification cases, unlinked test code, or missing PASS VR records as errors",
     )
     parser.add_argument(
+        "--safety-critical",
+        action="store_true",
+        help="Enable optional safety-critical/aerospace overlay checks (e.g., mandatory Safety-Impact on DER-###)",
+    )
+    parser.add_argument(
         "--strict",
         action="store_true",
         help="Exit non-zero on warnings as well as errors",
@@ -861,6 +869,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         tests_dir=root / args.tests_dir,
         rtm_path=root / args.rtm,
         require_verified=args.require_verified,
+        safety_critical=args.safety_critical,
     )
 
     if args.format == "json":

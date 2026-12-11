@@ -1,8 +1,10 @@
-# Aerospace & Safety-Critical Compliance Reference
+# Aerospace & Safety-Critical Compatibility Overlay (Optional)
 
-This guide aligns the `v-model-software-development` skill with major aerospace
-and safety-critical software engineering standards so artifacts can feed
-directly into certification or mission-assurance packages.
+> **Optional Reference — Not Enforced by Default**: Do **not** impose the
+> regulatory requirements in this file on `Standard` V-Model projects. Use this
+> crosswalk and overlay only when a user explicitly asks to align a project
+> with aerospace or safety-critical software assurance standards, or needs to
+> map existing skill artifacts into a certification/mission-assurance package.
 
 ---
 
@@ -19,9 +21,9 @@ directly into certification or mission-assurance packages.
 
 ## 2. Design Assurance Level (DAL) & Criticality Tailoring Matrix
 
-Every software component must be assigned a Design Assurance Level (or
-equivalent NASA Class / ECSS Category) during Phase 0 based on the system-level
-Functional Hazard Assessment (FHA).
+When opting into the Aerospace Overlay, assign each software component a Design
+Assurance Level (or equivalent NASA Class / ECSS Category) during Phase 0 based
+on the system-level Functional Hazard Assessment (FHA).
 
 | Level | Failure Condition | NASA Class | ECSS Cat | Verification Independence | Structural Coverage Required | CM Control Category |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -60,9 +62,11 @@ Functional Hazard Assessment (FHA).
 
 ## 4. Safety-Critical Coding & Architecture Rules (Baseline for `05-technical-guide.md`)
 
-For **DAL A–C** (and recommended for all safety-critical embedded or flight
-software), enforce the following baseline rules—derived from NASA/JPL's *Power
-of 10*, MISRA C/C++, and DO-178C deterministic execution principles:
+When applying the Aerospace Overlay at **DAL A–C**, consider enabling the
+following baseline rules—derived from NASA/JPL's *Power of 10*, MISRA C/C++,
+and DO-178C deterministic execution principles—in `05-technical-guide.md`. For
+non-safety-critical `Standard` projects, use idiomatic language conventions
+instead.
 
 1. **Simple Control Flow**: No `goto`, no `setjmp`/`longjmp`, and **no direct
    or indirect recursion** (ensures statically analyzable call graph and bounded
@@ -117,10 +121,11 @@ of 10*, MISRA C/C++, and DO-178C deterministic execution principles:
 
 ---
 
-## 6. Tool Qualification Awareness (DO-330)
+## 6. Tool Qualification Awareness (DO-330, Opt-In)
 
-Record every compiler, static analyzer, code generator, test harness, and
-coverage tool in `05-technical-guide.md` with its exact pinned version:
+Under the Aerospace Overlay, record each compiler, static analyzer, code
+generator, test harness, and coverage tool in `05-technical-guide.md` with its
+exact pinned version and whether qualification credit is claimed:
 
 - **Development Tools (TQL-1 to TQL-4)**: Tools whose output is part of the
   airborne/flight software and not independently verified (e.g., auto-code

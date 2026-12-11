@@ -1,7 +1,11 @@
 # V-Model Lifecycle & Milestone Gate Reference
 
-This reference defines the exact entry criteria, activities, deliverables, and
-exit gate checklists for every phase of the V-Model lifecycle.
+This reference defines entry criteria, activities, deliverables, and milestone
+gate checklists for every phase of the V-Model lifecycle. Items labeled
+*(optional / safety overlay)* apply only when relevant to the system or when
+the user selects `High-Assurance` or `Aerospace Overlay` in `00-project-plan.md`.
+On smaller `Standard` projects, adjacent gates (e.g., `SRR`+`SwRR`, `PDR`+`CDR`)
+may be merged as long as every artifact stays baselined and traceable.
 
 ---
 
@@ -27,8 +31,9 @@ in mind, then **executing them on the right leg**:
 - **Entry**: Stakeholder problem statement or charter.
 - **Deliverables**: `00-project-plan.md`, workspace directories, empty `rtm.csv`,
   `tickets/BACKLOG.md`.
-- **Exit Criteria**: DAL/Class confirmed, applicable standards selected, CM
-  branching and review policy agreed, milestone calendar drafted.
+- **Exit Criteria**: Assurance Profile selected (`Standard`, `High-Assurance`,
+  or `Aerospace Overlay`), any applicable standards noted, CM branching and
+  review policy agreed, milestone calendar drafted.
 
 ### Phase 1: ConOps & System Requirements (`SYS-REQ-###`)
 - **Entry**: Approved Project Plan (`00-project-plan.md`).
@@ -63,23 +68,24 @@ in mind, then **executing them on the right leg**:
         bias (specifies *what*, not *how*).
   - [ ] `verify_traceability.py` passes Phase 2 checks; baseline tagged.
 
-### Phase 3: De-Risk Planning, Hazard Analysis & Technical Spikes (`HAZ-###`, `RSK-###`, `SPIKE-###`)
-- **Entry**: Baselined `HLR-###` / `SSR-###` (may overlap late Phase 2).
+### Phase 3: De-Risk Planning & Technical Spikes (`RSK-###`, `SPIKE-###`, optional `HAZ-###`)
+- **Entry**: Baselined `HLR-###` (and any `SSR-###`; may overlap late Phase 2).
 - **Activities**:
-  - Perform Preliminary Hazard Analysis (PHA/FHA/STPA): catalog each `HAZ-###`,
-    assign severity, identify causes, and trace to mitigating `SSR-###` (feeding
-    new `SSR-###` back into Phase 2 if gaps emerge).
   - Build Risk Register (`RSK-###`) covering technical, schedule, toolchain,
-    hardware availability, performance/WCET, and COTS/third-party risks.
+    hardware/API availability, performance, and third-party dependency risks.
   - Define and execute time-boxed **De-Risk Spikes (`SPIKE-###`)** in
     `spikes/<SPIKE-ID>/` for all High/Critical technical unknowns.
   - Document objective pass/fail outcomes of each spike and translate learnings
     into architectural constraints or `ADR-###`.
+  - *(Optional / safety overlay)*: Perform Preliminary Hazard Analysis
+    (`HAZ-###`), assign severity, identify causes, and trace to mitigating
+    `SSR-###` (feeding new `SSR-###` back into Phase 2 if gaps emerge).
 - **Exit Criteria**:
-  - [ ] Every Catastrophic/Hazardous `HAZ-###` maps to >= 1 `SSR-###` mitigation.
   - [ ] Every High/Critical `RSK-###` has an active mitigation owner, trigger,
         contingency, and (if technical) completed `SPIKE-###`.
   - [ ] Zero spike files exist inside `src/`.
+  - [ ] *(If `HAZ-###` are defined)*: Every hazard maps to >= 1 mitigating
+        `SSR-###`/`HLR-###`/`ARCH-###`.
 
 ### Phase 4: Architecture Design & Interface Control (`ARCH-###`, `ICD-###`, `ADR-###`)
 - **Entry**: Passed SwRR + critical de-risk spikes completed.
@@ -96,8 +102,8 @@ in mind, then **executing them on the right leg**:
   - Draft Integration Verification (`IT-###`) outlines.
 - **Gate — Preliminary Design Review (PDR)**:
   - [ ] 100% of `HLR-###` and `SSR-###` allocated to `ARCH-###`/`ICD-###`.
-  - [ ] All derived architectural requirements (`DER-###`) evaluated for safety
-        impact (`HAZ-###` or `SIA-NONE`).
+  - [ ] All derived architectural requirements (`DER-###`) documented with
+        rationale *(and safety impact assessment if using safety overlay)*.
   - [ ] Resource/timing budgets sum within system limits with safety margin.
   - [ ] FDIR strategy covers all identified single-point failures.
   - [ ] Baseline tagged (`baseline-pdr-*`).
@@ -123,8 +129,9 @@ in mind, then **executing them on the right leg**:
   - Build WBS and milestone schedule (`MS-###`) aligned with V-Model gates
     (`SRR`, `SwRR`, `PDR`, `CDR`, `TRR`, `FCA/PCA`, `Release`).
   - Identify critical path, external hardware/vendor dependencies, de-risk
-    buffers, and dedicated V&V effort (typically 40–60% of total effort for
-    DAL A–C).
+    buffers, and dedicated V&V effort *(for example, 40–60% is typical when
+    targeting safety-critical DAL A–C programs; scale to project risk in
+    `Standard` mode)*.
   - Break all remaining design, implementation, test, and audit work into
     atomic tickets (`TKT-###`) in `tickets/` (and/or synced external tracker).
   - Enforce mandatory ticket metadata: `Traces-To`, `Milestone`, `Depends-On`,
@@ -148,7 +155,8 @@ in mind, then **executing them on the right leg**:
   - [ ] 100% of `HLR`/`SSR` and `ARCH`/`ICD` decomposed into `LLR`/`DES`.
   - [ ] Every `LLR` is directly implementable and unit-testable without
         ambiguity.
-  - [ ] All `DER-###` have signed Safety Impact Assessments.
+  - [ ] All `DER-###` documented with rationale *(and signed Safety Impact
+        Assessments if using safety overlay)*.
   - [ ] `rtm.csv` updated; baseline tagged (`baseline-cdr-*`).
 
 ### Phase 8: Implementation (`SRC`)
@@ -170,9 +178,10 @@ in mind, then **executing them on the right leg**:
 - **Activities**:
   - Execute requirements-based unit tests (normal, boundary, robustness, fault
     injection) tagged `@trace UT-###, LLR-###`.
-  - Measure structural coverage (Statement / Decision / MC/DC per DAL).
-  - Resolve 100% of coverage gaps (missing test vs. missing LLR vs. dead code
-    vs. analyzed deactivated code).
+  - Measure code coverage against the target declared in `00-project-plan.md`
+    *(Statement / Decision / MC/DC if using the Aerospace Overlay)*.
+  - Resolve coverage gaps (missing test vs. missing LLR vs. dead code vs.
+    documented defensive/deactivated code).
   - Record results as `VR-###` in `09-verification-report.md`.
 - **Exit Criteria**:
   - [ ] 100% of `LLR-###` verified by passing `UT-###`.
@@ -185,7 +194,8 @@ in mind, then **executing them on the right leg**:
   - Verify all `ARCH-###` interactions and `ICD-###` contracts (data coupling,
     control coupling, message framing, timeouts, scheduling/WCET, memory
     ceilings, partitioning, and FDIR fault isolation).
-  - Execute in SIL, PIL, and/or HIL environments as required by DAL.
+  - Execute in the environments relevant to the project (local/CI integration
+    harness, and SIL/PIL/HIL when targeting embedded or aerospace systems).
 - **Gate — Test Readiness Review (TRR)**:
   - [ ] All integration tests (`IT-###`) pass and results are logged (`VR-###`).
   - [ ] Formal System & Acceptance test procedures (`ST-###`, `AT-###`) are
@@ -212,7 +222,8 @@ in mind, then **executing them on the right leg**:
   - Complete `09-verification-report.md` (including Software Accomplishment
     Summary, coverage tables, static analysis summaries, build hashes, and open
     anomaly disposition).
-  - Run `verify_traceability.py --root . --strict --require-verified` and
+  - Run `verify_traceability.py --root . --strict --require-verified` (adding
+    `--safety-critical` when using `High-Assurance` or `Aerospace Overlay`) and
     archive its audit output.
 - **Gate — FCA / PCA / RRR (Functional & Physical Configuration Audits, Release Readiness Review)**:
   - [ ] **FCA**: All functional and safety requirements verified and validated

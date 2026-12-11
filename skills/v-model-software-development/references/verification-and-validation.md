@@ -65,12 +65,19 @@ mandatory categories:
 
 ---
 
-## 4. Structural Coverage Criteria & Gap Resolution
+## 4. Code & Structural Coverage Criteria
 
-Measure structural coverage *after* executing requirements-based tests—not as a
-substitute for them.
+Measure coverage *after* writing requirements-based tests—not as a substitute
+for them.
 
-| DAL | Statement Coverage | Decision (Branch) Coverage | MC/DC | Data & Control Coupling |
+- **`Standard` Profile (default)**: Meet the line/branch coverage floor declared
+  in `00-project-plan.md` (e.g., >= 85%–95%) alongside **100% requirements
+  verification coverage** (every `LLR`, `ARCH`/`ICD`, `HLR`, and `SYS-REQ` has
+  at least one passing `UT`/`IT`/`ST`/`AT` + `VR`).
+- **`Aerospace Overlay` (opt-in — DO-178C reference thresholds)**: Only apply
+  the formal table below when the project explicitly declares a DAL.
+
+| DAL *(opt-in)* | Statement Coverage | Decision (Branch) Coverage | MC/DC | Data & Control Coupling |
 | :--- | :--- | :--- | :--- | :--- |
 | **DAL A** | 100% | 100% | **100%** | Required (verified at integration) |
 | **DAL B** | 100% | **100%** | Recommended | Required |
@@ -116,25 +123,30 @@ Required at Integration Verification (`IT-###`) for DAL A–C:
 
 ---
 
-## 6. Test Execution Environments (SIL / PIL / HIL)
+## 6. Test Execution Environments
 
-Document which environment executes each test level in `08-verification-plan.md`:
+Document which environment runs each verification level in
+`08-verification-plan.md` (for typical software projects: local/CI unit &
+integration suites, staging/containerized system test, and production-like
+acceptance environment). When developing embedded or aerospace systems, map
+levels across:
 
 - **Host / SIL (Software-in-the-Loop)**: Fast deterministic execution of `UT-###`
   and logic-level `IT-###` on host with hardware abstractions/mocks.
-- **PIL (Processor-in-the-Loop)**: Compiled with the exact target cross-compiler
-  and executed on target CPU or instruction-set simulator to verify endianness,
-  compiler codegen, floating-point behavior, stack usage, and WCET.
-- **HIL (Hardware-in-the-Loop)**: Integrated flight/target hardware connected to
-  real-time plant/sensor simulators for formal `IT-###`, `ST-###`, and `AT-###`
-  verification and validation.
+- **PIL (Processor-in-the-Loop)**: Compiled with the target cross-compiler and
+  run on target CPU or instruction-set simulator to verify codegen, endianness,
+  floating-point behavior, stack usage, and WCET.
+- **HIL (Hardware-in-the-Loop)**: Integrated target hardware connected to
+  real-time plant/sensor simulators for formal `IT-###`, `ST-###`, and `AT-###`.
 
 ---
 
-## 7. Review & Verification Independence Protocol
+## 7. Review & Verification Independence
 
-For **DAL A and DAL B**, independence means the person (or agent pass)
-verifying an artifact did **not** author it:
+- **`Standard` Profile (default)**: Standard peer review of requirements,
+  designs, code, and test results.
+- **`High-Assurance` / `Aerospace Overlay` (opt-in, e.g., DAL A–B)**: The
+  person (or agent pass) verifying an artifact did **not** author it:
 
 - **Independent Requirements & Design Review**: Reviewer validates against
   parent specifications (`SYS-REQ` -> `HLR`, `HLR` -> `LLR`/`ARCH`) using a

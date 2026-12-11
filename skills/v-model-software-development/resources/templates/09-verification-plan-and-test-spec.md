@@ -3,19 +3,19 @@
 - **Document ID**: `SVP-SVCP-001`
 - **Version**: `0.1.0`
 - **Status**: `DRAFT` | `BASELINED (TRR)`
-- **Target DAL**: `<DAL A–E>`
-- **Structural Coverage Target**: `<Statement / Decision / MC/DC / Data & Control Coupling>`
+- **Assurance Profile** *(optional DAL)*: `Standard` *(or `DAL A–E`)*
+- **Coverage Target**: `<e.g., >= 90% line/branch (or Statement / Decision / MC/DC under Aerospace Overlay)>`
 
 ---
 
 ## 1. Verification & Validation Strategy
 
-- **Verification Independence**: `<Describe independent authoring/review protocol per DAL>`
+- **Review / Independence**: `<Peer review (Standard) | Independent authoring/review (High-Assurance / DAL A–B)>`
 - **Environments**:
-  - `UT-###`: `<Host / SIL / PIL>`
-  - `IT-###`: `<SIL / PIL / HIL>`
-  - `ST-###`: `<PIL / HIL / Target>`
-  - `AT-###`: `<Target / Mission Operational Environment>`
+  - `UT-###`: `<Local / CI (or Host / SIL)>`
+  - `IT-###`: `<CI / Containerized (or SIL / PIL / HIL)>`
+  - `ST-###`: `<Staging / Target (or PIL / HIL)>`
+  - `AT-###`: `<Production-like / Representative Operational Environment>`
 - **Defect / Problem Report Policy**: Any failure during formal testing opens
   a `TKT-###` (`DEFECT/PR`) prior to fix and triggers regression analysis.
 

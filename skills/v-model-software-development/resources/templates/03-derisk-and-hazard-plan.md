@@ -1,20 +1,21 @@
-# De-Risk Plan, Hazard Analysis & Technical Spikes
+# De-Risk Plan & Technical Spikes *(with Optional Hazard Analysis)*
 
-- **Document ID**: `DERISK-HAZ-001`
+- **Document ID**: `DERISK-001`
 - **Version**: `0.1.0`
 - **Status**: `DRAFT` | `BASELINED (PDR)`
 
-> **Safety Quarantine Rule**: All experimental code for `SPIKE-###` MUST reside
+> **Spike Quarantine Rule**: All experimental code for `SPIKE-###` MUST reside
 > in `spikes/<SPIKE-ID>/` and MUST NEVER be copied or linked into `src/`.
 > Convert spike findings into `ADR-###`, `ARCH-###`, and `LLR-###` before
 > clean V-Model implementation.
 
 ---
 
-## 1. Preliminary Hazard Analysis (PHA / FHA / STPA) (`HAZ-###`)
+## 1. Preliminary Hazard Analysis (`HAZ-###`) *(Optional — High-Assurance / Aerospace Overlay)*
 
-Severity scale (ARP4761 / DO-178C): `Catastrophic (DAL A)` | `Hazardous (DAL B)`
-| `Major (DAL C)` | `Minor (DAL D)` | `No Safety Effect (DAL E)`.
+*(Omit this section for non-safety-critical `Standard` projects. When used under
+ARP4761 / DO-178C, classify severity as `Catastrophic (DAL A)` | `Hazardous
+(DAL B)` | `Major (DAL C)` | `Minor (DAL D)` | `No Safety Effect (DAL E)`.)*
 
 ### HAZ-001: <Hazard Title>
 
