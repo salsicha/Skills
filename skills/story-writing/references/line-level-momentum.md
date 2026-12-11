@@ -1,0 +1,175 @@
+# Line-Level Momentum & Rewriting Diagnostics
+
+Use this reference during **Stage 8** to turn a structurally sound voiced draft
+into prose where **every single sentence earns its oxygen and pulls the reader
+forward**.
+
+---
+
+## 1. The Forward-Motion Sentence Test
+
+Kurt Vonnegut famously advised that every sentence should either reveal
+character or advance the action. Broadened slightly for high-craft fiction and
+nonfiction, keep a sentence **only** if it actively executes at least one job:
+
+1. **Action / Causality** — Something happens, collides, or forces the next
+   event.
+2. **Character** — Shows desire, flaw, humor, voice, blind spot, or shift in
+   relationship.
+3. **Tension / Stakes** — Tightens the screw, raises the cost, or deepens a
+   question.
+4. **Setup / Payoff** — Plants a detail quietly now that will detonate later (or
+   fires one already planted).
+5. **Orientation** — Anchors *where/when/who* in the fewest crisp strokes so
+   confusion never stalls speed.
+6. **Intentional Breath** — A deliberate quiet beat *immediately* before or
+   after impact so the shock lands twice as hard.
+
+If a sentence performs **zero** of those jobs — or merely repeats the exact job
+the sentence beside it just performed **— cut it or fuse the two into one
+stronger line**.
+
+---
+
+## 2. The Eight Biggest Momentum Killers (Before → After)
+
+### 1. Throat-Clearing Openings
+- *Before*: "Looking back on it now, I suppose the whole misunderstanding really
+  started to take shape sometime around mid-October, when the weather was
+  turning crisp and neither of us was communicating well."
+- *After*: "In mid-October my brother mailed back my spare key taped to a brick."
+
+### 2. Double-Explaining (Showing, Then Telling the Same Beat)
+- *Before*: "Maya wiped the coffee cup three times after it was already dry,
+  her knuckles pale. She was desperately anxious about facing the board and
+  afraid they would reject her proposal."
+- *After*: "Maya wiped the dry coffee cup a third time, knuckles pale."
+
+### 3. Routine Logistics (Stage-Managing Doors & Hallways)
+- *Before*: "He stood up from his desk, walked down the hallway, took the
+  elevator to the lobby, pushed through the revolving glass door, unlocked his
+  Honda, and drove twenty minutes to the harbor."
+- *After*: "Twenty minutes later he cut the engine at the harbor."
+
+### 4. Filter Verbs (Putting Glass Between Reader and Moment)
+Cut unnecessary wrappers: *saw, heard, felt, noticed, realized, wondered,
+thought, watched, seemed, began to, started to, managed to, decided to*.
+- *Before*: "She watched the fuel needle begin to drop past red and felt her
+  throat tighten with panic."
+- *After*: "The fuel needle slipped past red. Her throat locked."
+
+### 5. Weak Verb + Adverb Crutches
+- *Before*: "He walked quickly across the wet tarmac and spoke very quietly
+  into the radio."
+- *After*: "He cut across the wet tarmac and murmured into the radio."
+
+### 6. Prepositional Pile-Ups & Abstract Nouns
+- *Before*: "There was a sudden feeling of intense awkwardness in the silence
+  at the table after the announcement of his resignation."
+- *After*: "He quit. Fork tines clicked against three plates and stopped."
+
+### 7. Polite, Low-Voltage Dialogue
+Cut *"Hi, how are you?" / "Good, you?" / "So, what brings you by?"*. Enter
+mid-friction, cut tags when speakers are unmistakable (and stick mostly to
+plain `said` or a sharp action beat), and let characters answer at an angle:
+- *Before*: `"Are you mad that I sold the boat?" Tom asked angrily. "Yes, I am
+  very hurt that you didn't consult me first," Claire replied sadly.`
+- *After*: `"Did you at least take my life jacket out?" Claire asked. Tom kept
+  folding the receipt.`
+
+### 8. Over-Explained / Moralizing Endings
+- *Before*: "He shut the gate and walked back up the gravel road. Standing
+  there, I finally understood that you can love someone your whole life and
+  still be powerless to save them from themselves."
+- *After*: "He shut the gate, latched it twice out of habit, and walked up the
+  gravel road."
+
+---
+
+## 3. Controlling Speed Through Rhythm & Line Shape
+
+Momentum does **not** mean frantic velocity on every page — flat constant
+speed numbs the ear just like flat slowness. Momentum means **unbroken forward
+attention**:
+
+- **Short sentences accelerate, isolate, and strike.** Use them during crisis,
+  realization, comic snap, or right after a winding sentence.
+- **Longer sentences glide, gather pressure, mirror obsession, or let the
+  reader sink into a moment** — provided their syntax runs cleanly downhill
+  (strong subject and verb anchored cleanly, trailing rhythms building rather
+  than tangling).
+- **Paragraph endings are springboards.** Check the final phrase of every
+  paragraph — place the strongest image, verb, contradiction, or question at
+  the **end** of the sentence and paragraph (the stress position).
+- **White space speeds reading.** Breaking a dense block right before a turn or
+  key spoken line focuses a spotlight on it.
+
+---
+
+## 4. Hemingway's Truth Test & The Iceberg Theory
+
+Speed without truth feels slick and forgettable. In *Death in the Afternoon*
+and *A Moveable Feast*, Ernest Hemingway defined writing what is **"true"** —
+equally vital in fiction and nonfiction — around three disciplines:
+
+### A. Find the Sequence of Motion and Fact
+Don't tell the reader *what emotion you were supposed to feel*; find the exact
+physical things that *actually happened* to make that feeling arise:
+- **Fake / Manufactured**: *"Standing in the empty garage, he was crushed by
+  the devastating permanence of his father's absence."*
+- **True (motion and fact)**: *"His father's pencil still sat tucked behind the
+  circuit box, sharpened flat with a pocketknife. He didn't take it down."*
+
+### B. Strip "Scrollwork" and False Notes
+Hemingway urged writers to examine every sentence for the exact point where
+honesty stops and performance begins — where a line exaggerates for applause,
+borrows a movie-scene reaction instead of a real human one, forces a witty
+comeback no scared person would actually speak, or softens an ugly truth to
+keep a character artificially likable.
+- Whenever a sentence rings slightly hollow, ask: *Did I write this because it
+  is true to how this person acts right here, or because it sounds "literary" /
+  convenient for the plot?* Cut the performance and write the plainer, truer
+  thing.
+
+### C. Omission From Knowledge (The Iceberg Theory)
+> Omit things you *know deeply*, and the reader feels their hidden dignity and
+> weight as strongly as if you had stated them. Omit things because you *don't
+> know* them, and the prose goes hollow.
+
+- That is why **Stage 2** collects far more detail than survives **Stage 8**.
+  Keep the sharp visible tip (the chipped wrench, the missed check-in, the
+  changed subject) and cut the lecture underneath it — **only** after verifying
+  you genuinely know what lies under the waterline.
+
+---
+
+## 5. Authentic Prose & Anti-Cliché Sweep
+
+Flag and replace tired autopilot phrases (especially common AI-drafting tics):
+- *Body-language clichés*: let out a breath they didn't know they were holding,
+  heart hammered against ribs, blood ran cold, eyes widened, jaw dropped,
+  stomach churned, shiver ran down their spine, knot tightened in throat.
+- *Atmospheric clichés*: deafening silence, palpable tension, hung heavy in the
+  air, a testament to, tapestry of, kaleidoscope, unspoken weight, everything
+  changed in an instant, little did they know.
+- *Hedge & throat-clearing words*: suddenly, just, really, very, quite,
+  somewhat, slightly, somehow, almost, literally, in order to, the fact that.
+- *Synthetic tricolon spam*: watch for repetitive *"Not just X, but Y — a Z"*
+  constructions; vary real syntax and let sharp facts stand plain.
+
+---
+
+## 6. How to Deliver Tight Line-Edit Feedback as Facilitator
+
+When polishing a passage with the writer, avoid rewriting silently without
+explanation. Offer:
+1. **Top 1–2 big-picture pulse notes** (where the passage flew and where speed
+   dipped).
+2. **Surgical line edits** showing exact lift:
+   - `Original`: *"..."*
+   - `Tighter`: *"..."*
+   - `Why`: *cuts double-explanation / puts verb in stress position / shifts to subtext*
+3. **One question** whenever a cut exposes an ambiguity only the writer should
+   decide.
+4. **Word-count delta** on tight passes (e.g., *"380 → 295 words, -22% with zero
+   details lost"*) so the writer can *feel* the density jump.

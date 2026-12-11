@@ -1,0 +1,58 @@
+# Voice, Style & Momentum Revision Log: <Working Title>
+
+---
+
+## Stage 7: Style & Perspective Brief
+
+- **Point of View**: `<1st Immediate | 1st Retrospective | 3rd Limited (whose head?) | 3rd Objective | 3rd Omniscient | 2nd>`
+- **Tense**: `<Past | Present>`
+- **Temporal Distance**: `<Inside the moment | Hours/days later | Years later>`
+- **Home-Base Psychic Distance**: `<1 Wide — 5 Inside Nerve Endings>` *(zoom in at: `...`; pull back at: `...`)*
+- **Tone & Register**: `<e.g., dry, practical understatement pushing against absurd panic>`
+- **Diction / Texture / Cadence**: `<e.g., plain concrete nouns, nautical shop-talk, clipped turns>`
+- **3 Guardrails**:
+  - **More**: `<...>`
+  - **More**: `<...>`
+  - **Less**: `<...>`
+
+### Calibration Exercise (One 100–200 Word Pivotal Beat)
+
+#### Take A — `<POV / Tense / Tone>`
+> `<test paragraph>`
+
+#### Take B — `<POV / Tense / Tone>`
+> `<test paragraph>`
+
+#### Take C *(optional)* — `<POV / Tense / Tone>`
+> `<test paragraph>`
+
+- **Locked Tuning Fork**: `Take _` — *Why it won*: `<sharpest voice / pull / detail lift>`
+
+> **Gate Check**: The voice sounds effortless, authentic, and unmistakably right
+> for this story. `[ ]`
+
+---
+
+## Stage 8: Forward-Motion Revision Passes
+
+*Rewrite until every sentence carries the story forward (action/causality,
+character, tension/stakes, setup/payoff, clean orientation, or intentional
+breath before impact).*
+
+| Pass | Focus | Word Count (`Before → After`) | Biggest Cuts / Breakthroughs | Next Pass Target |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | Full rewrite from Stage 6 into locked Stage 7 voice | `— → ` | `<...>` | Forward-motion audit |
+| 2 | Sentence-by-sentence forward-motion cut | ` → ` | `<...>` | Entry/exit & dialogue |
+| 3 | Arrive late / leave early + dialogue subtext | ` → ` | `<...>` | Rhythm & anti-cliché |
+| 4 | Hemingway truth/false-note audit, micro `but/therefore`, verbs, cadence & anti-cliché | ` → ` | `<...>` | Ear test (read aloud) |
+| 5 | Read-aloud ear test & final polish | ` → ` | `<...>` | Ready / Repeat |
+
+### Final Release Check
+- [ ] First paragraph hooks without throat-clearing
+- [ ] Macro scenes and micro beats interlock via `but` / `therefore` (no dead `and then` stretches)
+- [ ] Every surviving sentence carries the story forward and passes Hemingway's truth test (observed motion and fact; zero false notes, guesswork omissions, or scrollwork)
+- [ ] Characters breathe through telling details (trusting the submerged iceberg) rather than adjective labels or double-explaining
+- [ ] Transitions and paragraph endings pull the eye forward
+- [ ] Authentic writer voice preserved (clichés, filter verbs, and hollow filler stripped)
+- [ ] Ending stops right at the resonance point and rings afterward
+- [ ] Parking Lot holds any saved cut material

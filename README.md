@@ -11,6 +11,7 @@ Codex, Cursor, and other `agentskills.io`-compatible agents).
 | Skill | Description | Path |
 | :--- | :--- | :--- |
 | **`v-model-software-development`** | Full V-Model software development lifecycle covering requirements planning, de-risk planning & quarantined spikes, architecture & ICD design, technical guide creation, timeline & milestone planning, issue ticket tracking, detailed design, traceable implementation, full V&V, and automated bidirectional traceability auditing. Defaults to regulation-free engineering while staying structurally compatible (via an opt-in overlay) with aerospace standards (`DO-178C`, `ARP4754A`, `NASA NPR 7150.2`, `ECSS-E-ST-40C`). | [`skills/v-model-software-development/`](./skills/v-model-software-development/SKILL.md) |
+| **`story-writing`** | Eight-stage story writing facilitator anchored in Hemingway's standard of truth (observed motion/fact, zero false notes, Iceberg Theory) and the Trey Parker / Matt Stone "but / therefore" causal engine — covering spark discovery, character-revealing details, ending/beginning bookending (in either order), episode selection, sequencing, zero-style basic-prose rough drafting, style & perspective calibration, and momentum-driven rewriting. | [`skills/story-writing/`](./skills/story-writing/SKILL.md) |
 
 ---
 
@@ -54,6 +55,11 @@ Skills/
 ├── LICENSE
 ├── README.md
 └── skills/
+    ├── story-writing/
+    │   ├── SKILL.md                  # Eight-stage facilitation workflow & frontmatter
+    │   ├── references/               # Coaching questions, sequencing, POV/style & momentum guides
+    │   └── resources/
+    │       └── templates/            # Optional dossier, beat sheet, rough draft & revision templates
     └── v-model-software-development/
         ├── SKILL.md                  # Core workflow instructions & frontmatter
         ├── references/               # Deep domain & compliance guides (progressive disclosure)
