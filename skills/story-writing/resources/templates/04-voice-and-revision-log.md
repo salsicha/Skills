@@ -49,10 +49,10 @@ do one of two things - reveal character or advance the action."***
 ### Paragraph-by-Paragraph Editing Log
 *Step through one paragraph at a time before moving on:*
 
-| Para # | Where is the "true"? | Character Revealed / Action Progressed | Sensory Experience, Analogy, or Metaphor Lift | Status |
-| :---: | :--- | :--- | :--- | :---: |
-| 1 | `<...>` | `<...>` | `<...>` | `[ ]` |
-| 2 | `<...>` | `<...>` | `<...>` | `[ ]` |
+| Para # | Where is the "true"? | Character Revealed / Action Progressed | Sensory, Analogy, or Metaphor Lift | Themes via Characters, Actions & Metaphors | Status |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| 1 | `<...>` | `<...>` | `<...>` | `<...>` | `[ ]` |
+| 2 | `<...>` | `<...>` | `<...>` | `<...>` | `[ ]` |
 
 ### Final Release Check
 - [ ] Opening skips the tour and starts with something that makes the reader ask a question

@@ -165,7 +165,7 @@ Flag and replace tired autopilot phrases (especially common AI-drafting tics):
 When editing a story with the writer, **never rewrite the entire draft silently
 in one shot**. Step through **one paragraph at a time**:
 
-1. **Spotlight one paragraph** (`Paragraph N of M`) and work through four core
+1. **Spotlight one paragraph** (`Paragraph N of M`) and work through five core
    questions with the writer:
    - *Where is the "true" in this paragraph?* (Locate the honest, observed core
      and flag any performed or vague note.)
@@ -176,6 +176,9 @@ in one shot**. Step through **one paragraph at a time**:
      characters, progress the action, or connect with the deeper truths?*
      *(Keep every image earned and functional—serving character, action, or
      deeper truth rather than decorative scrollwork.)*
+   - *How are we expressing the themes through the characters, actions, and
+     metaphors?* *(Let theme surface through choices, friction, and imagery—not
+     preachy explanation.)*
 2. **Offer surgical line edits** transparently once you align on the paragraph's
    job:
    - `Original`: *"..."*

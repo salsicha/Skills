@@ -149,13 +149,15 @@ that thread before consulting another prompt.
 ## Stage 8: Rewriting for Momentum *(One Paragraph at a Time)*
 
 ### Core Paragraph-by-Paragraph Editing Questions
-Step through one paragraph at a time and work through these four anchors before
+Step through one paragraph at a time and work through these five anchors before
 advancing to the next paragraph:
 - **Where is the "true" in this paragraph?**
 - **What does this paragraph show about the characters?**
 - **How does it progress the action?**
 - **What sensory experiences, analogies, or metaphors could show the characters,
   progress the action, or connect with the deeper truths?**
+- **How are we expressing the themes through the characters, actions, and
+  metaphors?**
 
 ### Follow-Up Line-Tightening Prompts
 - Point to the first sentence in this paragraph where your own eye starts to

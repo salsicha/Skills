@@ -367,6 +367,7 @@ these with the writer before revising and moving to the next paragraph:
 - **What does this paragraph show about the characters?**
 - **How does it progress the action?**
 - **What sensory experiences, analogies, or metaphors could show the characters, progress the action, or connect with the deeper truths?**
+- **How are we expressing the themes through the characters, actions, and metaphors?** (Embody themes through lived behavior and imagery rather than stating them outright.)
 
 Guide the writer through tight, purposeful passes rather than vague
 "make it better" rewrites:
