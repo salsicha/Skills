@@ -73,6 +73,9 @@ Every stage below serves three foundational principles:
 
 ### Core Guardrails
 
+- **Every piece gets outlined**: Complete the five-part **Story Outline**
+  before Stage 6 (Logline, Query letter, What everyone wants, Opening scene
+  flipped, and one-line Beats).
 - **Skip the tour**: Open with something that immediately makes the reader ask
   a question—never a guided tour of background, setting, or premise.
 - **Protect stage separation**: Resist decorating prose during discovery or the
@@ -101,7 +104,7 @@ forcing files):
 ```text
 stories/<story-slug>/
 ├── 01-story-dossier.md          # Stages 1–2: Spark, raw detail dump, telling character details
-├── 02-architecture-and-beats.md # Stages 3–5: Beginning & ending, episodes, sequenced beats, parking lot
+├── 02-architecture-and-beats.md # Stages 3–5: Mandatory 5-part Story Outline, episodes, beats, parking lot
 ├── 03-basic-rough-draft.md      # Stage 6: Bare-bones skeleton draft + structural stress test
 ├── 04-voice-and-revision-log.md # Stages 7–8: Style/POV brief, calibration test, momentum passes
 └── draft-final.md               # Finished story
@@ -257,6 +260,20 @@ episodes, which need not match the order events occurred on a calendar.
 - **Gate Check**: Every transition snaps with causality, contrast, or
   deliberate tension, and the sequence builds unmistakable pull toward the
   ending.
+
+#### Mandatory Story Outline (Complete Before Stage 6)
+
+Every piece—short story, novel, essay, memoir, or spoken story—must have a
+completed **five-part outline** (recorded in
+[`02-architecture-and-beats.md`](./resources/templates/02-architecture-and-beats.md);
+see [`references/structure-and-sequencing.md`](./references/structure-and-sequencing.md)
+for structure options):
+
+1. **Logline**: `"[Protagonist] wants [goal], but [obstacle]. If they fail, [what they lose]."`
+2. **Query letter**: *"About a page on what your story is about and why anyone should care."*
+3. **What everyone wants**: *"Protagonist, antagonist, side characters."* (Concrete desires—not vague moods—so characters collide naturally.)
+4. **Opening scene, flipped**: *"Where they start, and where they end up (for now)."* (Pair the opening image/state directly against its transformed ending mirror.)
+5. **Beats**: *"Pick a structure and write one line for each beat."* (Choose a structure—e.g., 3-Act, Story Circle, Save the Cat, Fichtean Curve, Kishōtenketsu, or 5-Beat Arc—and connect every one-line beat via `BUT` / `THEREFORE`.)
 
 ### Stage 6: Write a Rough Draft in the Most Basic Prose Possible
 

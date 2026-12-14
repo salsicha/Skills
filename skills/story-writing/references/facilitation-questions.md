@@ -106,6 +106,12 @@ that thread before consulting another prompt.
   1 and 2?
 - Are two back-to-back episodes hitting the exact same emotional note? Which
   one should go, merge, or move?
+- **Five-part outline check**:
+  - Fill in the **Logline** cold: `"[Protagonist] wants [goal], but [obstacle]. If they fail, [what they lose]."` Which blank feels weakest?
+  - For the **Query letter**: pitch me this story in about a page—what actually happens, and why should a stranger care?
+  - For **What everyone wants**: what does the antagonist—and each side character—want *independently* of the protagonist?
+  - For **Opening scene, flipped**: put where they start and where they end up (for now) side by side—what visibly flipped?
+  - For **Beats**: which structure fits this piece best, and can you summarize every single beat in one honest line connected by `BUT` or `THEREFORE`?
 
 ---
 

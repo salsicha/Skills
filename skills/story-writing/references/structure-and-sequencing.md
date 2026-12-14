@@ -143,3 +143,39 @@ Apply `BUT` / `THEREFORE` at **two zoom levels**:
   world's pushback (`but`), and the character's sharper counter-move
   (`therefore`). When a *single scene* feels aimless, its internal beats are
   usually lined up with *"and then"*.
+
+---
+
+## 5. The Mandatory Five-Part Story Outline & Structure Menu
+
+Complete all five sections before drafting Stage 6 so the story's engine,
+stakes, and character collisions are airtight:
+
+1. **Logline** — `"[Protagonist] wants [goal], but [obstacle]. If they fail, [what they lose]."`
+   - Test: If you can't name a concrete goal, a real obstacle, and a specific
+     loss, the central tension is still mushy. Tighten it before writing pages.
+2. **Query Letter** — *"About a page on what your story is about and why anyone should care."*
+   - Aim for ~250–400 words in plain, energetic prose: the hook/premise, the
+     protagonist and what they want, the escalating collision, what's at stake,
+     and the human truth that makes a stranger care. (Skip throat-clearing and
+     don't summarize every subplot.)
+3. **What Everyone Wants** — *"Protagonist, antagonist, side characters."*
+   - Give *every* recurring character a clear, active want—even minor ones.
+     Stories spark when side characters aren't furniture or helpful kiosks,
+     because their private agendas cut across the protagonist's path (`BUT`).
+4. **Opening Scene, Flipped** — *"Where they start, and where they end up (for now)."*
+   - Pair the exact opening state (skipping the tour with a question-sparking
+     moment) directly against the transformed ending state. The "(for now)"
+     keeps endings feeling alive and true rather than artificially tied up.
+5. **Beats** — *"Pick a structure and write one line for each beat."*
+   - Pick the framework that best fits the story's shape, write **one crisp line
+     per beat**, and verify every joint with **`BUT` / `THEREFORE`**:
+
+| Structure | Beat Spine | Best Fit |
+| :--- | :--- | :--- |
+| **3-Act Structure** | Hook / Inciting Incident → Plot Point 1 → Rising Complications → Midpoint Shift → All Is Lost → Climax → Flipped Resolution | Most fiction, novels, feature scripts, longform narrative |
+| **Dan Harmon Story Circle (8)** | You (Zone of Comfort) → Need (Want something) → Go (Unfamiliar situation) → Search (Adapt) → Find (Get what they wanted) → Take (Pay a heavy price) → Return (Familiar situation) → Change (Having changed) | Character-driven arcs, tight episodes, personal change stories |
+| **Fichtean Curve** | Open in crisis → Escalating Crisis 1 → Crisis 2 → Crisis 3 → Climax → Brief Falling Resonance | Short stories, thrillers, essays that skip exposition entirely |
+| **Save the Cat (Compact)** | Opening Image → Setup/Theme → Catalyst → Debate → Break into Two → Fun & Games → Midpoint → Bad Guys Close In → All Is Lost → Dark Night → Break into Three → Finale → Final Image (Flipped) | Commercial fiction, novels, plot-tight screen stories |
+| **Kishōtenketsu (4)** | Ki (Introduction) → Shō (Development) → Ten (Twist / unexpected reframing) → Ketsu (Reconciliation / new synthesis) | Literary short stories, personal essays, twist-without-villain narratives |
+| **5-Beat Spoken / Moth Arc** | Opening Question (Skip the tour) → High-Stakes Attempt → Complication / Reversal → Moment of Truth / Choice → Flipped Landing | Spoken stories, memoir pieces, flash nonfiction |
