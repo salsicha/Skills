@@ -19,6 +19,13 @@ beginning. Aim for one of these proven **deltas**:
 | **Escalated Return** | Seemingly small crack or quirk | Crack swallows the room (or is quietly accepted) | Inevitability born from early specificity |
 | **Withheld Question Answered** | Arresting consequence or odd fact opens the door | True cause clicks cleanly into place | Sustained curiosity across the entire arc |
 
+> **Opening Rule of Thumb**: **Skip the tour, start with something that makes
+> the reader ask a question.** Don't walk the reader through the town, the
+> backstory, or the daily routine before the story starts. Drop straight into
+> an anomaly, choice, or charged image (*"Every Tuesday my uncle checked the
+> mailbox with oven mitts"*) — readers gladly absorb context *after* they have
+> a question they want answered.
+>
 > **Ending Rule of Thumb**: Stop at the *resonance point*, not the *debrief*.
 > Once the emotional or narrative shift occurs, resist adding an explanatory
 > bow (*"And that's when I learned that family really is everything."*).

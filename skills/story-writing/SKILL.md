@@ -3,16 +3,18 @@ name: story-writing
 description: >-
   Facilitates writers in crafting compelling, memorable stories grounded in
   Hemingway's standard of truth (observed fact and emotion, zero false notes,
-  Iceberg Theory omission) and the Trey Parker / Matt Stone "but / therefore"
-  causal spine. Follows a disciplined eight-stage process: finding an
-  interesting spark, gathering rich character-revealing details, anchoring the
-  ending and beginning (in either order), identifying episodes and main events,
-  sequencing them via "but / therefore," writing a rough draft in the most
-  basic prose possible, intentionally choosing style and perspective, and
-  rewriting until every sentence is true and drives the story forward with
-  momentum. Use when a user wants to brainstorm, develop, outline, draft,
-  co-write, coach, edit, or polish fiction, creative nonfiction, memoir,
-  personal essays, narrative journalism, or spoken stories.
+  Iceberg Theory omission), the Trey Parker / Matt Stone "but / therefore"
+  causal spine, and the rule that every sentence must do one of two things -
+  reveal character or advance the action. Follows a disciplined eight-stage
+  process: finding an interesting spark, gathering rich character-revealing
+  details, anchoring the ending and beginning (in either order), identifying
+  episodes and main events, sequencing them via "but / therefore," writing a
+  rough draft in the most basic prose possible, intentionally choosing style
+  and perspective, and rewriting until every sentence is true, reveals
+  character or advances the action, and keeps momentum going. Use when a user
+  wants to brainstorm, develop, outline, draft, co-write, coach, edit, or
+  polish fiction, creative nonfiction, memoir, personal essays, narrative
+  journalism, or spoken stories.
 ---
 
 # Story Writing Facilitator
@@ -44,9 +46,9 @@ Start by confirming (or inferring from context) which mode the writer wants:
    prose (Stage 8) to hide a missing spark (Stage 1), flat character details
    (Stage 2), weak ending (Stage 3), or slack sequence (Stage 5).
 
-### Two Narrative Pillars
+### Three Narrative Pillars
 
-Every stage below serves two foundational principles:
+Every stage below serves three foundational principles:
 
 1. **Anchored in What Is "True" (Hemingway's Sense)**: Even in invented
    fiction, *"true"* means **honest, observed human reality** — capturing the
@@ -63,9 +65,16 @@ Every stage below serves two foundational principles:
    will) or **"therefore"** (direct consequence, escalating fallout). If
    *"and then"* fits between two beats, flag it and rebuild the causal link —
    or cut the stray beat.
+3. **Every Sentence Earns Its Place (Kurt Vonnegut)**: **"Every sentence must
+   do one of two things - reveal character or advance the action."** Even
+   description, orientation, and setup should happen *through* what a character
+   notices, values, or does—or by shifting the situation forward. The strongest
+   sentences do both at once; any sentence doing neither gets cut or fused.
 
 ### Core Guardrails
 
+- **Skip the tour**: Open with something that immediately makes the reader ask
+  a question—never a guided tour of background, setting, or premise.
 - **Protect stage separation**: Resist decorating prose during discovery or the
   Stage 6 rough draft. Pretty sentences hide structural cracks.
 - **Preserve authentic edges**: Keep the writer's idiosyncratic phrasing,
@@ -179,20 +188,22 @@ end feels clearer right now — start there.**
   one or two beats *earlier* than the writer's first instinct — cut the speech
   explaining the moral). Then work backward to ask: *Where must the character
   or reader start so that ending feels both surprising and inevitable?*
-- **If starting with the beginning**: Find the latest possible moment before
-  the status quo tilts — an active moment that hooks attention, establishes
-  who is here and what matters, and opens an implicit question. Then explore
-  2–3 possible endings that answer, invert, pay off, or complicate that opening
-  question.
+- **If starting with the beginning**: **Skip the tour, start with something
+  that makes the reader ask a question.** Cut the guided tour of setting,
+  backstory, family tree, or morning routine; drop straight into the latest
+  possible moment before the status quo tilts — an odd action, contradiction,
+  or charged line that immediately triggers *"wait, why?"* or *"what happens
+  next?"*. Then explore 2–3 possible endings that answer, invert, pay off, or
+  complicate that opening question.
 - Check the **Delta** between beginning and ending: What changed? (Status,
   belief, relationship, secret revealed, irreversible choice, or the *reader's*
   understanding of the exact same fact.)
 - Record in
   [`02-architecture-and-beats.md`](./resources/templates/02-architecture-and-beats.md).
 
-- **Gate Check**: The beginning opens a compelling question or tension, and the
-  ending delivers a resonant change or reframe that mirrors, pays off, or
-  inverts it.
+- **Gate Check**: The beginning skips the tour and makes the reader ask a
+  question immediately, and the ending delivers a resonant change or reframe
+  that mirrors, pays off, or inverts it.
 
 ### Stage 4: Identify the Episodes and Main Events
 
@@ -333,20 +344,24 @@ Guide the writer through tight, purposeful passes rather than vague
 1. **Pass 1 — Full Voice Translation**: Rewrite from the Stage 6 skeleton into
    the locked Stage 7 voice, weaving in the starred Stage 2 telling details so
    they land as live action rather than static description.
-2. **Pass 2 — The Forward-Motion Audit (Sentence by Sentence)**: Test every
-   sentence against one question: **What work does this sentence do right
-   now?** A sentence stays only if it does at least one of these *actively*:
-   - Advances action or causality
-   - Reveals, deepens, or complicates character
-   - Raises, twists, or sharpens tension and stakes
-   - Plants a necessary setup or fires a payoff
-   - Reorients time, place, or reader understanding cleanly
-   - Shapes tempo deliberately right before a beat or turn (breath before impact)
-   Cut, merge, or sharpen any sentence that stalls, repeats the prior beat,
-   narrates routine logistics ("she parked, grabbed her keys, opened the door"),
-   clears its throat, or explains an emotion the action already proved.
+2. **Pass 2 — The Forward-Motion Audit (Sentence by Sentence)**: Enforce the
+   core rule on every single line: **"Every sentence must do one of two things
+   - reveal character or advance the action."**
+   - **Reveal character**: exposes desire, contradiction, flaw, voice, humor,
+     blind spot, relationship, or how this person sees the world.
+   - **Advance the action**: pushes causality (`but` / `therefore`), raises
+     stakes, shifts knowledge, plants or detonates a turning point, or changes
+     the physical/emotional situation.
+   - *(Best of all: make a single sentence do both at once — fold setting,
+     orientation, and setup directly into live action or character perception.)*
+   Cut, merge, or sharpen any sentence that does neither — or that repeats the
+   prior beat, narrates routine logistics ("she parked, grabbed her keys,
+   opened the door"), clears its throat, or explains an emotion the action
+   already proved.
 3. **Pass 3 — Entry, Exit & Dialogue Tightening**:
-   - **Arrive late, leave early** inside every episode.
+   - **Skip the tour** at the opening (and **arrive late, leave early** inside
+     every episode): make sure paragraph one sparks an immediate question
+     rather than warming up with background.
    - End scenes and paragraphs on sharp turns, loaded details, questions, or
      quiet detonations that tug the reader into the next line.
    - Trim small talk from dialogue; sharpen **subtext** (what characters dodge,
@@ -375,6 +390,7 @@ tightened suggestion -> crisp one-line reason referencing momentum, clarity,
 or voice) so the writer learns to spot drag instinctively.
 
 - **Gate Check**: Start at sentence one and read straight through without a
-  single slack or false sentence; scenes interlock via `but` / `therefore`,
-  characters breathe through observed truth and telling details, and the final
-  line rings from the weight beneath the surface.
+  single slack or false sentence; every sentence reveals character or advances
+  the action, scenes interlock via `but` / `therefore`, characters breathe
+  through observed truth and telling details, and the final line rings from the
+  weight beneath the surface.

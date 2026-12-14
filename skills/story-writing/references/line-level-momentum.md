@@ -8,32 +8,33 @@ forward**.
 
 ## 1. The Forward-Motion Sentence Test
 
-Kurt Vonnegut famously advised that every sentence should either reveal
-character or advance the action. Broadened slightly for high-craft fiction and
-nonfiction, keep a sentence **only** if it actively executes at least one job:
+> **"Every sentence must do one of two things - reveal character or advance the
+> action."** — Kurt Vonnegut
 
-1. **Action / Causality** — Something happens, collides, or forces the next
-   event.
-2. **Character** — Shows desire, flaw, humor, voice, blind spot, or shift in
-   relationship.
-3. **Tension / Stakes** — Tightens the screw, raises the cost, or deepens a
-   question.
-4. **Setup / Payoff** — Plants a detail quietly now that will detonate later (or
-   fires one already planted).
-5. **Orientation** — Anchors *where/when/who* in the fewest crisp strokes so
-   confusion never stalls speed.
-6. **Intentional Breath** — A deliberate quiet beat *immediately* before or
-   after impact so the shock lands twice as hard.
+Apply this rule ruthlessly to every sentence in Stage 8:
 
-If a sentence performs **zero** of those jobs — or merely repeats the exact job
-the sentence beside it just performed **— cut it or fuse the two into one
-stronger line**.
+1. **Reveal Character** — Exposes desire, flaw, contradiction, humor, blind
+   spot, voice, relationship, or how this specific mind filters the room.
+2. **Advance the Action** — Moves causality (`but` / `therefore`), escalates
+   tension or stakes, plants or fires a payoff, shifts what is known, or
+   changes the physical/emotional state of the scene.
+
+**Do not carve out loopholes for static scenery or backstory.** Orientation,
+setting, and necessary context earn their oxygen when folded *into* character
+or action (e.g., describing the rain *through* the broken wiper blade the
+character keeps ignoring, rather than pausing the story for a weather report).
+The finest sentences accomplish **both** at once.
+
+If a sentence does **neither** — or merely repeats what the adjacent sentence
+already revealed or advanced — **cut it or fuse the two into one sharper
+line**.
 
 ---
 
 ## 2. The Eight Biggest Momentum Killers (Before → After)
 
-### 1. Throat-Clearing Openings
+### 1. Throat-Clearing & "Guided Tour" Openings
+**Skip the tour, start with something that makes the reader ask a question.**
 - *Before*: "Looking back on it now, I suppose the whole misunderstanding really
   started to take shape sometime around mid-October, when the weather was
   turning crisp and neither of us was communicating well."

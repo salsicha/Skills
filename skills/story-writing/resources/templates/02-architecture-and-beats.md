@@ -5,9 +5,9 @@
 ## Stage 3: Ending & Beginning (Start With Whichever Feels Stronger)
 
 - **Anchored First**: `Ending` | `Beginning`
-- **Beginning** *(latest moment before the status quo tilts + implicit question)*:
+- **Beginning** *(skip the tour — start with something that makes the reader ask a question)*:
   - `<Image, action, or line>`
-  - *Question opened*: `<what makes the reader keep going>`
+  - *Question sparked*: `<the immediate question the reader wants answered>`
 - **Ending** *(exact resonance point — stop before over-explaining)*:
   - `<Final image, choice, reframe, or line>`
 - **The Delta** *(what changed between beginning and ending)*:

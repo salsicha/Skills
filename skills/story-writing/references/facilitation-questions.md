@@ -65,6 +65,9 @@ that thread before consulting another prompt.
   that wasn't true at the start?
 
 ### Starting at the Beginning
+- **Skip the tour**: If we cut your first two paragraphs of setup and open
+  directly on something that makes the reader ask a question, what single
+  image, action, or line hooks us right away?
 - Looking at that ending, where is the exact opposite emotional or factual
   spot we could open so the distance feels electric?
 - What is the **latest possible moment** this story can start and still have

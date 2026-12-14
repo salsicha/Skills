@@ -35,22 +35,21 @@
 
 ## Stage 8: Forward-Motion Revision Passes
 
-*Rewrite until every sentence carries the story forward (action/causality,
-character, tension/stakes, setup/payoff, clean orientation, or intentional
-breath before impact).*
+*Rewrite until every sentence carries the story forward: **"Every sentence must
+do one of two things - reveal character or advance the action."***
 
 | Pass | Focus | Word Count (`Before → After`) | Biggest Cuts / Breakthroughs | Next Pass Target |
 | :---: | :--- | :---: | :--- | :--- |
 | 1 | Full rewrite from Stage 6 into locked Stage 7 voice | `— → ` | `<...>` | Forward-motion audit |
-| 2 | Sentence-by-sentence forward-motion cut | ` → ` | `<...>` | Entry/exit & dialogue |
+| 2 | Sentence-by-sentence audit: reveal character or advance the action | ` → ` | `<...>` | Entry/exit & dialogue |
 | 3 | Arrive late / leave early + dialogue subtext | ` → ` | `<...>` | Rhythm & anti-cliché |
 | 4 | Hemingway truth/false-note audit, micro `but/therefore`, verbs, cadence & anti-cliché | ` → ` | `<...>` | Ear test (read aloud) |
 | 5 | Read-aloud ear test & final polish | ` → ` | `<...>` | Ready / Repeat |
 
 ### Final Release Check
-- [ ] First paragraph hooks without throat-clearing
+- [ ] Opening skips the tour and starts with something that makes the reader ask a question
 - [ ] Macro scenes and micro beats interlock via `but` / `therefore` (no dead `and then` stretches)
-- [ ] Every surviving sentence carries the story forward and passes Hemingway's truth test (observed motion and fact; zero false notes, guesswork omissions, or scrollwork)
+- [ ] Every surviving sentence does one of two things - reveals character or advances the action - and passes Hemingway's truth test (observed motion and fact; zero false notes, guesswork omissions, or scrollwork)
 - [ ] Characters breathe through telling details (trusting the submerged iceberg) rather than adjective labels or double-explaining
 - [ ] Transitions and paragraph endings pull the eye forward
 - [ ] Authentic writer voice preserved (clichés, filter verbs, and hollow filler stripped)
