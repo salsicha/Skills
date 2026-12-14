@@ -46,6 +46,14 @@ do one of two things - reveal character or advance the action."***
 | 4 | Hemingway truth/false-note audit, micro `but/therefore`, verbs, cadence & anti-cliché | ` → ` | `<...>` | Ear test (read aloud) |
 | 5 | Read-aloud ear test & final polish | ` → ` | `<...>` | Ready / Repeat |
 
+### Paragraph-by-Paragraph Editing Log
+*Step through one paragraph at a time before moving on:*
+
+| Para # | Where is the "true"? | Character Revealed / Action Progressed | Sensory Experience, Analogy, or Metaphor Lift | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | `<...>` | `<...>` | `<...>` | `[ ]` |
+| 2 | `<...>` | `<...>` | `<...>` | `[ ]` |
+
 ### Final Release Check
 - [ ] Opening skips the tour and starts with something that makes the reader ask a question
 - [ ] Macro scenes and micro beats interlock via `but` / `therefore` (no dead `and then` stretches)

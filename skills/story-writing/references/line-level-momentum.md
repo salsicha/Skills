@@ -160,17 +160,26 @@ Flag and replace tired autopilot phrases (especially common AI-drafting tics):
 
 ---
 
-## 6. How to Deliver Tight Line-Edit Feedback as Facilitator
+## 6. Paragraph-by-Paragraph Editing Protocol & Line-Edit Feedback
 
-When polishing a passage with the writer, avoid rewriting silently without
-explanation. Offer:
-1. **Top 1–2 big-picture pulse notes** (where the passage flew and where speed
-   dipped).
-2. **Surgical line edits** showing exact lift:
+When editing a story with the writer, **never rewrite the entire draft silently
+in one shot**. Step through **one paragraph at a time**:
+
+1. **Spotlight one paragraph** (`Paragraph N of M`) and work through four core
+   questions with the writer:
+   - *Where is the "true" in this paragraph?* (Locate the honest, observed core
+     and flag any performed or vague note.)
+   - *What does this paragraph show about the characters?*
+   - *How does it progress the action?* (Check how it pushes `but` / `therefore`
+     into the next paragraph.)
+   - *What sensory experiences, analogies, or metaphors could show the
+     characters, progress the action, or connect with the deeper truths?*
+     *(Keep every image earned and functional—serving character, action, or
+     deeper truth rather than decorative scrollwork.)*
+2. **Offer surgical line edits** transparently once you align on the paragraph's
+   job:
    - `Original`: *"..."*
    - `Tighter`: *"..."*
-   - `Why`: *cuts double-explanation / puts verb in stress position / shifts to subtext*
-3. **One question** whenever a cut exposes an ambiguity only the writer should
-   decide.
-4. **Word-count delta** on tight passes (e.g., *"380 → 295 words, -22% with zero
-   details lost"*) so the writer can *feel* the density jump.
+   - `Why`: *cuts double-explanation / grounds truth in sensory fact / sharpens character reveal / advances action*
+3. **Lock or refine** that paragraph (noting word-count delta when tightening,
+   e.g. *"94 → 68 words"*), then step cleanly to `Paragraph N + 1`.

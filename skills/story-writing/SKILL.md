@@ -44,7 +44,9 @@ Start by confirming (or inferring from context) which mode the writer wants:
 3. **Mid-Stream Editor**: When the writer brings an existing draft, diagnose
    **which stage the deepest issue lives in** before line-editing. Never polish
    prose (Stage 8) to hide a missing spark (Stage 1), flat character details
-   (Stage 2), weak ending (Stage 3), or slack sequence (Stage 5).
+   (Stage 2), weak ending (Stage 3), or slack sequence (Stage 5). Once the
+   structure holds, step through the draft **one paragraph at a time** using
+   the Stage 8 Paragraph-by-Paragraph Editing Loop.
 
 ### Three Narrative Pillars
 
@@ -354,6 +356,17 @@ Now rewrite the basic rough draft into the chosen style and perspective — then
 revise iteratively until **not a single dead sentence remains**. Use
 [`references/line-level-momentum.md`](./references/line-level-momentum.md) for
 concrete diagnostics.
+
+#### Paragraph-by-Paragraph Editing Loop
+
+When editing a story, **step through one paragraph at a time** rather than
+rewriting the whole draft in one dump. For each paragraph, answer questions like
+these with the writer before revising and moving to the next paragraph:
+
+- **Where is the "true" in this paragraph?** (Observed fact/emotion vs. filler or false note)
+- **What does this paragraph show about the characters?**
+- **How does it progress the action?**
+- **What sensory experiences, analogies, or metaphors could show the characters, progress the action, or connect with the deeper truths?**
 
 Guide the writer through tight, purposeful passes rather than vague
 "make it better" rewrites:
