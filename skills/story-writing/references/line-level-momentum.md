@@ -6,15 +6,21 @@ forward**.
 
 ---
 
-## 1. The Forward-Motion Sentence Test
+## 1. Opening Tension & The Forward-Motion Sentence Test
 
-> **"Every sentence must do one of two things - reveal character or advance the
-> action."** — Kurt Vonnegut
+> **Stories are about tension, tension comes from characters. Characters are
+> about desire, contradiction, and transformation.**
+> **Does the opening establish the tension? Does every following sentence
+> illustrate character or advance the action?**
+> *"Every sentence must do one of two things - reveal character or advance the
+> action."* — Kurt Vonnegut
 
-Apply this rule ruthlessly to every sentence in Stage 8:
+Check the opening first — does it establish character-driven tension right
+away? — then apply the sentence rule ruthlessly to every line that follows:
 
-1. **Reveal Character** — Exposes desire, flaw, contradiction, humor, blind
-   spot, voice, relationship, or how this specific mind filters the room.
+1. **Illustrate / Reveal Character** — Exposes **desire**, **contradiction**,
+   **transformation**, flaw, humor, blind spot, voice, relationship, or how
+   this specific mind filters the room.
 2. **Advance the Action** — Moves causality (`but` / `therefore`), escalates
    tension or stakes, plants or fires a payoff, shifts what is known, or
    changes the physical/emotional state of the scene.

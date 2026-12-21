@@ -25,8 +25,11 @@ that thread before consulting another prompt.
 
 ---
 
-## Stage 2: Excavating Character-Revealing Details
+## Stage 2: Excavating Character-Revealing Details *(Desire, Contradiction, Transformation)*
 
+- *Stories are about tension, and tension comes from characters*: What does this
+  person fiercely want, what inner or outer **contradiction** fights that
+  desire, and how will that pressure **transform** them?
 - Describe this person without using any personality adjectives. What is in
   their pockets, on their passenger seat, or taped to their fridge?
 - What do they claim to care about — and what small habit quietly contradicts
@@ -65,9 +68,10 @@ that thread before consulting another prompt.
   that wasn't true at the start?
 
 ### Starting at the Beginning
-- **Skip the tour**: If we cut your first two paragraphs of setup and open
-  directly on something that makes the reader ask a question, what single
-  image, action, or line hooks us right away?
+- **Does the opening establish the tension?** If we cut your first two
+  paragraphs of setup and skip the tour to open on character-driven friction
+  that makes the reader ask a question, what single image, action, or line
+  hooks us right away?
 - Looking at that ending, where is the exact opposite emotional or factual
   spot we could open so the distance feels electric?
 - What is the **latest possible moment** this story can start and still have

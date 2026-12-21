@@ -48,30 +48,32 @@ Start by confirming (or inferring from context) which mode the writer wants:
    structure holds, step through the draft **one paragraph at a time** using
    the Stage 8 Paragraph-by-Paragraph Editing Loop.
 
-### Three Narrative Pillars
+### Core Narrative Principles
 
-Every stage below serves three foundational principles:
+Every stage below serves four foundational principles:
 
-1. **Anchored in What Is "True" (Hemingway's Sense)**: Even in invented
-   fiction, *"true"* means **honest, observed human reality** — capturing the
-   actual sequence of motion, choice, and concrete fact that *produces* an
-   emotion rather than faking it with melodrama, borrowed tropes, or decorative
-   "scrollwork" (*A Moveable Feast* / *Death in the Afternoon*). Write from the
-   *one truest sentence you know*; build an **iceberg** of deep, real detail in
-   Stage 2 so that what gets omitted in Stage 8 still carries felt weight
-   beneath the surface — never omitting out of vagueness, and never leaving a
-   line that rings false.
-2. **The "But / Therefore" Engine (Trey Parker & Matt Stone)**: Never stitch a
-   story together with *"and then … and then …"*. Every main event and scene
-   beat connects to the next with **"but"** (complication, reversal, opposing
-   will) or **"therefore"** (direct consequence, escalating fallout). If
-   *"and then"* fits between two beats, flag it and rebuild the causal link —
-   or cut the stray beat.
-3. **Every Sentence Earns Its Place (Kurt Vonnegut)**: **"Every sentence must
-   do one of two things - reveal character or advance the action."** Even
-   description, orientation, and setup should happen *through* what a character
-   notices, values, or does—or by shifting the situation forward. The strongest
-   sentences do both at once; any sentence doing neither gets cut or fused.
+1. **Tension Comes From Characters**: **Stories are about tension, tension
+   comes from characters. Characters are about desire, contradiction, and
+   transformation.** Build tension from what characters want, the contradictions
+   and obstacles colliding with that want, and how the pressure transforms them.
+2. **Anchored in What Is "True" (Hemingway's Sense)**: Even in invented
+   fiction, *"true"* means **honest, observed human reality** — the actual
+   sequence of motion, choice, and concrete fact that *produces* an emotion
+   rather than melodrama, borrowed tropes, or decorative "scrollwork" (*A
+   Moveable Feast* / *Death in the Afternoon*). Write from the *one truest
+   sentence you know*; build an **iceberg** of deep detail in Stage 2 so what
+   gets omitted in Stage 8 still carries felt weight — never omitting out of
+   vagueness, and never leaving a false note.
+3. **The "But / Therefore" Engine (Trey Parker & Matt Stone)**: Never stitch a
+   story together with *"and then … and then …"*. Connect every beat with
+   **"but"** (complication, reversal, opposing will) or **"therefore"** (direct
+   consequence). Flag every *"and then"* and rebuild the link or cut the beat.
+4. **Opening Tension & Sentence Discipline (Kurt Vonnegut)**: Ask two ruthless
+   questions of every draft: **Does the opening establish the tension? Does
+   every following sentence illustrate character or advance the action?**
+   (*"Every sentence must do one of two things - reveal character or advance
+   the action."*) Fold setting, orientation, and setup into character perception
+   or live action; cut or fuse any sentence doing neither.
 
 ### Core Guardrails
 
@@ -169,9 +171,11 @@ observed, true details** — never from adjective lists.
    smells, weather, lighting, wear-and-tear), routines, possessions, exact
    turns of phrase, awkward silences, physical tics, small lies, pets,
    schedules, money, and what people do when they think nobody is watching.
-2. Ask probing follow-ups targeting **character under pressure** and
-   **contradiction** (e.g., a surgeon who bites their nails, a thief who locks
-   the door behind them, what someone protects first when trouble hits).
+2. Ask probing follow-ups targeting the three engines of character —
+   **desire**, **contradiction**, and **transformation** (what they want,
+   how their habits or choices contradict what they claim — e.g., a surgeon who
+   bites their nails, a thief who locks the door behind them — and what pressure
+   could force them to change).
 3. For nonfiction/memoir, ask what the writer actually observed, remembers
    verbatim vs. approximately, or still needs to verify via research or
    interviews.
@@ -206,9 +210,9 @@ end feels clearer right now — start there.**
 - Record in
   [`02-architecture-and-beats.md`](./resources/templates/02-architecture-and-beats.md).
 
-- **Gate Check**: The beginning skips the tour and makes the reader ask a
-  question immediately, and the ending delivers a resonant change or reframe
-  that mirrors, pays off, or inverts it.
+- **Gate Check**: The beginning skips the tour, establishes the tension, and
+  makes the reader ask a question immediately; the ending delivers a resonant
+  change or reframe that mirrors, pays off, or inverts it.
 
 ### Stage 4: Identify the Episodes and Main Events
 
@@ -420,8 +424,8 @@ When delivering line feedback, present edits transparently (original ->
 tightened suggestion -> crisp one-line reason referencing momentum, clarity,
 or voice) so the writer learns to spot drag instinctively.
 
-- **Gate Check**: Start at sentence one and read straight through without a
-  single slack or false sentence; every sentence reveals character or advances
-  the action, scenes interlock via `but` / `therefore`, characters breathe
-  through observed truth and telling details, and the final line rings from the
-  weight beneath the surface.
+- **Gate Check**: The opening establishes the tension; every following sentence
+  illustrates character or advances the action with zero slack or false notes;
+  scenes interlock via `but` / `therefore`; characters breathe through desire,
+  contradiction, transformation, and observed truth; and the final line rings
+  from the weight beneath the surface.

@@ -33,8 +33,9 @@
 ### 4. Opening Scene, Flipped
 > *"Where they start, and where they end up (for now)."*
 
-- **Where they start (Opening Scene)** *(skip the tour — start with something that makes the reader ask a question)*:
+- **Where they start (Opening Scene)** *(skip the tour — establish the tension and make the reader ask a question)*:
   - `<Image, action, or line>`
+  - *Tension established*: `<the character-driven friction live from sentence one>`
   - *Question sparked*: `<the immediate question the reader wants answered>`
 - **Where they end up (for now) (Flipped Ending)**:
   - `<Final image, choice, reframe, or line>`

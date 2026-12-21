@@ -32,11 +32,13 @@ awkward moments, tiny habits, and unflattering truths.)*
 
 - ...
 
-### Character Snapshots (Actions & Artifacts — No Adjective Lists)
+### Character Snapshots (Desire, Contradiction & Transformation — No Adjective Lists)
+*Stories are about tension; tension comes from characters.*
 
 #### `<Character Name / Role>`
-- **What they want**: `<concrete desire>`
+- **Desire (what they want)**: `<concrete desire>`
 - **Contradiction**: `<what they claim or project vs. what they actually do>`
+- **Transformation**: `<how pressure changes, hardens, or reframes them (for now)>`
 - **Habits / physical tics / gestures**: `<specifics>`
 - **Objects / clothes / environment that give them away**: `<specifics>`
 - **Exact lines or verbal patterns**: `"..."`

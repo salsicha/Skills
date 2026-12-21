@@ -55,9 +55,9 @@ do one of two things - reveal character or advance the action."***
 | 2 | `<...>` | `<...>` | `<...>` | `<...>` | `[ ]` |
 
 ### Final Release Check
-- [ ] Opening skips the tour and starts with something that makes the reader ask a question
+- [ ] Opening skips the tour, establishes the tension, and makes the reader ask a question
 - [ ] Macro scenes and micro beats interlock via `but` / `therefore` (no dead `and then` stretches)
-- [ ] Every surviving sentence does one of two things - reveals character or advances the action - and passes Hemingway's truth test (observed motion and fact; zero false notes, guesswork omissions, or scrollwork)
+- [ ] Every following sentence illustrates character (desire, contradiction, transformation) or advances the action, and passes Hemingway's truth test (observed motion and fact; zero false notes, guesswork omissions, or scrollwork)
 - [ ] Characters breathe through telling details (trusting the submerged iceberg) rather than adjective labels or double-explaining
 - [ ] Transitions and paragraph endings pull the eye forward
 - [ ] Authentic writer voice preserved (clichés, filter verbs, and hollow filler stripped)
