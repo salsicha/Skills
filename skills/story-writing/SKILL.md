@@ -60,10 +60,12 @@ Every stage below serves four foundational principles:
    fiction, *"true"* means **honest, observed human reality** — the actual
    sequence of motion, choice, and concrete fact that *produces* an emotion
    rather than melodrama, borrowed tropes, or decorative "scrollwork" (*A
-   Moveable Feast* / *Death in the Afternoon*). Write from the *one truest
-   sentence you know*; build an **iceberg** of deep detail in Stage 2 so what
-   gets omitted in Stage 8 still carries felt weight — never omitting out of
-   vagueness, and never leaving a false note.
+   Moveable Feast* / *Death in the Afternoon*). **This is how "truth" works**:
+   ask *"what does the character know that no one has ever heard before?"* and
+   *"what do I (the narrator) know that no one has ever heard before?"* Reveal
+   these truths through the course of the story. Write from the *one truest
+   sentence you know*, and build an **iceberg** of deep detail in Stage 2 so
+   omissions carry felt weight—never leaving a false note.
 3. **The "But / Therefore" Engine (Trey Parker & Matt Stone)**: Never stitch a
    story together with *"and then … and then …"*. Connect every beat with
    **"but"** (complication, reversal, opposing will) or **"therefore"** (direct
@@ -353,7 +355,7 @@ When editing a story, **step through one paragraph at a time** rather than
 rewriting the whole draft in one dump. For each paragraph, answer questions like
 these with the writer before revising and moving to the next paragraph:
 
-- **Where is the "true" in this paragraph?** (Observed fact/emotion vs. filler or false note)
+- **Where is the "true" in this paragraph?** (Observed fact/emotion vs. filler or false note; how it reveals what the character or narrator knows that no one has ever heard before)
 - **What does this paragraph show about the characters?**
 - **How does it progress the action?**
 - **What sensory experiences, analogies, or metaphors could show the characters, progress the action, or connect with the deeper truths?**

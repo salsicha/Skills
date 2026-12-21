@@ -115,9 +115,15 @@ attention**:
 
 ## 4. Hemingway's Truth Test & The Iceberg Theory
 
-Speed without truth feels slick and forgettable. In *Death in the Afternoon*
-and *A Moveable Feast*, Ernest Hemingway defined writing what is **"true"** —
-equally vital in fiction and nonfiction — around three disciplines:
+Speed without truth feels slick and forgettable. **This is how "truth" works**:
+ask **"what does the character know that no one has ever heard before?"** and
+**"what do I (the narrator) know that no one has ever heard before?"** — then
+**reveal these truths through the course of the story** (through choices,
+telling details, and pressure, never dumped as a lecture).
+
+In *Death in the Afternoon* and *A Moveable Feast*, Ernest Hemingway grounded
+writing what is **"true"** — equally vital in fiction and nonfiction — in three
+disciplines:
 
 ### A. Find the Sequence of Motion and Fact
 Don't tell the reader *what emotion you were supposed to feel*; find the exact

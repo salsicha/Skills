@@ -35,6 +35,11 @@ Use these when the writer is inventing a story from a blank page:
   a rule, a flaw, or reality?
 - If you had 20 seconds in a crowded room to make someone put down their drink
   and say *"wait, what happened?"*, what single sentence would you lead with?
+- **How "truth" works (unheard truths)**:
+  - *What does the character know that no one has ever heard before?*
+  - *What do I (the narrator) know that no one has ever heard before?*
+  - *Where in the story's course can each truth surface naturally through action
+    or detail rather than speech?*
 - **Hemingway's check**: Forget sounding clever for a second — what is *one
   completely true sentence* at the core of this idea that you know firsthand or
   in your bones?

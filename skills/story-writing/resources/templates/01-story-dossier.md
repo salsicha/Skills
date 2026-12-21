@@ -18,6 +18,9 @@
   - `<Who wants/faces what, what complicates it, and what is at stake>`
 - **The One True Sentence** *(Hemingway anchor — plain, observed, unvarnished reality at the center)*:
   - `<Write the truest sentence you know about this story.>`
+- **Unheard Truths to Reveal Through the Story**:
+  - *What does the character know that no one has ever heard before?* `<...>`
+  - *What do I (the narrator) know that no one has ever heard before?* `<...>`
 
 > **Gate Check**: Would a stranger lean in, and does the anchor sentence ring
 > completely true? `[ ]`
