@@ -75,6 +75,12 @@ Enforce these principles across all profiles:
    review in `Standard` mode. Use independent review/verification (distinct
    person or separate clean-context agent pass) when opted into `High-Assurance`
    or `Aerospace Overlay`.
+7. **Create and Socialize an RFC Before Branching or Committing**: Before
+   creating a git branch and committing changes, author an `RFC-###`
+   (`docs/v-model/rfcs/RFC-###-<slug>.md` using
+   [`resources/templates/12-rfc.md`](./resources/templates/12-rfc.md)) covering
+   scope, traced IDs, approach, alternatives, risks, and verification plan, and
+   **socialize it** with stakeholders/reviewers until aligned.
 
 ---
 
@@ -129,6 +135,7 @@ Create and maintain this canonical layout inside the target project repository:
 │       ├── 07-detailed-design-spec.md         # LLR-###, DES-###, DER-###
 │       ├── 08-verification-plan.md            # V&V plan & test specs (UT/IT/ST/AT-###)
 │       ├── 09-verification-report.md          # VR-###, coverage, static checks, summary
+│       ├── rfcs/                              # RFC-### proposals socialized before branching
 │       └── rtm.csv                            # Master Bidirectional Traceability Matrix
 ├── tickets/
 │   ├── BACKLOG.md                             # Index of all TKT-### items and statuses
@@ -295,20 +302,22 @@ Read the detailed reference guides on demand as needed:
 
 ### Phase 8: Traceable Implementation (`SRC`)
 
-1. Verify the active `TKT-###` is `READY` and its upstream `LLR-###`/`DES-###`
-   are baselined.
-2. Implement code cleanly following `05-technical-guide.md` and `DES-###`.
+1. **Pre-Branch RFC Gate**: Before creating a branch and committing changes,
+   verify the active `TKT-###` is `READY`, upstream `LLR-###`/`DES-###` are
+   baselined, and an `RFC-###` (`docs/v-model/rfcs/RFC-###-<slug>.md`) has been
+   **created, socialized, and aligned** with reviewers/stakeholders.
+2. Create the feature/fix branch and implement code cleanly following
+   `05-technical-guide.md`, `DES-###`, and the approved `RFC-###`.
 3. Add machine-parseable traceability annotations to every production module
    and key symbol (see
    [`references/traceability-schema.md`](./references/traceability-schema.md)):
    ```text
    @trace LLR-001, LLR-002, ARCH-001, DES-001
    ```
-4. Avoid untraced, gold-plated, or dead code. If a boilerplate/generated file
-   genuinely carries no requirement behavior, mark it `@trace-exempt <reason>`.
-   If defensive/deactivated code is intentionally retained, tag and justify it.
-5. Run the project's build checks, linters, type checks, and static analysis.
-6. Reference `TKT-###` and `LLR-###` in commit messages and pull requests.
+4. Avoid untraced, gold-plated, or dead code. Mark genuinely non-behavioral
+   boilerplate `@trace-exempt <reason>`; tag and justify defensive code.
+5. Run build checks, linters, type checks, and static analysis.
+6. Reference `RFC-###`, `TKT-###`, and `LLR-###` in commits and pull requests.
 7. Complete code review per the chosen assurance profile before merging.
 
 ### Phase 9: Unit Verification & Coverage (`UT-###` <-> `LLR-###`)
@@ -406,6 +415,7 @@ When adopting this skill on an existing repository:
 
 - [ ] Assurance Profile (`Standard`, `High-Assurance`, or `Aerospace Overlay`) and gate tailoring recorded in `00-project-plan.md`
 - [ ] All applicable V-Model docs created: requirements, de-risk plan, architecture & ICD, technical guide, timeline, detailed design, verification plan, and verification report
+- [ ] Each change had an `RFC-###` created, socialized, and aligned before branching and committing
 - [ ] Issue tickets (`tickets/` or synced tracker) trace to requirements/design/risks and match actual status
 - [ ] Derived requirements (`DER-###`) are explicitly labeled with rationale *(plus `Safety-Impact` if `--safety-critical` profile is active)*
 - [ ] Production code (`src/`) has zero untraced files, zero dead code, and zero imports/references to `spikes/`

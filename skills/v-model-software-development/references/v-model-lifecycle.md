@@ -160,14 +160,18 @@ in mind, then **executing them on the right leg**:
   - [ ] `rtm.csv` updated; baseline tagged (`baseline-cdr-*`).
 
 ### Phase 8: Implementation (`SRC`)
-- **Entry**: Passed CDR for target component; active `TKT-###` in `READY` state.
+- **Entry**: Passed CDR for target component; active `TKT-###` in `READY`
+  state; **`RFC-###` created, socialized with stakeholders/reviewers, and
+  aligned before creating a branch and committing changes**.
 - **Activities**:
+  - Open the working branch only after the corresponding `RFC-###` has been
+    socialized and blocking feedback resolved.
   - Implement production modules in `src/` strictly matching `DES-###`,
-    `LLR-###`, and `05-technical-guide.md`.
+    `LLR-###`, `RFC-###`, and `05-technical-guide.md`.
   - Annotate all files and public/critical functions with `@trace <IDs>`.
   - Run compiler warnings-as-errors + static analysis + formatting checks.
-  - Commit referencing `TKT-###` and `LLR-###`; perform formal code review
-    (independent reviewer for DAL A–B).
+  - Commit referencing `RFC-###`, `TKT-###`, and `LLR-###`; perform formal code
+    review (independent reviewer for DAL A–B).
 - **Exit Criteria**:
   - [ ] Zero static analysis errors or unwaived warnings.
   - [ ] 100% of production modules carry valid `@trace` links to `LLR`/`DES`.

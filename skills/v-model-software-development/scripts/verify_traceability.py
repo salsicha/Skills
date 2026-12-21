@@ -40,6 +40,7 @@ CANONICAL_PREFIXES = (
     "GUIDE",
     "MS",
     "TKT",
+    "RFC",
     "LLR",
     "DES",
     "DER",
@@ -548,6 +549,10 @@ def audit_project(
         "DES": ({"ARCH", "LLR", "ICD", "DER"}, "DES must trace backward to ARCH/LLR/ICD/DER"),
         "DER": ({"ARCH", "DES", "ADR", "LLR"}, "DER must trace backward to ARCH/DES/ADR/LLR"),
         "SPIKE": ({"RSK", "ARCH", "HLR", "HAZ"}, "SPIKE must trace backward to RSK/ARCH/HLR/HAZ"),
+        "RFC": (
+            {"SYS-REQ", "HLR", "SSR", "ARCH", "ICD", "LLR", "DES", "DER", "RSK", "TKT"},
+            "RFC must trace backward to an upstream requirement, design, risk, or ticket ID",
+        ),
     }
 
     for art_id, art in sorted(artifacts.items()):

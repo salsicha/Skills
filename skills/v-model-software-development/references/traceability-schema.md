@@ -24,7 +24,8 @@ Never reuse retired IDs; mark deprecated items `DEPRECATED` with rationale.
 | `ADR-###` | Architecture Decision Record | `04-architecture-and-icd.md` | `HLR`, `RSK`, `SPIKE` | `ARCH`, `DES` |
 | `GUIDE-###` | Technical Guide Rule/Section | `05-technical-guide.md` | `SYS-REQ`, `ARCH` | CI / Review Checklists |
 | `MS-###` | Timeline Milestone / Gate | `06-timeline-and-milestones.md` | Project Plan | `TKT` |
-| `TKT-###` | Issue Ticket / CR / PR | `tickets/TKT-###-*.md` | `HLR`, `SSR`, `ARCH`, `LLR`, `RSK`, `MS` | Commits, `SRC`, `VR` |
+| `TKT-###` | Issue Ticket / CR / PR | `tickets/TKT-###-*.md` | `HLR`, `SSR`, `ARCH`, `LLR`, `RSK`, `MS` | `RFC`, Commits, `SRC`, `VR` |
+| `RFC-###` | Request for Comments (Pre-Branch) | `docs/v-model/rfcs/RFC-###-*.md` | `SYS-REQ`, `HLR`, `SSR`, `ARCH`, `LLR`, `DES`, `RSK`, `TKT` | Branch, Commits, `SRC`, `VR` |
 | `LLR-###` | Low-Level SW Requirement | `07-detailed-design-spec.md` | `HLR`, `SSR`, `ARCH`, `ICD` | `DES`, `SRC`, `UT` |
 | `DES-###` | Detailed Design Unit | `07-detailed-design-spec.md` | `ARCH`, `LLR` | `SRC`, `UT` |
 | `DER-###` | Derived Requirement | `04-*` or `07-*` | `ARCH`, `DES`, `ADR` *(+ `Safety-Impact` with `--safety-critical`)* | `LLR`, `SRC`, `UT`, `ST` |
@@ -168,6 +169,7 @@ feat(fdir): implement dual-channel IMU disagreement guard
 Implements the deterministic 50 ms mode transition guard for dual-channel
 IMU divergence detection per DES-001.
 
+RFC: RFC-001
 Ticket: TKT-014
 Traces-To: LLR-001, SSR-001, ARCH-001
 Verified-By: UT-001, UT-002

@@ -23,6 +23,7 @@ sections (`HLR`, `ARCH`, `ICD`, `LLR`, `DES`, or `RSK`).
 ## 2. Definition of Ready (DoR)
 
 - [ ] Parent requirements (`HLR`/`SSR`/`LLR`/`ARCH`) are baselined
+- [ ] `RFC-###` created, socialized, and aligned before creating a branch or committing
 - [ ] All blocking `Depends-On` tickets are `VERIFIED` or `CLOSED`
 - [ ] Verification criteria (`UT`/`IT`/`ST`/`AT` IDs) are defined
 - [ ] Safety impact assessed (if Change Request or Defect/PR)

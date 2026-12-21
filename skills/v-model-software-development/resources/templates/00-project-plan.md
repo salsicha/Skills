@@ -44,7 +44,8 @@ and explicit in-scope vs. out-of-scope boundaries.
 - **Protected Branches**: `main` (release baselines), `release/*`
 - **Baseline Naming**: `baseline-<gate>-v<major>.<minor>` (e.g., `baseline-pdr-v1.0`)
 - **Ticket System**: `<Repo-native tickets/ | GitHub Issues | Jira | Hybrid>`
-- **Commit Trailer Requirement**: Every commit references `Ticket: TKT-###` and `Traces-To: <IDs>`.
+- **Pre-Branch RFC Policy**: Create and socialize an `RFC-###` (`docs/v-model/rfcs/`) before creating a branch and committing changes.
+- **Commit Trailer Requirement**: Every commit references `RFC: RFC-###`, `Ticket: TKT-###`, and `Traces-To: <IDs>`.
 - **Mandatory Automated Gates**:
   1. Build with warnings-as-errors
   2. Static analysis & coding-standard checks
