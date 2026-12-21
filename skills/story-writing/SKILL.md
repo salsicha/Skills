@@ -131,6 +131,28 @@ Read only the guide relevant to the current stage:
 
 ---
 
+## How to Create a Story From Scratch
+
+When inventing a story from a blank page, use this fast four-step ignition
+before entering Stage 4:
+
+1. **Imagine a scene with latent or explicit conflict**: Picture a live room or
+   moment where tension is either humming beneath the surface (latent) or
+   breaking open (explicit).
+2. **Imagine the characters there — desires, contradictions, empathy**: Who is
+   in this scene? What does each person want, and what contradicts that desire?
+   **Be empathetic**—understand every character (including the antagonist) from
+   the inside so their choices feel human and true.
+3. **Decide how their story should end**: Anchor the ending bookend—how do
+   these characters transform, pay the price, or land (for now)?
+4. **Build out the bridge**: Now that you have the characters and bookends,
+   continue through the workflow below—gather telling details (Stage 2 as
+   needed), identify the important events (Stage 4), sequence them via `but /
+   therefore` and finish the five-part outline (Stage 5), draft in basic prose
+   (Stage 6), choose style/perspective (Stage 7), and rewrite (Stage 8).
+
+---
+
 ## The Eight-Stage Story Process
 
 Follow these stages in sequence. If a writer already has strong material for a
@@ -172,10 +194,11 @@ observed, true details** — never from adjective lists.
    turns of phrase, awkward silences, physical tics, small lies, pets,
    schedules, money, and what people do when they think nobody is watching.
 2. Ask probing follow-ups targeting the three engines of character —
-   **desire**, **contradiction**, and **transformation** (what they want,
-   how their habits or choices contradict what they claim — e.g., a surgeon who
-   bites their nails, a thief who locks the door behind them — and what pressure
-   could force them to change).
+   **desire**, **contradiction**, and **transformation** — approaching every
+   character **empathetically** (what they want, why it makes sense to them,
+   how their habits contradict what they claim — e.g., a surgeon who bites
+   their nails, a thief who locks the door behind them — and what pressure
+   forces them to change).
 3. For nonfiction/memoir, ask what the writer actually observed, remembers
    verbatim vs. approximately, or still needs to verify via research or
    interviews.
@@ -240,28 +263,19 @@ ending.
 Now decide the **order of disclosure** — the order the *reader* experiences the
 episodes, which need not match the order events occurred on a calendar.
 
-1. Lay out the episodes chronologically first to confirm the underlying logic
-   holds.
-2. Consult
-   [`references/structure-and-sequencing.md`](./references/structure-and-sequencing.md)
-   to compare ordering options when appropriate:
-   - Straight chronological (often strongest when escalation is natural)
-   - *In medias res* (open at high friction, fold context in only once the
-     reader hungers for it)
-   - Frame / bookend (echo the ending lens at the start)
-   - Braided timelines or alternating threads
-   - Strategic withholding vs. dramatic irony (let the reader know the bomb is
-     under the table vs. surprise them)
+1. Lay out the episodes chronologically first to confirm the logic holds.
+2. Pick the strongest **order of disclosure** (straight chronological, *in
+   medias res*, frame/bookend, braided threads, or strategic withholding vs.
+   dramatic irony — see
+   [`references/structure-and-sequencing.md`](./references/structure-and-sequencing.md)).
 3. **Enforce the Trey Parker & Matt Stone "But / Therefore" Rule**: Between
-   *every* pair of adjacent episodes, write the literal connector out loud.
-   Every joint must earn **`BUT`** (contradiction, obstacle, reversal, twist)
-   or **`THEREFORE`** (direct consequence, forced next move). Treat every
-   **`AND THEN`** as a broken gear — rewire causality, turn the beat into a
-   complication, fuse it, or cut it (reserve rare, intentional juxtaposition
-   only when the collision itself implies an unspoken `BUT`).
-4. Check pacing: vary intensity, ensure complications escalate rather than
-   repeat the same beat twice, and verify that setup details appear early
-   enough to feel earned when paid off.
+   every adjacent pair of episodes, speak the honest connector aloud—every
+   joint must earn **`BUT`** (reversal/obstacle) or **`THEREFORE`** (direct
+   consequence). Treat every **`AND THEN`** as a broken gear: rewire causality,
+   flip into conflict, fuse, or cut (use juxtaposition only for an implied
+   `BUT`).
+4. Check pacing: vary intensity, escalate complications without repeating beats,
+   and plant setup details early enough to pay off cleanly.
 
 - **Gate Check**: Every transition snaps with causality, contrast, or
   deliberate tension, and the sequence builds unmistakable pull toward the
@@ -283,72 +297,44 @@ for structure options):
 
 ### Stage 6: Write a Rough Draft in the Most Basic Prose Possible
 
-This is the secret weapon of strong storytelling. Instruct the writer to draft
-the entire story **from beginning to end in the simplest, plainest prose
-imaginable**.
+Draft the entire story **start to finish in the simplest, plainest prose
+possible** (`Subject + verb + object`, like telling a friend across a kitchen
+table). **Ban** polish, metaphors, thesaurus hunts, and backtracking; drop
+`[DETAIL]` / `[VERIFY]` placeholders to keep moving, and include key Stage 2
+telling details as bare facts.
 
-- **Rules for the basic draft**:
-  - Short, blunt, plain sentences (`Subject + verb + object`).
-  - Explain what happens the way you'd recount it to a tired friend at a kitchen
-    table.
-  - **Ban** literary polish, metaphors, clever phrasing, thesaurus hunts, and
-    backtracking to edit earlier paragraphs.
-  - Leave explicit placeholders (`[DETAIL: exact tool name]`, `[VERIFY: year]`)
-    instead of stopping mid-flow.
-  - Include the key Stage 2 telling details plainly — just the bare facts and
-    actions (*"He folded the speeding ticket into quarters and slid it under
-    the butter dish."*).
-- If the writer stalls, invoke **Hemingway's unblocker**: forget the whole
-  scene and write *one completely true, simple sentence* — then the next true
-  sentence that follows from it (`but` or `therefore`). Coach one episode at a
-  time in 5–10 plain sentences and record it in
+- **If stalled**, use **Hemingway's unblocker**: write *one completely true,
+  simple sentence*, then follow it (`but` / `therefore`), working one episode
+  at a time in
   [`03-basic-rough-draft.md`](./resources/templates/03-basic-rough-draft.md).
-- **Structural Stress Test (before moving on!)**: Read the bare-bones draft as
-  an X-ray. Without style to distract the eye, check:
-  1. Do the scenes still snap together with **`BUT` / `THEREFORE`**, or did any
-     flat **`AND THEN`** sequence creep in during drafting?
-  2. Does any beat, line, or character turn feel **false, forced, or borrowed**
-     just to hit a plot point?
-  3. Where does attention dip or stall, or do two scenes do the same job?
-  4. Is any piece of context given too early (boring) or too late (confusing)?
-  5. Does the ending already stir *something* from the raw sequence of motion
-     and fact alone?
-  Fix structural and truth cracks **right here**, while rewriting costs almost
-  nothing.
+- **Structural Stress Test (before Stage 7)**: Read this bare draft as an
+  X-ray—check (1) `BUT` / `THEREFORE` joints vs. sneaky `AND THEN` stretches,
+  (2) any false or forced turn, (3) slack stretches or duplicate scenes, (4)
+  context placed too early or too late, and (5) whether the ending already
+  stirs something from raw motion and fact alone. Fix cracks now while cheap.
 
 - **Gate Check**: A complete beginning-to-ending plain-prose draft exists, and
   the bare story genuinely works without stylistic makeup.
 
 ### Stage 7: Choose a Style and Perspective
 
-With a working skeleton in hand, deliberately choose the **voice and lens**
-that amplify this story's emotional and thematic voltage. Consult
-[`references/style-and-perspective.md`](./references/style-and-perspective.md) as
-needed.
+With a working skeleton in hand, choose the **voice and lens** that amplify
+this story (see
+[`references/style-and-perspective.md`](./references/style-and-perspective.md)):
 
-Decide five explicit dimensions:
-1. **Point of View (POV)**: First person (`I`), third-person limited (`she/he/they`),
-   omniscient, objective/camera-eye, second person (`you`), or plural (`we`).
-   Ask: *Who has the most to lose, the sharpest eyes, or the most interesting
-   blind spot?*
-2. **Temporal Distance & Tense**: Past vs. present tense; speaking from inside
-   the storm vs. looking back years later with wisdom, regret, or irony.
-3. **Psychic Distance**: Skin-close inside the character's raw thought-stream,
-   mid-range shoulder view, or cool detached distance (and when to zoom in or
-   out).
-4. **Tone & Register**: Dry/understated, urgent/clipped, warm/conversational,
-   wry, intimate, clinical, atmospheric — consider **productive contrast**
-   (e.g., telling an absurd disaster in deadpan calm, or a quiet heartbreak in
-   brisk practical language).
-5. **Prose Texture & Cadence**: Sentence length tendencies, diction family
-   (plain Anglo-Saxon, technical/shop-talk, lyric, clipped dialogue), and how
-   much gets left unsaid (**subtext**).
+1. **POV**: 1st (`I`), 3rd limited, omniscient, objective, or 2nd—who has the
+   highest stakes, sharpest eyes, or richest blind spot?
+2. **Temporal Distance & Tense**: Past vs. present; inside the storm vs.
+   looking back with hindsight or irony.
+3. **Psychic Distance**: Skin-close thought-stream, shoulder view, or cool
+   detachment (and where to zoom in/out).
+4. **Tone & Register**: Dry, urgent, warm, wry, clinical, or **productive
+   contrast** (e.g., deadpan calm for chaos; practical plainness for grief).
+5. **Texture & Cadence**: Sentence rhythm, diction family, and subtext.
 
-- **Calibration Exercise (Required before full rewrite)**: Pick **one pivotal
-  100–200 word episode** from the Stage 6 rough draft and render it in **2–3
-  contrasting combinations** of perspective and style. Compare which version
-  creates the strongest gravity, sharpest character reveal, and truest voice.
-  Lock the winner in
+- **Calibration Exercise (Required)**: Render **one pivotal 100–200 word beat**
+  from Stage 6 in **2–3 contrasting lenses**, compare aloud, and lock the
+  winner in
   [`04-voice-and-revision-log.md`](./resources/templates/04-voice-and-revision-log.md).
 
 - **Gate Check**: A clear Style & Perspective Brief and a locked calibration
@@ -376,53 +362,25 @@ these with the writer before revising and moving to the next paragraph:
 Guide the writer through tight, purposeful passes rather than vague
 "make it better" rewrites:
 
-1. **Pass 1 — Full Voice Translation**: Rewrite from the Stage 6 skeleton into
-   the locked Stage 7 voice, weaving in the starred Stage 2 telling details so
-   they land as live action rather than static description.
-2. **Pass 2 — The Forward-Motion Audit (Sentence by Sentence)**: Enforce the
-   core rule on every single line: **"Every sentence must do one of two things
-   - reveal character or advance the action."**
-   - **Reveal character**: exposes desire, contradiction, flaw, voice, humor,
-     blind spot, relationship, or how this person sees the world.
-   - **Advance the action**: pushes causality (`but` / `therefore`), raises
-     stakes, shifts knowledge, plants or detonates a turning point, or changes
-     the physical/emotional situation.
-   - *(Best of all: make a single sentence do both at once — fold setting,
-     orientation, and setup directly into live action or character perception.)*
-   Cut, merge, or sharpen any sentence that does neither — or that repeats the
-   prior beat, narrates routine logistics ("she parked, grabbed her keys,
-   opened the door"), clears its throat, or explains an emotion the action
-   already proved.
-3. **Pass 3 — Entry, Exit & Dialogue Tightening**:
-   - **Skip the tour** at the opening (and **arrive late, leave early** inside
-     every episode): make sure paragraph one sparks an immediate question
-     rather than warming up with background.
-   - End scenes and paragraphs on sharp turns, loaded details, questions, or
-     quiet detonations that tug the reader into the next line.
-   - Trim small talk from dialogue; sharpen **subtext** (what characters dodge,
-     interrupt, or say obliquely).
-4. **Pass 4 — Truth, Energy, Rhythm & Anti-Cliché Polish**:
-   - Run **Hemingway's False-Note Audit**: challenge any line that sounds
-     clever-but-hollow, inflates an emotion beyond what the facts earn, uses
-     generic "scrollwork" or melodrama, or hides something the writer hasn't
-     actually pictured clearly. Replace it with the exact action, fact, or
-     silence that *creates* the feeling — or cut it and trust the iceberg.
-   - Check micro-level causality: tighten paragraph-to-paragraph turns with
-     implied `but` / `therefore` snap.
-   - Prefer precise nouns and active verbs over weak verb + adverb crutches.
-   - Vary sentence and paragraph lengths to control felt speed (short sentences
-     accelerate or strike; longer sentences glide, build obsession, or immerse).
-   - Strip dead clichés, filter verbs (*"she noticed that"*, *"he felt himself
-     begin to"*), and over-explained endings.
-5. **Pass 5 — The Ear Test & Repeat**:
-   - Have the writer read the piece aloud (or walk through pacing markers
-     together). Anywhere breath catches awkwardly, energy dips, or the eye
-     wants to skim, cut or rework that span.
-   - Repeat targeted passes until changing another sentence weakens the piece.
+1. **Pass 1 — Full Voice Translation**: Rewrite the Stage 6 skeleton into the
+   locked Stage 7 voice, weaving Stage 2 telling details into live action.
+2. **Pass 2 — Forward-Motion Audit (Sentence by Sentence)**: Enforce **"Every
+   sentence must do one of two things - reveal character or advance the
+   action"** (best when doing both at once, folding setting/setup into
+   character perception or action). Cut or fuse anything that repeats, narrates
+   routine logistics, clears its throat, or explains an emotion already shown.
+3. **Pass 3 — Entry, Exit & Dialogue**: **Skip the tour** at the opening (and
+   **arrive late, leave early** in every scene); end paragraphs on turns or
+   loaded details; strip small talk and sharpen dialogue **subtext**.
+4. **Pass 4 — Truth, Energy, Rhythm & Anti-Cliché**: Run **Hemingway's
+   False-Note Audit** (cut hollow cleverness, melodrama, or scrollwork; trust
+   the iceberg); tighten paragraph-to-paragraph `but` / `therefore` snap; favor
+   sharp verbs/nouns, varied cadence, and zero clichés, filter verbs, or
+   over-explained endings.
+5. **Pass 5 — The Ear Test & Repeat**: Read aloud to catch stumbles or flat
+   stretches; repeat passes until changing another sentence weakens the piece.
 
-When delivering line feedback, present edits transparently (original ->
-tightened suggestion -> crisp one-line reason referencing momentum, clarity,
-or voice) so the writer learns to spot drag instinctively.
+Present edits transparently (`Original` -> `Tighter` -> one-line reason).
 
 - **Gate Check**: The opening establishes the tension; every following sentence
   illustrates character or advances the action with zero slack or false notes;

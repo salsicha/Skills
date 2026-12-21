@@ -6,6 +6,25 @@ that thread before consulting another prompt.
 
 ---
 
+## Starting From Scratch (Conflict Scene → Empathetic Characters → Ending)
+
+Use these when the writer is inventing a story from a blank page:
+
+- **Latent or explicit conflict**: Picture one room, porch, car, or gathering
+  where tension is either humming quietly beneath polite behavior (latent) or
+  already cracking open (explicit). What is happening in that room right now?
+- **Characters — desires, contradictions & empathy**: Who is standing there?
+  What does each person genuinely want, what contradicts that want, and —
+  stepping **empathetically** into their shoes — why does their side feel
+  completely justified to *them*?
+- **The ending bookend**: Given who these people are and what they want, how
+  should their story end? What has flipped or transformed by the final image?
+- Once the characters and bookends exist, jump cleanly to **Stage 4** (main
+  events) and **Stage 5** (sequencing + five-part outline), pulling in extra
+  Stage 2 telling details wherever a character needs sharper focus.
+
+---
+
 ## Stage 1: Finding Something Interesting
 
 - What moment, image, or overheard line has been stuck in your head lately

@@ -8,6 +8,8 @@
 
 ## Stage 1: The Interesting Spark
 
+- **Genesis Scene (Latent or Explicit Conflict)** *(if creating from scratch)*:
+  - `<Live room/moment where tension is humming beneath the surface or breaking open>`
 - **Raw Seeds / Images / Ideas Considered**:
   - `<Idea or moment>`
 - **The Heat** *(what surprises, delights, unsettles, or won't let go)*:
@@ -37,6 +39,7 @@ awkward moments, tiny habits, and unflattering truths.)*
 
 #### `<Character Name / Role>`
 - **Desire (what they want)**: `<concrete desire>`
+- **Empathy check**: `<why this desire and worldview feel justified from inside their shoes>`
 - **Contradiction**: `<what they claim or project vs. what they actually do>`
 - **Transformation**: `<how pressure changes, hardens, or reframes them (for now)>`
 - **Habits / physical tics / gestures**: `<specifics>`
