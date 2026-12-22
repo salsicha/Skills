@@ -3,41 +3,40 @@
 - **Document ID**: `CONOPS-SYS-001`
 - **Version**: `0.1.0`
 - **Status**: `DRAFT` | `BASELINED (SRR)`
-- **Assurance Profile** *(optional DAL)*: `Standard` *(or `DAL A–E`)*
+- **Rigor Tier**: `Standard` | `High-Criticality`
 
 ---
 
-## 1. Mission Profile & Operational Concept
+## 1. Operational Concept & Context
 
-Describe the operational mission, primary actors/operators, external interfaces,
-environmental envelope (temperature, radiation, latency, bandwidth, power), and
-mission success criteria.
+Describe the core purpose, primary users/operators, external systems,
+operating environment, throughput/latency/resource envelope, and success
+criteria.
 
 ---
 
-## 2. Operational Modes & Transitions
+## 2. Operational Modes & Lifecycle States
 
-| Mode | Purpose | Allowed Transitions | Safety Invariants |
+| Mode | Purpose | Allowed Transitions | Key Invariants |
 | :--- | :--- | :--- | :--- |
-| `INIT` | Boot, Built-In Test (BIT), static allocation | -> `NOMINAL`, -> `SAFE` | Actuators inhibited until BIT passes |
-| `NOMINAL` | Primary mission execution | -> `DEGRADED`, -> `SAFE`, -> `MAINTENANCE` | All safety watchdogs active |
-| `DEGRADED` | Fault-tolerant reduced capability | -> `NOMINAL` (on verified recovery), -> `SAFE` | Failed channel isolated |
-| `SAFE` | Fail-safe / abort state | -> `MAINTENANCE` (ground/authorized reset only) | Hazardous outputs locked safe |
-| `MAINTENANCE` | Ground diagnostics / software update | -> `INIT` | Hardware interlock engaged |
+| `INIT` | Startup, config validation, self-check | -> `NOMINAL`, -> `SAFE` | Reject traffic/commands until config & health checks pass |
+| `NOMINAL` | Primary operation | -> `DEGRADED`, -> `SAFE`, -> `MAINTENANCE` | All monitors and timeouts active |
+| `DEGRADED` | Fault-tolerant reduced capability | -> `NOMINAL` (verified recovery), -> `SAFE` | Failing dependency isolated |
+| `SAFE` | Fail-safe / halted state | -> `MAINTENANCE` (authorized reset) | Side-effecting actions locked safe |
+| `MAINTENANCE` | Diagnostics, migrations, upgrades | -> `INIT` | Explicit maintenance guard active |
 
 ---
 
 ## 3. System Requirements (`SYS-REQ-###`)
 
-> Every requirement MUST use unambiguous **"shall"** phrasing, specify physical
+> Every requirement MUST use unambiguous **"shall"** phrasing, specify exact
 > units and tolerances, and declare a Verification Method (`Test`, `Analysis`,
 > `Inspection`, or `Demonstration`).
 
 ### SYS-REQ-001: <Short Descriptive Title>
 
-- **Traces-To**: MISSION-GOAL-01
-- **Category**: Functional | Performance | Interface | Reliability | Security | Safety
-- **DAL** *(optional)*: `<N/A or A–E>`
+- **Traces-To**: GOAL-01
+- **Category**: Functional | Performance | Interface | Reliability | Security
 - **Allocated-To**: Software | Hardware | System
 - **Verification-Method**: Test | Analysis | Inspection | Demonstration
 - **Status**: DRAFT
@@ -45,24 +44,23 @@ mission success criteria.
 - **Acceptance-Criteria**: `<Exact measurable pass/fail condition for AT-###>`.
 - **Rationale**: `<Why this requirement exists>`.
 
-### SYS-REQ-002: <Fault-Handling / Degraded-Mode / Safety Requirement Title>
+### SYS-REQ-002: <Fault-Handling / Degraded-Mode Requirement Title>
 
-- **Traces-To**: MISSION-GOAL-02
-- **Category**: Reliability | Safety
-- **DAL** *(optional)*: `<N/A or A–E>`
+- **Traces-To**: GOAL-02
+- **Category**: Reliability | Security
 - **Allocated-To**: Software
 - **Verification-Method**: Test
 - **Status**: DRAFT
-- **Statement**: Upon detecting `<hazardous condition>`, the system shall enter `SAFE` mode within `<time bound>` ms and inhibit `<hazardous output>`.
+- **Statement**: Upon detecting `<failure condition>`, the system shall enter `DEGRADED` or `SAFE` mode within `<time bound>` ms and prevent `<corrupt/unsafe outcome>`.
 - **Acceptance-Criteria**: `<Exact measurable pass/fail condition for AT-###>`.
-- **Rationale**: `<Safety justification>`.
+- **Rationale**: `<Reliability / failure-isolation justification>`.
 
 ---
 
 ## 4. SRR Sign-Off Checklist
 
-- [ ] All operational modes and transitions defined
-- [ ] All external system boundaries and physical units identified
-- [ ] Every `SYS-REQ-###` is atomic, unambiguous, measurable, and verifiable
-- [ ] Zero conflicting system requirements
+- [ ] Requirements Review Checklist passed (`engineering-and-review-standards.md`)
+- [ ] All operational modes and failure/recovery transitions defined
+- [ ] All external system boundaries and units identified
+- [ ] Zero conflicting or ambiguous system requirements
 - [ ] Approved by: `<Name / Role / Date>`

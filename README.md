@@ -10,7 +10,7 @@ Codex, Cursor, and other `agentskills.io`-compatible agents).
 
 | Skill | Description | Path |
 | :--- | :--- | :--- |
-| **`v-model-software-development`** | Full V-Model software development lifecycle covering requirements planning, de-risk planning & quarantined spikes, architecture & ICD design, technical guide creation, timeline & milestone planning, issue ticket tracking, detailed design, traceable implementation, full V&V, and automated bidirectional traceability auditing. Defaults to regulation-free engineering while staying structurally compatible (via an opt-in overlay) with aerospace standards (`DO-178C`, `ARP4754A`, `NASA NPR 7150.2`, `ECSS-E-ST-40C`). | [`skills/v-model-software-development/`](./skills/v-model-software-development/SKILL.md) |
+| **`v-model-software-development`** | General-purpose, high-rigor V-Model software development framework covering requirements planning, de-risk planning & quarantined spikes, architecture & ICD design, third-party dependency isolation, technical guide creation, timeline & milestone planning, traceable issue tickets, pre-branch RFC socialization, detailed design, configuration data & built-artifact verification, structured review checklists (requirements, design, code, tests, process assurance), reproducible release manifests, full V&V, and automated 100% bidirectional traceability. | [`skills/v-model-software-development/`](./skills/v-model-software-development/SKILL.md) |
 | **`story-writing`** | Literary collaborator, developmental editor, creative writing partner, and critical reader for publishable literary fiction, operating in explicit modes (`DISCOVER`, `DESIGN`, `EXPERIMENT`, `DRAFT`, `CRITIQUE`, `REVISE`, `LINE EDIT`, `PROOFREAD`). | [`skills/story-writing/`](./skills/story-writing/SKILL.md) |
 
 ---
@@ -58,10 +58,10 @@ Skills/
     ├── story-writing/
     │   └── SKILL.md                  # Literary fiction collaborator & mode-based workflow
     └── v-model-software-development/
-        ├── SKILL.md                  # Core workflow instructions & frontmatter
-        ├── references/               # Deep domain & compliance guides (progressive disclosure)
+        ├── SKILL.md                  # Core V-Model best-practice workflow & frontmatter
+        ├── references/               # Lifecycle, traceability, V&V, review checklists & standards
         ├── resources/
-        │   └── templates/            # Ready-to-use V-Model templates & RTM schema
+        │   └── templates/            # Ready-to-use V-Model templates, RFC template & RTM schema
         └── scripts/
             └── verify_traceability.py  # Zero-dependency bidirectional traceability auditor
 ```

@@ -31,8 +31,9 @@ addresses and why acting now matters.
 
 - **Summary of Changes**: `<concise technical plan aligned with ARCH-### / DES-###>`
 - **Interface / ICD Impact**: `<NONE or ICD-### changes, schema/versioning notes>`
-- **Derived Requirements**: `<NONE or DER-### with rationale (and Safety-Impact if applicable)>`
-- **Affected Files / Components**: `src/...`, `tests/...`, `docs/v-model/...`
+- **Derived Requirements**: `<NONE or DER-### with rationale and impact review>`
+- **Config / Parameter Data Impact**: `<NONE or CFG-### / config/ changes>`
+- **Affected Files / Components**: `src/...`, `config/...`, `tests/...`, `docs/v-model/...`
 
 ---
 

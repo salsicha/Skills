@@ -1,27 +1,25 @@
 # V-Model Lifecycle & Milestone Gate Reference
 
-This reference defines entry criteria, activities, deliverables, and milestone
-gate checklists for every phase of the V-Model lifecycle. Items labeled
-*(optional / safety overlay)* apply only when relevant to the system or when
-the user selects `High-Assurance` or `Aerospace Overlay` in `00-project-plan.md`.
-On smaller `Standard` projects, adjacent gates (e.g., `SRR`+`SwRR`, `PDR`+`CDR`)
-may be merged as long as every artifact stays baselined and traceable.
+This reference defines entry criteria, activities, deliverables, and exit gate
+checklists for every phase of the V-Model lifecycle. On smaller `Standard`
+projects, adjacent gates (e.g., `SRR`+`SwRR` or `PDR`+`CDR`) may be combined
+if documented in `00-project-plan.md`, provided all artifacts remain baselined
+and traceable.
 
 ---
 
 ## 1. Parallel Left-Leg / Right-Leg Pairing
 
-A key discipline of high-assurance V-Model development is **drafting
-verification criteria on the left leg** while requirements and designs are fresh
-in mind, then **executing them on the right leg**:
+Draft verification criteria on the left leg while specifications are fresh,
+then execute and audit them on the right leg:
 
 | Left-Leg Phase | Paired Right-Leg Phase | Primary Trace Pair |
 | :--- | :--- | :--- |
 | Phase 1: ConOps & System Reqs | Phase 12: Acceptance Validation | `SYS-REQ` <-> `AT` |
-| Phase 2: SW Reqs & Safety Reqs | Phase 11: System Verification | `HLR` / `SSR` <-> `ST` |
-| Phase 3: De-Risk & Hazard Plan | Phase 11 & 12: Hazard Mitigation Verification | `HAZ` / `RSK` <-> `SSR` / `ST` / `AT` |
-| Phase 4: Architecture & ICD | Phase 10: Integration Verification | `ARCH` / `ICD` <-> `IT` |
-| Phase 7: Detailed Design & LLRs | Phase 9: Unit Verification & Coverage | `LLR` / `DES` <-> `UT` |
+| Phase 2: SW Reqs & Critical Reqs | Phase 11: System Verification | `HLR` / `SSR` <-> `ST` |
+| Phase 3: De-Risk & Failure Plan | Phase 11 & 12: Mitigation Verification | `HAZ` / `RSK` <-> `SSR` / `ST` / `AT` |
+| Phase 4: Architecture & ICD | Phase 10: Integration & Built-Artifact V&V | `ARCH` / `ICD` <-> `IT` |
+| Phase 7: Detailed Design, LLRs & Config | Phase 9: Unit, Config & Coverage V&V | `LLR` / `DES` / `CFG` <-> `UT` |
 
 ---
 
@@ -31,208 +29,191 @@ in mind, then **executing them on the right leg**:
 - **Entry**: Stakeholder problem statement or charter.
 - **Deliverables**: `00-project-plan.md`, workspace directories, empty `rtm.csv`,
   `tickets/BACKLOG.md`.
-- **Exit Criteria**: Assurance Profile selected (`Standard`, `High-Assurance`,
-  or `Aerospace Overlay`), any applicable standards noted, CM branching and
-  review policy agreed, milestone calendar drafted.
+- **Exit Criteria**: Rigor tier (`Standard` or `High-Criticality`) selected,
+  coverage targets, CM/RFC policy, and review checklists agreed, milestone
+  calendar drafted.
 
 ### Phase 1: ConOps & System Requirements (`SYS-REQ-###`)
 - **Entry**: Approved Project Plan (`00-project-plan.md`).
 - **Activities**:
-  - Define operational modes, mission phases, actors, external systems,
-    environmental envelope, and non-functional budgets (latency, throughput,
-    memory, power, availability, MTBF).
+  - Define operational modes, user/mission scenarios, actors, external systems,
+    and non-functional budgets (latency, throughput, memory, availability).
   - Author atomic `SYS-REQ-###` requirements with quantitative acceptance
-    criteria and verification method (`Test` / `Analysis` / `Inspection` /
+    criteria and Verification Method (`Test` / `Analysis` / `Inspection` /
     `Demonstration`).
-  - Draft high-level Acceptance Validation scenarios (`AT-###` outlines).
+  - Draft Acceptance Validation (`AT-###`) outlines.
 - **Gate — System Requirements Review (SRR)**:
-  - [ ] Every operational mode and failure/abort mode is covered.
-  - [ ] Every `SYS-REQ-###` uses unambiguous "shall" language with measurable
-        tolerances and units.
-  - [ ] No conflicting or duplicate system requirements.
-  - [ ] Stakeholder sign-off recorded; baseline tagged (`baseline-srr-*`).
+  - [ ] Requirements Review Checklist passed (`engineering-and-review-standards.md`).
+  - [ ] Every operational mode and failure/recovery mode is covered.
+  - [ ] Zero conflicting or duplicate system requirements.
+  - [ ] Baseline tagged (`baseline-srr-*`).
 
-### Phase 2: Software Requirements Planning (`HLR-###`, `SSR-###`)
+### Phase 2: Software Requirements Planning (`HLR-###`, optional `SSR-###`)
 - **Entry**: Passed SRR baseline.
 - **Activities**:
-  - Allocate `SYS-REQ-###` to software and decompose into `HLR-###` (functional,
-    performance, interface, operational) and `SSR-###` (safety/FDIR).
-  - Specify inputs, processing rules, outputs, timing constraints, error
-    responses, and boundary conditions.
-  - Populate `rtm.csv` with `SYS-REQ` <-> `HLR`/`SSR` links.
-  - Draft System Verification (`ST-###`) outlines.
+  - Allocate `SYS-REQ-###` to software and decompose into `HLR-###` (and
+    `SSR-###` for critical fault-handling/safety requirements if applicable).
+  - Specify inputs, processing rules, outputs, timing bounds, and error
+    responses.
+  - Populate `rtm.csv` with `SYS-REQ` <-> `HLR`/`SSR` links and draft `ST-###`
+    outlines.
 - **Gate — Software Requirements Review (SwRR)**:
   - [ ] 100% of software-allocated `SYS-REQ-###` decompose into >= 1 `HLR`/`SSR`.
   - [ ] 0 orphan `HLR`/`SSR` (every one traces to `SYS-REQ` or `HAZ`).
-  - [ ] Every requirement is atomic, verifiable, and free of implementation
-        bias (specifies *what*, not *how*).
-  - [ ] `verify_traceability.py` passes Phase 2 checks; baseline tagged.
+  - [ ] Requirements Review Checklist passed; `verify_traceability.py` clean.
 
 ### Phase 3: De-Risk Planning & Technical Spikes (`RSK-###`, `SPIKE-###`, optional `HAZ-###`)
-- **Entry**: Baselined `HLR-###` (and any `SSR-###`; may overlap late Phase 2).
+- **Entry**: Baselined `HLR-###` (may overlap late Phase 2).
 - **Activities**:
-  - Build Risk Register (`RSK-###`) covering technical, schedule, toolchain,
-    hardware/API availability, performance, and third-party dependency risks.
-  - Define and execute time-boxed **De-Risk Spikes (`SPIKE-###`)** in
-    `spikes/<SPIKE-ID>/` for all High/Critical technical unknowns.
-  - Document objective pass/fail outcomes of each spike and translate learnings
-    into architectural constraints or `ADR-###`.
-  - *(Optional / safety overlay)*: Perform Preliminary Hazard Analysis
-    (`HAZ-###`), assign severity, identify causes, and trace to mitigating
-    `SSR-###` (feeding new `SSR-###` back into Phase 2 if gaps emerge).
+  - Build Risk Register (`RSK-###`) covering technical, integration, latency,
+    third-party dependency/errata, security, and schedule risks.
+  - *(High-Criticality / where applicable)*: Catalog critical failure modes or
+    hazards (`HAZ-###`) and trace each to mitigating `SSR-###`/`HLR-###`.
+  - Run time-boxed **De-Risk Spikes (`SPIKE-###`)** inside `spikes/<SPIKE-ID>/`
+    for high-impact technical unknowns and record empirical pass/fail outcomes.
 - **Exit Criteria**:
-  - [ ] Every High/Critical `RSK-###` has an active mitigation owner, trigger,
+  - [ ] Every High/Critical `RSK-###` has an owner, trigger, mitigation,
         contingency, and (if technical) completed `SPIKE-###`.
+  - [ ] Every defined `HAZ-###` traces to >= 1 mitigating `SSR`/`HLR`/`ARCH`.
   - [ ] Zero spike files exist inside `src/`.
-  - [ ] *(If `HAZ-###` are defined)*: Every hazard maps to >= 1 mitigating
-        `SSR-###`/`HLR-###`/`ARCH-###`.
 
-### Phase 4: Architecture Design & Interface Control (`ARCH-###`, `ICD-###`, `ADR-###`)
+### Phase 4: Architecture Design, ICDs & Dependency Isolation (`ARCH-###`, `ICD-###`, `ADR-###`)
 - **Entry**: Passed SwRR + critical de-risk spikes completed.
 - **Activities**:
   - Partition software into cohesive components (`ARCH-###`) with explicit
-    responsibility boundaries, criticality levels, and isolation mechanisms.
-  - Define execution model: tasks/threads, priorities, periods, synchronization
-    primitives (lock-free/priority-inheritance), watchdog supervision, and WCET
-    + RAM/stack budgets per component.
-  - Specify every external and internal interface (`ICD-###`): struct/message
-    layouts, field types, physical units, valid ranges, byte order, rate,
-    checksum/CRC, and timeout/error behavior.
-  - Record key architectural trade-offs in `ADR-###`.
+    isolation boundaries, concurrency model, resource/latency budgets, and
+    fault-handling strategy.
+  - Specify internal, external, and **third-party/legacy dependency**
+    interfaces (`ICD-###`): schemas, types, units, byte order/encoding, rates,
+    integrity checks, and timeout/error behavior.
+  - Record key architectural trade-offs in `ADR-###` and derived requirements
+    in `DER-###` (with impact rationale).
   - Draft Integration Verification (`IT-###`) outlines.
 - **Gate — Preliminary Design Review (PDR)**:
-  - [ ] 100% of `HLR-###` and `SSR-###` allocated to `ARCH-###`/`ICD-###`.
-  - [ ] All derived architectural requirements (`DER-###`) documented with
-        rationale *(and safety impact assessment if using safety overlay)*.
-  - [ ] Resource/timing budgets sum within system limits with safety margin.
-  - [ ] FDIR strategy covers all identified single-point failures.
-  - [ ] Baseline tagged (`baseline-pdr-*`).
+  - [ ] Architecture & Design Review Checklist passed.
+  - [ ] 100% of `HLR`/`SSR` allocated to `ARCH`/`ICD`.
+  - [ ] Third-party/legacy dependencies isolated behind `ICD-###` wrappers.
+  - [ ] Resource/latency budgets fit system limits with margin; baseline tagged.
 
 ### Phase 5: Technical Guide Creation (`GUIDE-###`)
 - **Entry**: Passed PDR (core language, toolchain, and architecture fixed).
 - **Activities**:
-  - Pin exact compiler, interpreter, SDK, build tool, linter, static analyzer,
-    and test framework versions (lockfiles / container digests).
-  - Document coding standard rules, forbidden constructs, defensive programming
-    idioms, error propagation patterns, and `@trace` comment syntax.
-  - Document exact build, lint, static-analysis, test, coverage, and
-    traceability-audit commands so any human or agent achieves bit-reproducible
-    or deterministic builds.
+  - Pin exact compiler, runtime, OS, build tool, lockfiles, linter, static
+    analyzer, and test/coverage tool versions (**Build & Verification
+    Environment Manifest** baseline).
+  - Document coding standards, error/numeric/memory rules, `@trace` syntax,
+    `config/` validation commands, and reproducible local/CI/target build &
+    test commands.
 - **Exit Criteria**:
-  - [ ] Clean build and empty/smoke test harness execute reproducibly from the
+  - [ ] Clean build and smoke test harness execute reproducibly from the
         commands in `05-technical-guide.md`.
-  - [ ] CI / pre-commit verification gates configured or scripted.
+  - [ ] CI verification gates configured or scripted.
 
-### Phase 6: Timeline Planning & Issue Ticket Creation/Tracking (`MS-###`, `TKT-###`)
+### Phase 6: Timeline Planning & Issue Ticket Tracking (`MS-###`, `TKT-###`)
 - **Entry**: Passed PDR + Technical Guide ready.
 - **Activities**:
-  - Build WBS and milestone schedule (`MS-###`) aligned with V-Model gates
-    (`SRR`, `SwRR`, `PDR`, `CDR`, `TRR`, `FCA/PCA`, `Release`).
-  - Identify critical path, external hardware/vendor dependencies, de-risk
-    buffers, and dedicated V&V effort *(for example, 40–60% is typical when
-    targeting safety-critical DAL A–C programs; scale to project risk in
-    `Standard` mode)*.
-  - Break all remaining design, implementation, test, and audit work into
-    atomic tickets (`TKT-###`) in `tickets/` (and/or synced external tracker).
-  - Enforce mandatory ticket metadata: `Traces-To`, `Milestone`, `Depends-On`,
-    `DoR`, `DoD`, and `Verification-Evidence`.
+  - Build WBS and milestone schedule (`MS-###`) aligned with V-Model gates,
+    identifying critical path, external dependencies, de-risk buffers, and
+    dedicated V&V effort (typically 25–35% for `Standard`; 40–50%+ for
+    `High-Criticality`).
+  - Decompose work into traceable tickets (`TKT-###`) in `tickets/` (or synced
+    tracker) with `Traces-To`, `Milestone`, `Depends-On`, DoR (including
+    socialized `RFC-###`), DoD, and `Verification-Evidence`.
 - **Exit Criteria**:
-  - [ ] Every `ARCH-###`, `HLR-###`, `SSR-###`, and open `RSK-###` mitigation
-        is covered by one or more scheduled `TKT-###`.
-  - [ ] Critical path has no circular dependencies (`Depends-On` forms a DAG).
+  - [ ] Every `ARCH`, `HLR`/`SSR`, `CFG`, and open `RSK` mitigation maps to
+        scheduled `TKT-###` tickets.
+  - [ ] `Depends-On` forms a clean DAG (zero cycles).
 
-### Phase 7: Detailed Design & Low-Level Requirements (`LLR-###`, `DES-###`, `DER-###`)
+### Phase 7: Detailed Design, LLRs & Config Specs (`LLR-###`, `DES-###`, `DER-###`, `CFG-###`)
 - **Entry**: Passed PDR, Technical Guide complete, design `TKT-###` ready.
 - **Activities**:
-  - Decompose `HLR`/`SSR` + `ARCH`/`ICD` into testable Low-Level Requirements
-    (`LLR-###`) and module-level Detailed Design (`DES-###`): exact state
-    machines, pseudocode/equations, data invariants, boundary handling, and
-    failure modes.
-  - Explicitly mark derived LLRs as `DER-###` and complete Safety Impact
-    Assessment.
-  - Draft Unit Verification (`UT-###`) test cases from `LLR-###`.
+  - Decompose `HLR`/`SSR` + `ARCH`/`ICD` into unit-testable `LLR-###` and
+    `DES-###` (state transitions, algorithms, bounds, units, failure paths).
+  - Define `CFG-###` schemas, valid ranges, invariants, and checksums for any
+    parameter/configuration data files in `config/`.
+  - Flag derived LLRs as `DER-###` with impact rationale; draft `UT-###` specs.
 - **Gate — Critical Design Review (CDR)**:
-  - [ ] 100% of `HLR`/`SSR` and `ARCH`/`ICD` decomposed into `LLR`/`DES`.
-  - [ ] Every `LLR` is directly implementable and unit-testable without
-        ambiguity.
-  - [ ] All `DER-###` documented with rationale *(and signed Safety Impact
-        Assessments if using safety overlay)*.
+  - [ ] Design Review Checklist passed.
+  - [ ] 100% of `HLR`/`SSR`/`ARCH`/`ICD` decomposed into `LLR`/`DES`/`CFG`.
   - [ ] `rtm.csv` updated; baseline tagged (`baseline-cdr-*`).
 
-### Phase 8: Implementation (`SRC`)
+### Phase 8: Pre-Branch RFC & Traceable Implementation (`RFC-###`, `SRC`, `CFG`)
 - **Entry**: Passed CDR for target component; active `TKT-###` in `READY`
   state; **`RFC-###` created, socialized with stakeholders/reviewers, and
   aligned before creating a branch and committing changes**.
 - **Activities**:
   - Open the working branch only after the corresponding `RFC-###` has been
     socialized and blocking feedback resolved.
-  - Implement production modules in `src/` strictly matching `DES-###`,
-    `LLR-###`, `RFC-###`, and `05-technical-guide.md`.
-  - Annotate all files and public/critical functions with `@trace <IDs>`.
-  - Run compiler warnings-as-errors + static analysis + formatting checks.
-  - Commit referencing `RFC-###`, `TKT-###`, and `LLR-###`; perform formal code
-    review (independent reviewer for DAL A–B).
+  - Implement production modules in `src/` and versioned parameter data in
+    `config/` matching `DES-###`, `LLR-###`, `CFG-###`, `RFC-###`, and
+    `05-technical-guide.md`.
+  - Annotate production files and key symbols with `@trace <IDs>`.
+  - Run warnings-as-errors build, static analysis, formatting, and config
+    schema checks.
+  - Commit referencing `RFC-###`, `TKT-###`, and `LLR-###`; complete the Code
+    Review Checklist (independent reviewer for `High-Criticality`).
 - **Exit Criteria**:
   - [ ] Zero static analysis errors or unwaived warnings.
-  - [ ] 100% of production modules carry valid `@trace` links to `LLR`/`DES`.
-  - [ ] Code review checklist passed and recorded on `TKT-###`.
+  - [ ] 100% of production files (and tracked config files) carry valid trace
+        links.
+  - [ ] Code Review Checklist passed and recorded on `TKT-###`.
 
-### Phase 9: Unit Verification & Structural Coverage (`UT-###`)
-- **Entry**: Implemented & reviewed module; `UT-###` test specs from `08-verification-plan.md`.
+### Phase 9: Unit, Config Data & Coverage Verification (`UT-###`)
+- **Entry**: Reviewed module & config data; `UT-###` specs in `08-verification-plan.md`.
 - **Activities**:
-  - Execute requirements-based unit tests (normal, boundary, robustness, fault
-    injection) tagged `@trace UT-###, LLR-###`.
-  - Measure code coverage against the target declared in `00-project-plan.md`
-    *(Statement / Decision / MC/DC if using the Aerospace Overlay)*.
-  - Resolve coverage gaps (missing test vs. missing LLR vs. dead code vs.
-    documented defensive/deactivated code).
-  - Record results as `VR-###` in `09-verification-report.md`.
+  - Execute requirements-based unit tests (normal, boundary, robustness/fault
+    injection, and `CFG-###` valid/invalid parameter tests) tagged `@trace
+    UT-###, LLR-###`.
+  - Run the **Test Review Checklist** (`engineering-and-review-standards.md`)
+    confirming tests truly verify requirements rather than code quirks.
+  - Measure coverage against `00-project-plan.md` and resolve gaps cleanly
+    (missing test, missing `DER`/`LLR`, dead code removal, or documented
+    defensive code).
+  - Record passing results as `VR-###` in `09-verification-report.md`.
 - **Exit Criteria**:
-  - [ ] 100% of `LLR-###` verified by passing `UT-###`.
-  - [ ] Structural coverage meets or exceeds DAL threshold.
-  - [ ] Zero open critical/high unit defects.
+  - [ ] 100% of `LLR-###` and `CFG-###` verified by passing `UT-###`.
+  - [ ] Coverage meets project target; zero open blocking unit defects.
 
-### Phase 10: Integration Verification (`IT-###`)
+### Phase 10: Integration & Built-Artifact Verification (`IT-###`)
 - **Entry**: Unit-verified components ready for assembly.
 - **Activities**:
-  - Verify all `ARCH-###` interactions and `ICD-###` contracts (data coupling,
-    control coupling, message framing, timeouts, scheduling/WCET, memory
-    ceilings, partitioning, and FDIR fault isolation).
-  - Execute in the environments relevant to the project (local/CI integration
-    harness, and SIL/PIL/HIL when targeting embedded or aerospace systems).
+  - Verify all `ARCH-###` interactions, `ICD-###` contracts, third-party
+    wrapper boundaries, data/control coupling, concurrency, and latency/memory
+    ceilings.
+  - **Built-Artifact Verification**: Execute integration checks against the
+    actual compiled/packaged build artifact in a target-representative
+    environment (documenting any host-vs-target differences).
 - **Gate — Test Readiness Review (TRR)**:
-  - [ ] All integration tests (`IT-###`) pass and results are logged (`VR-###`).
-  - [ ] Formal System & Acceptance test procedures (`ST-###`, `AT-###`) are
-        reviewed and baselined.
-  - [ ] Test environment/hardware/simulators calibrated and configuration-logged.
-  - [ ] All blocking PRs/defects closed or formally dispositioned.
+  - [ ] All `IT-###` pass and results are logged (`VR-###`).
+  - [ ] Formal `ST-###` and `AT-###` procedures reviewed via Test Checklist.
+  - [ ] Target-representative test environment pinned and ready.
+  - [ ] All blocking defects closed or formally dispositioned.
 
 ### Phase 11: System Verification (`ST-###`)
-- **Entry**: Passed TRR; frozen release-candidate software baseline.
+- **Entry**: Passed TRR; frozen release-candidate build artifact.
 - **Activities**:
-  - Execute every `ST-###` (Test, Analysis, Inspection, Demonstration) covering
-    100% of `HLR-###`, `SSR-###`, and `HAZ-###` mitigations.
-  - Log any failure immediately as a Problem Report (`TKT-###`); never silently
-    patch and re-run without change control and regression analysis.
+  - Execute every `ST-###` (`Test`, `Analysis`, `Inspection`, `Demonstration`)
+    covering 100% of `HLR-###` (and any `SSR-###`/`HAZ-###`).
+  - Open a formal defect `TKT-###` for any failure before patching, and re-run
+    impacted regression tests.
 - **Exit Criteria**:
-  - [ ] 100% of `HLR-###`, `SSR-###`, and `HAZ-###` verified `PASS` with
-        recorded `VR-###` evidence.
+  - [ ] 100% of `HLR-###` (and any `SSR`/`HAZ`) verified `PASS` with recorded
+        `VR-###` evidence.
 
-### Phase 12: Acceptance Validation & Certification Package (`AT-###`, `VR-###`, `SAS`)
+### Phase 12: Acceptance Validation, Release Manifests & Process Assurance (`AT-###`, `VR-###`)
 - **Entry**: Passed System Verification (`ST-###`).
 - **Activities**:
-  - Execute `AT-###` end-to-end mission/operational validation against `ConOps`
-    and `SYS-REQ-###`.
-  - Complete `09-verification-report.md` (including Software Accomplishment
-    Summary, coverage tables, static analysis summaries, build hashes, and open
-    anomaly disposition).
-  - Run `verify_traceability.py --root . --strict --require-verified` (adding
-    `--safety-critical` when using `High-Assurance` or `Aerospace Overlay`) and
-    archive its audit output.
-- **Gate — FCA / PCA / RRR (Functional & Physical Configuration Audits, Release Readiness Review)**:
-  - [ ] **FCA**: All functional and safety requirements verified and validated
-        with zero traceability gaps.
-  - [ ] **PCA**: As-built source tree, build outputs, checksums, and docs match
-        the release baseline exactly.
-  - [ ] **RRR**: All `TKT-###` tickets closed or formally deferred with safety
-        sign-off; release tag created.
+  - Execute `AT-###` end-to-end operational validation against `ConOps` and
+    `SYS-REQ-###` on the actual built release artifact.
+  - Complete `09-verification-report.md` including reviewed `VR-###` results,
+    coverage/static summaries, **Product Configuration Manifest**, **Build &
+    Verification Environment Manifest**, and **Process Assurance Checklist**.
+  - Run `verify_traceability.py --root . --strict --require-verified` and
+    archive its output.
+- **Gate — FCA / PCA / Release**:
+  - [ ] **FCA**: All requirements verified & validated with zero traceability
+        gaps.
+  - [ ] **PCA**: Product & Environment manifests, hashes, docs, configs, and
+        `rtm.csv` match the tagged release build exactly.
+  - [ ] **Process Assurance**: Process Assurance Checklist passed; all release
+        `TKT-###` tickets closed; release tag created.

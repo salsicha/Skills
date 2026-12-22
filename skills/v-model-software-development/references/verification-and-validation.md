@@ -1,8 +1,10 @@
 # Verification & Validation (V&V) Reference
 
-This reference governs how software created under the V-Model is **verified**
-(proven compliant with specifications at every layer) and **validated** (proven
-fit for operational mission intent).
+This reference governs how software is **verified** (proven compliant with
+every specification layer) and **validated** (proven fit for real operational
+use)—including requirements-based test design, reviewing the tests themselves,
+built-artifact testing, configuration data verification, coverage gap
+resolution, and reviewer independence.
 
 ---
 
@@ -11,150 +13,123 @@ fit for operational mission intent).
 | Dimension | Verification | Validation |
 | :--- | :--- | :--- |
 | **Core Question** | *"Did we build the system right?"* | *"Did we build the right system?"* |
-| **Reference Baseline** | `LLR`/`DES`, `ARCH`/`ICD`, `HLR`/`SSR` | `ConOps`, `SYS-REQ`, Operational Scenarios |
+| **Reference Baseline** | `LLR`/`DES`/`CFG`, `ARCH`/`ICD`, `HLR`/`SSR` | `ConOps`, `SYS-REQ`, Operational Scenarios |
 | **V-Model Phases** | Phase 9 (`UT`), Phase 10 (`IT`), Phase 11 (`ST`) | Phase 12 (`AT`) |
-| **Primary Evidence** | Unit/Integration/System test reports, static analysis, coverage, reviews | Operational mission tests, HIL demonstrations, stakeholder acceptance |
+| **Primary Evidence** | Unit/config/integration/system test reports, built-artifact runs, static checks, coverage, reviews | End-to-end operational tests, demos, stakeholder acceptance |
 
 ---
 
 ## 2. The Four Formal Verification Methods
 
-Assign one or more of the standard aerospace verification methods to every
-`SYS-REQ`, `HLR`, `SSR`, and `LLR`:
+Assign one or more verification methods to every `SYS-REQ`, `HLR`, `SSR`,
+`LLR`, and `CFG`:
 
-1. **Test (`T`)**: Executing the software with controlled inputs (normal,
-   boundary, and off-nominal/fault-injected) and comparing measured outputs
-   against quantitative acceptance criteria. Preferred for all dynamic behavior.
-2. **Analysis (`A`)**: Mathematical proof, WCET static timing analysis, stack
-   depth bounding, formal methods (DO-333), FMEA/FTA, or numerical error
-   propagation analysis where testing alone cannot exhaustively prove a bound.
-3. **Inspection (`I`)**: Formal structured review of source code, design
-   documents, configuration files, or build artifacts against explicit
-   checklists (e.g., verifying coding standard compliance, static allocation,
-   or traceability completeness).
-4. **Demonstration (`D`)**: Observing functional operation under realistic
-   end-to-end operational scenarios without intrusive instrumentation (common
-   for HMI/operator workflows and mission sequences).
+1. **Test (`T`)**: Execute the software (or built artifact) with controlled
+   normal, boundary, and fault-injected inputs and assert outputs against exact
+   acceptance criteria. Preferred for all dynamic behavior.
+2. **Analysis (`A`)**: Mathematical proof, complexity/timing/memory bound
+   analysis, concurrency/deadlock reasoning, or numerical error analysis where
+   testing alone cannot exhaustively prove a bound.
+3. **Inspection (`I`)**: Structured review of source code, design specs,
+   configuration schemas, or release manifests against the checklists in
+   [`engineering-and-review-standards.md`](./engineering-and-review-standards.md).
+4. **Demonstration (`D`)**: Observe end-to-end functional operation under
+   realistic operational workflows without intrusive test mocks.
 
 ---
 
-## 3. Requirements-Based Test Case Design (DO-178C Section 6.4.2)
+## 3. Requirements-Based Test Case Design
 
-Never design tests purely by reading the code ("coverage-chasing"). Derive
-tests first from `LLR`, `ARCH`/`ICD`, `HLR`/`SSR`, and `SYS-REQ`, covering two
-mandatory categories:
+Always derive tests from **specifications first** (`LLR`, `CFG`, `ARCH`/`ICD`,
+`HLR`, `SYS-REQ`)—never purely by reading the implementation to chase coverage.
+Cover both categories:
 
 ### A. Normal-Range Test Cases
-- Nominal interior values for every input variable and mode.
-- Equivalence class partitions covering all distinct functional branches.
+- Representative interior values across every input equivalence partition.
 - Exact boundary values (`min`, `min + ε`, `max - ε`, `max`).
-- Every valid state transition in state machines (`DES-###`), including
-  multi-step sequences and time-dependent transitions.
+- Every valid state transition in `DES-###`, including multi-step and
+  time-dependent sequences.
+- Valid `CFG-###` parameter sets across supported operating profiles.
 
-### B. Robustness (Off-Nominal & Fault-Injection) Test Cases
-- Out-of-range inputs (`min - 1`, `max + 1`, negative values where unsigned/
-  non-negative expected, zero divisors, `NaN`, `+/-Inf`, empty/oversized
-  buffers, null pointers).
-- Invalid state transition attempts (triggering out-of-sequence commands).
-- Corrupted interface packets (bad CRC, truncated frames, stale sequence
-  numbers, duplicate frames, dropped frames, reversed endianness).
-- Timing and resource stress (burst arrival, missed deadline / watchdog
-  timeout, sensor dropout, power-cycle/reset recovery).
-- Hazard fault injection directly exercising every `HAZ-###` / `SSR-###` FDIR
-  path.
+### B. Robustness, Edge & Fault-Injection Test Cases
+- Out-of-range and malformed inputs (`min - 1`, `max + 1`, negative values
+  where non-negative expected, zero divisors, `NaN`, `+/-Inf`, empty/oversized
+  payloads, `null`/`None`, invalid UTF-8/encoding).
+- Invalid state-transition attempts and out-of-order commands.
+- Corrupted interface messages (bad checksum/CRC, truncated frames, stale or
+  duplicate sequence IDs, dropped packets, timeouts, partial writes).
+- Invalid `CFG-###` config files (missing required keys, out-of-bounds values,
+  bad checksums) verifying deterministic rejection or safe fallback.
+- Resource/concurrency stress (burst load, backpressure, downstream outages,
+  restart/recovery, fault injection on `HAZ-###` / `RSK-###` paths).
 
 ---
 
-## 4. Code & Structural Coverage Criteria
+## 4. Reviewing the Tests & Test Results Themselves
 
-Measure coverage *after* writing requirements-based tests—not as a substitute
+Tests are code and can carry blind spots—especially when the same author or AI
+agent writes both implementation and tests. Always apply the **Test &
+Verification Results Review Checklist** in
+[`engineering-and-review-standards.md`](./engineering-and-review-standards.md):
+
+- Verify every test checks the *requirement's* acceptance criteria rather than
+  tautologically echoing internal helper logic or over-mocking real behavior.
+- Sanity-check test effectiveness (e.g., temporarily mutate a critical branch
+  or inject a fault to verify the test actually fails).
+- Audit recorded `VR-###` logs to confirm zero silent skips, hidden retries,
+  weakened assertions, or stale build hashes.
+
+---
+
+## 5. Coverage Targets & The Four-Bucket Gap Resolution
+
+Measure coverage *after* running requirements-based tests—not as a replacement
 for them.
 
-- **`Standard` Profile (default)**: Meet the line/branch coverage floor declared
-  in `00-project-plan.md` (e.g., >= 85%–95%) alongside **100% requirements
-  verification coverage** (every `LLR`, `ARCH`/`ICD`, `HLR`, and `SYS-REQ` has
-  at least one passing `UT`/`IT`/`ST`/`AT` + `VR`).
-- **`Aerospace Overlay` (opt-in — DO-178C reference thresholds)**: Only apply
-  the formal table below when the project explicitly declares a DAL.
+| Rigor Tier | Requirements Coverage | Code Coverage Guidance | Data & Control Flow |
+| :--- | :--- | :--- | :--- |
+| **`Standard`** | 100% of `LLR`/`CFG`/`ARCH`/`ICD`/`HLR`/`SYS-REQ` | Project floor in `00-project-plan.md` (recommended: >= 90% line & >= 85% branch) | Verified across `ICD-###` boundaries in `IT-###` |
+| **`High-Criticality`** | 100% of all requirements & failure mitigations | 100% statement + 100% branch/decision (plus independent condition/MC/DC checks on critical decision logic) | Verified data & control coupling across all interacting modules |
 
-| DAL *(opt-in)* | Statement Coverage | Decision (Branch) Coverage | MC/DC | Data & Control Coupling |
-| :--- | :--- | :--- | :--- | :--- |
-| **DAL A** | 100% | 100% | **100%** | Required (verified at integration) |
-| **DAL B** | 100% | **100%** | Recommended | Required |
-| **DAL C** | **100%** | Recommended | Optional | Required |
-| **DAL D–E** | Project floor (e.g. >= 80%) | Project floor | Optional | Recommended |
-
-### Understanding MC/DC (DAL A)
-Modified Condition/Decision Coverage requires that:
-1. Every entry and exit point is invoked.
-2. Every decision takes every possible outcome (`True` and `False`).
-3. Every atomic condition within a decision takes every possible outcome.
-4. **Each atomic condition is shown to independently affect the overall
-   decision outcome** while all other conditions are held fixed.
-
-### Mandatory Resolution for Any Uncovered Code (< 100%)
-Whenever structural coverage reveals an uncovered line, branch, or condition,
-classify it into exactly one of four buckets and take the required action:
-
-1. **Inadequate Requirements-Based Tests** -> Add missing normal or robustness
-   `UT-###`/`IT-###` test cases.
-2. **Missing Requirement (Undocumented Behavior)** -> Add a derived `DER-###`
-   / `LLR-###`, perform Safety Impact Assessment, and write tests for it.
-3. **Extraneous / Dead Code** -> **Delete the code** (dead code is prohibited in
-   safety-critical software).
-4. **Justified Deactivated / Defensive Code** -> Document explicitly in
-   `09-verification-report.md` with analysis proving it cannot inadvertently
-   execute or cause unsafe behavior (e.g., unreachable hardware-fault guard
-   tested via fault injection or verified by inspection/analysis).
+### Resolving Any Uncovered Line or Branch
+Classify every meaningful coverage gap into exactly one of four buckets:
+1. **Missing Test Case** -> Add the missing normal, boundary, or robustness
+   `UT-###`/`IT-###` test.
+2. **Undocumented Behavior** -> Add a derived `DER-###` / `LLR-###` (with
+   impact review) and test it.
+3. **Dead / Unreachable Code** -> **Delete it.** Dead code adds risk and
+   maintenance drag.
+4. **Justified Defensive Guard** -> Keep it, tag it (`@trace`), and document in
+   `09-verification-report.md` why it cannot be reached under normal execution
+   and how it behaves if triggered.
 
 ---
 
-## 5. Data Coupling & Control Coupling Verification
+## 6. Built-Artifact & Target-Environment Verification
 
-Required at Integration Verification (`IT-###`) for DAL A–C:
+Passing mocked unit tests on a developer laptop does not prove the shipped
+artifact works. Ensure formal `IT-###`, `ST-###`, and `AT-###` verification
+exercises the **actual built artifact** (compiled binary, container image,
+packaged bundle, or target firmware) in a **target-representative environment**:
 
-- **Data Coupling**: Verify that every shared variable, message buffer, or
-  parameter passed between components (`ARCH-###` / `ICD-###`) is written by
-  its intended producer, read by its intended consumer, uses matching units and
-  types, and exhibits no unintended aliasing or race conditions.
-- **Control Coupling**: Verify that every cross-component call, event, interrupt,
-  or mode flag transitions control in the exact order and timing specified by
-  `ARCH-###` and `DES-###`.
-
----
-
-## 6. Test Execution Environments
-
-Document which environment runs each verification level in
-`08-verification-plan.md` (for typical software projects: local/CI unit &
-integration suites, staging/containerized system test, and production-like
-acceptance environment). When developing embedded or aerospace systems, map
-levels across:
-
-- **Host / SIL (Software-in-the-Loop)**: Fast deterministic execution of `UT-###`
-  and logic-level `IT-###` on host with hardware abstractions/mocks.
-- **PIL (Processor-in-the-Loop)**: Compiled with the target cross-compiler and
-  run on target CPU or instruction-set simulator to verify codegen, endianness,
-  floating-point behavior, stack usage, and WCET.
-- **HIL (Hardware-in-the-Loop)**: Integrated target hardware connected to
-  real-time plant/sensor simulators for formal `IT-###`, `ST-###`, and `AT-###`.
+- **Host / Local**: Fast deterministic `UT-###` and logic-level `IT-###`.
+- **Built-Artifact / Staging / Target-Representative**: Run `IT-###`, `ST-###`,
+  and `AT-###` against the exact packaged release artifact with real configs
+  (`config/`), real third-party dependencies/adapters, and representative
+  OS/architecture/hardware constraints.
+- **Host-vs-Target & Compiler Checks**: Document any environment differences
+  (OS, CPU arch, endianness, optimization flags, runtime versions) in
+  `09-verification-report.md`, and for `High-Criticality` compiled code, inspect
+  compiler optimization or generated code behavior on critical branches.
 
 ---
 
 ## 7. Review & Verification Independence
 
-- **`Standard` Profile (default)**: Standard peer review of requirements,
-  designs, code, and test results.
-- **`High-Assurance` / `Aerospace Overlay` (opt-in, e.g., DAL A–B)**: The
-  person (or agent pass) verifying an artifact did **not** author it:
-
-- **Independent Requirements & Design Review**: Reviewer validates against
-  parent specifications (`SYS-REQ` -> `HLR`, `HLR` -> `LLR`/`ARCH`) using a
-  formal checklist.
-- **Independent Test Authoring**: Verification engineer writes `UT`/`IT`/`ST`/
-  `AT` cases strictly from `LLR`/`ICD`/`HLR`/`SYS-REQ` specifications without
-  copying implementation assumptions.
-- **Multi-Agent Independence Pattern**: When using AI coding agents, spawn a
-  separate clean-context verifier/reviewer agent given only the specification
-  documents and test harness to author/audit verification tests and perform
-  independent code inspection.
+- **`Standard` Tier**: Structured peer review of requirements, RFCs, designs,
+  code, tests, and verification results using the checklists in
+  [`engineering-and-review-standards.md`](./engineering-and-review-standards.md).
+- **`High-Criticality` Tier**: Separate authorship from verification — the
+  reviewer or verifier (or a separate clean-context AI agent pass operating
+  strictly from specifications and test logs) should not be the author of the
+  code under review.

@@ -1,104 +1,87 @@
 ---
 name: v-model-software-development
 description: >-
-  End-to-end V-Model software development lifecycle skill covering requirements
-  planning, de-risk planning, architecture and ICD design, technical guide
-  creation, timeline and milestone planning, issue ticket creation and tracking,
-  detailed design, traceable implementation, and full Verification & Validation
-  (V&V) with 100% bidirectional traceability across all code and artifacts.
-  Designed to stay structurally compatible with aerospace and safety-critical
-  standards (DO-178C, ARP4754A, NASA NPR 7150.2, ECSS-E-ST-40C) via an opt-in
-  overlay without enforcing regulatory overhead on standard projects. Use when
-  planning, building, verifying, or auditing software with V-Model rigor and
-  strict requirement-to-code-to-test traceability.
+  End-to-end V-Model software development best-practice framework covering
+  requirements planning, de-risk and failure-mode planning with quarantined
+  spikes, architecture and ICD design, third-party dependency isolation,
+  technical guide creation, timeline and milestone planning, traceable issue
+  tickets, pre-branch RFC socialization, detailed design, traceable
+  implementation, configuration data verification, built-artifact verification,
+  independent review checklists, reproducible release manifests, process
+  assurance, and 100% bidirectional traceability. Use when planning, building,
+  verifying, or auditing software with disciplined V-Model engineering rigor.
 ---
 
 # V-Model Software Development
 
 Execute disciplined, end-to-end **V-Model software engineering** where every
-artifact, issue ticket, production source module, test case, and verification
-record is **100% bidirectionally traceable** back to baselined requirements and
-validated against user/stakeholder intent.
-
-**Standards-Compatible, Not Regulation-Heavy by Default**: This skill does
-**not** enforce aerospace regulations on ordinary projects. Its artifact layout,
-ID taxonomy, gate structure, and traceability matrix are natively compatible
-with aerospace and safety-critical standards (**DO-178C / ED-12C**,
-**ARP4754A/B**, **NASA NPR 7150.2**, **ECSS-E-ST-40C**) so you can opt into
-regulatory rigor cleanly whenever a project calls for it — without reorganizing
-the repo later.
+requirement, risk, architecture decision, RFC, issue ticket, source module,
+configuration/data artifact, test case, and verification record is **100%
+bidirectionally traceable** and thoroughly verified and validated.
 
 ---
 
-## Assurance Profiles (Select in Phase 0)
+## Rigor Tiers (Select in Phase 0)
 
-Pick the lightest profile that fits the system:
+Scale review independence and coverage depth to the cost of failure:
 
-| Profile | When to Use | What It Activates |
+| Tier | When to Use | Practices Activated |
 | :--- | :--- | :--- |
-| **`Standard` (default)** | General software needing high reliability, full V&V, and complete traceability | All core V-Model phases, risk register & quarantined de-risk spikes, ICDs, technical guide, timeline, tickets, requirements-based V&V, peer review, and 100% bidirectional traceability. **No regulatory paperwork required.** |
-| **`High-Assurance` (opt-in)** | Mission-critical, security-sensitive, hardware-controlling, or regulated systems | Adds optional `HAZ-###` hazard entries, `SSR-###` safety/critical requirements, derived-requirement impact assessments, stricter branch coverage, and independent review on critical components. |
-| **`Aerospace Overlay` (opt-in)** | Projects targeting aerospace/safety-critical compliance (only when explicitly requested) | Maps the same artifacts onto DO-178C / ARP4754A / NASA NPR 7150.2 / ECSS-E-ST-40C, DAL A–E (or NASA Class A–D) tailoring, strict independence, structural coverage targets (up to MC/DC), coding subsets (e.g., MISRA / Power of 10), and DO-330 tool tracking. |
+| **`Standard` (default)** | Production services, libraries, tools, and apps needing high reliability | Full V-Model lifecycle, risk register & quarantined spikes, ICDs & dependency wrappers, pre-branch socialized RFCs, concrete review checklists (reqs/design/code/tests), config & built-artifact verification, peer review, reproducible release manifests, process assurance, and 100% bidirectional traceability. |
+| **`High-Criticality`** | Mission-critical, security-sensitive, financial, or hardware-controlling systems | Adds failure-mode/hazard tracking (`HAZ-###`) & critical safety/fault requirements (`SSR-###`), mandatory impact analysis on derived requirements (`DER-###`), independent reviewer/verifier (distinct person or clean-context agent pass), stricter branch/condition coverage, and bounded resource/deterministic coding rules. |
 
 ---
 
 ## Core V-Model Invariants
 
-Enforce these principles across all profiles:
-
 1. **No Code Without Baselined Requirements & Design**: Write production code
-   (`src/`) only against defined upstream requirements (`SYS-REQ` -> `HLR` ->
-   `ARCH` -> `LLR`/`DES`) and an active ticket (`TKT-###`).
-2. **100% Bidirectional Traceability**: Every artifact traces **backward** to
-   its parent rationale (preventing gold-plating and dead/unexplained code) and
-   **forward** to its decomposition, implementation, and verification evidence
-   (preventing missed requirements or untested behavior). Run
-   [`scripts/verify_traceability.py`](./scripts/verify_traceability.py) at
-   milestone gates.
-3. **Flag Derived Requirements Explicitly**: Any requirement introduced during
-   architecture or detailed design (`DER-###`) that does not come straight from
-   a parent `HLR`/`SYS-REQ` must be labeled `DER-###` with rationale *(and a
-   formal Safety Impact Assessment when using the `High-Assurance` or
-   `Aerospace Overlay` profile)*.
-4. **Quarantine De-Risk Spikes**: Exploratory prototypes (`SPIKE-###`) live in
-   `spikes/` only. Never ship spike code directly in `src/`; distill findings
-   into `ADR`/`ARCH`/`LLR` and re-implement cleanly under traceability and test
-   controls.
-5. **Keep Verification and Validation Distinct**:
-   - **Verification** (*"Did we build the system right?"*): Prove each right-leg
-     level satisfies its paired left-leg spec (`UT` -> `LLR`, `IT` ->
-     `ARCH`/`ICD`, `ST` -> `HLR`).
-   - **Validation** (*"Did we build the right system?"*): Prove the finished
-     system satisfies stakeholder goals and operational scenarios (`AT` ->
-     `SYS-REQ` / `ConOps`).
-6. **Review Proportional to Risk**: Review designs, code, and tests via peer
-   review in `Standard` mode. Use independent review/verification (distinct
-   person or separate clean-context agent pass) when opted into `High-Assurance`
-   or `Aerospace Overlay`.
-7. **Create and Socialize an RFC Before Branching or Committing**: Before
+   (`src/`) only against defined upstream specs (`SYS-REQ` -> `HLR` -> `ARCH`
+   -> `LLR`/`DES`) and an active ticket (`TKT-###`).
+2. **Create and Socialize an RFC Before Branching or Committing**: Before
    creating a git branch and committing changes, author an `RFC-###`
-   (`docs/v-model/rfcs/RFC-###-<slug>.md` using
+   (`docs/v-model/rfcs/RFC-###-<slug>.md` from
    [`resources/templates/12-rfc.md`](./resources/templates/12-rfc.md)) covering
-   scope, traced IDs, approach, alternatives, risks, and verification plan, and
-   **socialize it** with stakeholders/reviewers until aligned.
+   scope, traced IDs, approach, alternatives, risks/rollback, and verification
+   plan, and **socialize it** with reviewers/stakeholders until aligned.
+3. **100% Bidirectional Traceability**: Every artifact traces **backward** to
+   its rationale (preventing gold-plating and dead code) and **forward** to
+   implementation and verification evidence (preventing untested behavior). Run
+   [`scripts/verify_traceability.py`](./scripts/verify_traceability.py) at
+   every gate.
+4. **Flag Derived Requirements Explicitly**: Label requirements introduced
+   during design (`DER-###`) with explicit rationale and failure/impact review
+   so hidden assumptions never slip in unverified.
+5. **Quarantine De-Risk Spikes**: Exploratory prototypes (`SPIKE-###`) stay in
+   `spikes/` only. Never ship or import spike code in `src/`; distill findings
+   into `ADR`/`ARCH`/`LLR` and re-implement cleanly.
+6. **Separate Verification From Validation**:
+   - **Verification** (*"Did we build it right?"*): Prove each right-leg level
+     matches its left-leg spec (`UT` -> `LLR`, `IT` -> `ARCH`/`ICD`, `ST` ->
+     `HLR`), including **verifying the built artifact** and **configuration
+     data**, not only mocked unit tests.
+   - **Validation** (*"Did we build the right thing?"*): Prove the integrated
+     system fulfills user/operational scenarios (`AT` -> `SYS-REQ` / `ConOps`).
+7. **Review Artifacts, Tests, and Process**: Apply structured checklists to
+   requirements, design, code, **the tests and test results themselves**, and
+   final process conformance before release.
 
 ---
 
-## V-Model Lifecycle Map & Gate Architecture
+## V-Model Lifecycle Map
 
 ```text
 LEFT LEG (Definition & Decomposition)                   RIGHT LEG (Verification & Validation)
 
-[Phase 1] ConOps & System Reqs (SYS-REQ) <====AT=====> [Phase 12] Acceptance Validation (AT, VR)
-    |  Gate: SRR                                           ^  Gate: FCA / PCA / Release
+[Phase 1] ConOps & System Reqs (SYS-REQ) <====AT=====> [Phase 12] Acceptance Validation & Release (AT, VR)
+    |  Gate: SRR                                           ^  Gate: FCA / PCA / Process Assurance
     v                                                      |
-[Phase 2] Software Requirements (HLR*) <======ST=====> [Phase 11] System Verification (ST, VR)
+[Phase 2] Software Requirements (HLR, SSR*) <=ST=====> [Phase 11] System Verification (ST, VR)
     |  Gate: SwRR                                          ^  Gate: TRR (before formal ST/AT)
     v                                                      |
-[Phase 3] De-Risk Plan & Spikes (RSK, SPIKE, HAZ*)         |
+[Phase 3] De-Risk & Failure Plan (RSK, SPIKE, HAZ*)        |
     |                                                      |
     v                                                      |
-[Phase 4] Architecture & ICD (ARCH, ICD, ADR) <=IT===> [Phase 10] Integration Verification (IT, VR)
+[Phase 4] Architecture & ICD (ARCH, ICD, ADR) <=IT===> [Phase 10] Integration & Built-Artifact V&V (IT, VR)
     |  Gate: PDR                                           ^
     v                                                      |
 [Phase 5] Technical Guide (GUIDE)                          |
@@ -107,318 +90,238 @@ LEFT LEG (Definition & Decomposition)                   RIGHT LEG (Verification 
 [Phase 6] Timeline & Issue Tracking (MS, TKT)              |
     |                                                      |
     v                                                      |
-[Phase 7] Detailed Design & LLRs (LLR, DES, DER)<=UT=> [Phase 9]  Unit Verification & Coverage (UT, VR)
-    |  Gate: CDR                                           ^
-    +-----------------------> [Phase 8] Implementation (SRC) ---+
+[Phase 7] Detailed Design & LLRs (LLR, DES, DER)<=UT=> [Phase 9]  Unit, Config & Coverage V&V (UT, VR)
+    |  Gate: CDR  -->  [Pre-Branch RFC-###]                ^
+    +-----------------------> [Phase 8] Implementation (SRC, CFG) ---+
                                      (APEX)
 
-* Optional safety-critical extensions: SSR-### (Phase 2) and HAZ-### (Phase 3).
+* Optional high-criticality extensions: SSR-### (Phase 2) and HAZ-### (Phase 3).
 ```
 
 ---
 
-## Workspace Layout Convention
-
-Create and maintain this canonical layout inside the target project repository:
+## Workspace Layout
 
 ```text
 <project-root>/
-├── docs/
-│   └── v-model/
-│       ├── 00-project-plan.md                 # Scope, assurance profile, CM & review policy
-│       ├── 01-conops-and-system-reqs.md       # SYS-REQ-###
-│       ├── 02-software-requirements-spec.md   # HLR-### (and optional SSR-###)
-│       ├── 03-derisk-and-hazard-plan.md       # RSK-###, SPIKE-### (and optional HAZ-###)
-│       ├── 04-architecture-and-icd.md         # ARCH-###, ICD-###, ADR-###
-│       ├── 05-technical-guide.md              # GUIDE-### (toolchain, conventions, build, test, CI)
-│       ├── 06-timeline-and-milestones.md      # MS-###, WBS, critical path, tracking
-│       ├── 07-detailed-design-spec.md         # LLR-###, DES-###, DER-###
-│       ├── 08-verification-plan.md            # V&V plan & test specs (UT/IT/ST/AT-###)
-│       ├── 09-verification-report.md          # VR-###, coverage, static checks, summary
-│       ├── rfcs/                              # RFC-### proposals socialized before branching
-│       └── rtm.csv                            # Master Bidirectional Traceability Matrix
-├── tickets/
-│   ├── BACKLOG.md                             # Index of all TKT-### items and statuses
-│   └── TKT-001-<slug>.md                      # Traceable issue tickets (or synced with tracker)
-├── spikes/                                    # Quarantined de-risk prototypes (never shipped)
-├── src/                                       # Production code with @trace annotations
-└── tests/
-    ├── unit/                                  # UT-### tests tracing to LLR-###
-    ├── integration/                           # IT-### tests tracing to ARCH-### / ICD-###
-    ├── system/                                # ST-### tests tracing to HLR-### (and optional SSR-###)
-    └── acceptance/                            # AT-### tests tracing to SYS-REQ-###
+├── docs/v-model/
+│   ├── 00-project-plan.md                 # Scope, rigor tier, CM, RFC & review policy
+│   ├── 01-conops-and-system-reqs.md       # SYS-REQ-###
+│   ├── 02-software-requirements-spec.md   # HLR-### (and optional SSR-###)
+│   ├── 03-derisk-and-hazard-plan.md       # RSK-###, SPIKE-### (and optional HAZ-###)
+│   ├── 04-architecture-and-icd.md         # ARCH-###, ICD-###, ADR-###, third-party wrappers
+│   ├── 05-technical-guide.md              # GUIDE-### (toolchain, coding std, CI, env manifest)
+│   ├── 06-timeline-and-milestones.md      # MS-###, WBS, critical path, tracking
+│   ├── 07-detailed-design-spec.md         # LLR-###, DES-###, DER-###, CFG-###
+│   ├── 08-verification-plan.md            # V&V plan & test specs (UT/IT/ST/AT-###)
+│   ├── 09-verification-report.md          # VR-###, coverage, product/env manifests, process audit
+│   ├── rfcs/                              # RFC-### proposals socialized before branching
+│   └── rtm.csv                            # Master Bidirectional Traceability Matrix
+├── tickets/                               # BACKLOG.md + TKT-###-<slug>.md
+├── spikes/                                # Quarantined de-risk prototypes (never shipped)
+├── config/                                # Versioned parameter/config data (CFG-###)
+├── src/                                   # Production code with @trace annotations
+└── tests/{unit,integration,system,acceptance}/
 ```
+
+---
+
+## Reference Guides (Load On Demand)
+
+- **Review Checklists, Coding Discipline, Dependencies, Config Data & Release Manifests**:
+  [`references/engineering-and-review-standards.md`](./references/engineering-and-review-standards.md)
+- **Phase Entry/Exit Criteria & Milestone Gates**:
+  [`references/v-model-lifecycle.md`](./references/v-model-lifecycle.md)
+- **Traceability IDs, `@trace` Syntax & RTM Schema**:
+  [`references/traceability-schema.md`](./references/traceability-schema.md)
+- **V&V Strategy, Coverage, Built-Artifact Testing & Independence**:
+  [`references/verification-and-validation.md`](./references/verification-and-validation.md)
 
 ---
 
 ## Step-by-Step Execution Procedure
 
-Read the detailed reference guides on demand as needed:
-
-- **Detailed Phase Entry/Exit Criteria & Gate Reviews**:
-  [`references/v-model-lifecycle.md`](./references/v-model-lifecycle.md)
-- **Traceability IDs, Annotations & RTM Schema**:
-  [`references/traceability-schema.md`](./references/traceability-schema.md)
-- **V&V Methods, Coverage & Review Independence**:
-  [`references/verification-and-validation.md`](./references/verification-and-validation.md)
-- **Optional Aerospace & Safety-Critical Overlay (load only if requested)**:
-  [`references/aerospace-compliance.md`](./references/aerospace-compliance.md)
-
-### Phase 0: Project Initialization & Assurance Profile
-
-1. Confirm with the user (defaulting to **`Standard`** unless they specify
-   otherwise):
-   - System purpose, target platform/runtime, and key constraints.
-   - Assurance Profile: `Standard` (default), `High-Assurance`, or
-     `Aerospace Overlay` (only load
-     [`references/aerospace-compliance.md`](./references/aerospace-compliance.md)
-     if the user explicitly wants aerospace/safety-critical regulatory rules).
-   - Issue tracker mode: repo-native `tickets/` markdown files, GitHub Issues,
-     Jira/Linear, or synced hybrid.
-   - Gate cadence (lightweight sign-offs vs. formal milestone review boards; on
-     small projects, adjacent gates such as `SRR`+`SwRR` or `PDR`+`CDR` may be
-     combined if recorded in `00-project-plan.md`).
-2. Scaffold the workspace directories (`docs/v-model/`, `tickets/`, `spikes/`,
-   `src/`, `tests/{unit,integration,system,acceptance}`).
+### Phase 0: Initialization & Project Plan
+1. Confirm scope, target runtime/platform, rigor tier (`Standard` default or
+   `High-Criticality`), coverage targets, gate cadence (small projects may
+   combine adjacent gates if recorded), and ticket tracker mode.
+2. Scaffold directories (`docs/v-model/rfcs/`, `tickets/`, `spikes/`, `src/`,
+   `tests/{unit,integration,system,acceptance}`, and `config/` if used).
 3. Initialize `docs/v-model/00-project-plan.md` from
    [`resources/templates/00-project-plan.md`](./resources/templates/00-project-plan.md)
-   recording the chosen assurance profile, branching/review policy, coverage
-   target, and baseline naming.
-4. Initialize `docs/v-model/rtm.csv` from
+   and `docs/v-model/rtm.csv` from
    [`resources/templates/11-rtm.csv`](./resources/templates/11-rtm.csv).
 
 ### Phase 1: Concept of Operations & System Requirements (`SYS-REQ-###`)
-
 1. Author `docs/v-model/01-conops-and-system-reqs.md` using
    [`resources/templates/01-conops-and-system-requirements.md`](./resources/templates/01-conops-and-system-requirements.md).
-2. Capture operational scenarios, modes/lifecycle states, actors, external
-   interfaces, key performance/resource budgets, and constraints.
-3. Write numbered `SYS-REQ-###` statements using unambiguous **"shall"**
-   language, measurable acceptance criteria, and an assigned Verification Method
-   (`Test`, `Analysis`, `Inspection`, or `Demonstration`).
-4. **Gate — SRR (System Requirements Review)**: Confirm completeness, clarity,
-   testability, and stakeholder alignment.
+2. Capture operational scenarios, modes/states, actors, external interfaces,
+   and performance/resource budgets.
+3. Write numbered `SYS-REQ-###` statements using clear **"shall"** phrasing,
+   measurable acceptance criteria, and a Verification Method (`Test`,
+   `Analysis`, `Inspection`, or `Demonstration`).
+4. **Gate — SRR**: Review using the Requirements Checklist in
+   `references/engineering-and-review-standards.md`.
 
-### Phase 2: Software Requirements Planning & Specification (`HLR-###`, optional `SSR-###`)
-
+### Phase 2: Software Requirements Specification (`HLR-###`, optional `SSR-###`)
 1. Author `docs/v-model/02-software-requirements-spec.md` using
    [`resources/templates/02-software-requirements-spec.md`](./resources/templates/02-software-requirements-spec.md).
-2. Decompose every software-allocated `SYS-REQ-###` into atomic High-Level
-   Requirements (`HLR-###`). Add Software Safety Requirements (`SSR-###`) if
-   the project has safety-critical requirements.
-3. Include on every `HLR` (and optional `SSR`):
-   - `Traces-To`: parent `SYS-REQ-###` (and `HAZ-###`, if applicable)
-   - `Verification-Method`: `Test` | `Analysis` | `Inspection` | `Demonstration`
-   - `Acceptance-Criteria`: measurable pass/fail thresholds (units, tolerances,
-     latency/error bounds)
-   - *(Optional, aerospace/safety overlay)*: criticality / `DAL` field
-4. Update `docs/v-model/rtm.csv` with all `SYS-REQ` -> `HLR` mappings.
-5. **Gate — SwRR (Software Requirements Review)**: Confirm zero orphan HLRs,
-   zero unallocated `SYS-REQ`s, and testable requirement phrasing.
+2. Decompose every software-allocated `SYS-REQ-###` into atomic `HLR-###`
+   (and `SSR-###` for critical fault-handling/safety requirements if needed),
+   each with `Traces-To`, `Verification-Method`, and quantitative
+   `Acceptance-Criteria`.
+3. Update `docs/v-model/rtm.csv`.
+4. **Gate — SwRR**: Confirm zero orphan HLRs, zero unallocated `SYS-REQ`s, and
+   pass the Requirements Review Checklist.
 
 ### Phase 3: De-Risk Planning & Technical Spikes (`RSK-###`, `SPIKE-###`, optional `HAZ-###`)
-
 1. Author `docs/v-model/03-derisk-and-hazard-plan.md` using
    [`resources/templates/03-derisk-and-hazard-plan.md`](./resources/templates/03-derisk-and-hazard-plan.md).
-2. Build the Technical & Program Risk Register (`RSK-###`): likelihood, impact,
-   exposure score, owner, early-warning trigger, mitigation plan, and
-   contingency plan.
-3. Define time-boxed **De-Risk Spikes (`SPIKE-###`)** for high-impact technical
-   unknowns (e.g., performance/latency budgets, unfamiliar hardware or APIs,
-   numerical precision, third-party dependencies, concurrency behavior).
-4. Execute required spikes strictly inside `spikes/<SPIKE-ID>/`, record
-   empirical findings back in `03-derisk-and-hazard-plan.md`, and feed outcomes
-   into architecture choices.
-5. *(Optional, `High-Assurance` / `Aerospace Overlay`)*: Populate the
-   Preliminary Hazard Analysis section (`HAZ-###`) linking each hazard to
-   mitigating `SSR-###` / `HLR-###` requirements.
+2. Score technical, integration, performance, dependency, and schedule risks
+   (`RSK-###`) with owners, early-warning triggers, mitigations, and
+   contingencies. Add Failure Mode / Hazard items (`HAZ-###`) for
+   high-criticality failure conditions and link each to mitigating requirements.
+3. Run time-boxed **De-Risk Spikes (`SPIKE-###`)** inside `spikes/<SPIKE-ID>/`
+   to retire high-impact unknowns before locking architecture. Record empirical
+   findings back in `03-derisk-and-hazard-plan.md`.
 
-### Phase 4: Software Architecture Design & Interface Control (`ARCH-###`, `ICD-###`, `ADR-###`)
-
+### Phase 4: Architecture Design, ICDs & Dependency Isolation (`ARCH-###`, `ICD-###`, `ADR-###`)
 1. Author `docs/v-model/04-architecture-and-icd.md` using
    [`resources/templates/04-architecture-and-icd.md`](./resources/templates/04-architecture-and-icd.md).
-2. Define software components (`ARCH-###`), responsibility and isolation
-   boundaries, concurrency/execution model, resource budgets, and fault/error
-   handling strategy *(adding formal time/space partitioning and FDIR where
-   required by the system or chosen overlay)*.
-3. Specify internal and external interfaces (`ICD-###`): schemas/payloads,
-   types, units, serialization/byte order, timing/rates, integrity checks, and
-   timeout/error contracts.
-4. Capture major trade-offs as Architecture Decision Records (`ADR-###`) noting
-   rejected alternatives and rationale.
-5. Trace every `HLR-###` (and any `SSR-###`) to one or more `ARCH-###`/`ICD-###`
-   elements; flag any derived architectural requirement as `DER-###` *(with a
-   Safety Impact Assessment if using `High-Assurance` / `Aerospace Overlay`)*.
-6. **Gate — PDR (Preliminary Design Review)**: Confirm the architecture covers
-   all requirements, retires key risks, and pins down crisp ICDs.
+2. Define components (`ARCH-###`), isolation/concurrency boundaries, resource
+   and latency budgets, and fault detection/recovery behavior.
+3. Define every internal, external, and **third-party/legacy dependency**
+   boundary in `ICD-###`: schemas, units, serialization, rates, error codes,
+   and timeouts. Isolate third-party/legacy dependencies behind explicit
+   interfaces, pin versions, verify used behaviors, and audit known errata.
+4. Capture major trade-offs in `ADR-###` and flag derived requirements as
+   `DER-###` with impact rationale.
+5. **Gate — PDR**: Review against the Design & Architecture Checklist.
 
-### Phase 5: Technical Guide Creation (`GUIDE-###`)
-
+### Phase 5: Technical Guide (`GUIDE-###`)
 1. Author `docs/v-model/05-technical-guide.md` using
    [`resources/templates/05-technical-guide.md`](./resources/templates/05-technical-guide.md).
-2. Document everything an engineer or agent needs to build, test, and release
-   reproducibly:
-   - Pinned toolchain/dependency versions and build configuration *(add optional
-     tool qualification notes only under the `Aerospace Overlay`)*.
-   - Project coding conventions, linting, formatting, and static-analysis rules
-     *(apply safety subsets like MISRA or Power of 10 only when chosen for the
-     project)*.
-   - Error-handling, concurrency, memory, and numeric/unit conventions suited to
-     the target language and domain.
-   - Traceability annotation syntax (`@trace <ID>`) for code and tests.
-   - Exact build, test, coverage, and traceability-audit commands (plus CI/CD
-     and any simulation or hardware-test environment steps if applicable).
+2. Pin exact toolchain, runtime, OS, static-analyzer, and test-harness versions
+   (forming the reproducible **Build & Verification Environment Manifest**).
+3. Define coding standards, static checks, error/numeric/memory rules, `@trace`
+   syntax, configuration data validation rules, and exact local/CI/target build
+   and verification commands.
 
-### Phase 6: Timeline Planning & Issue Ticket Creation/Tracking (`MS-###`, `TKT-###`)
-
+### Phase 6: Timeline Planning & Issue Ticket Tracking (`MS-###`, `TKT-###`)
 1. Author `docs/v-model/06-timeline-and-milestones.md` using
-   [`resources/templates/06-timeline-and-milestones.md`](./resources/templates/06-timeline-and-milestones.md).
-   - Define milestones (`MS-###`) mapped to the project's V-Model gates.
-   - Build a Work Breakdown Structure (WBS), dependency order, critical path,
-     de-risk buffers, and dedicated verification/validation time.
-2. Break work into traceable issue tickets (`TKT-###`) using
+   [`resources/templates/06-timeline-and-milestones.md`](./resources/templates/06-timeline-and-milestones.md)
+   with milestones (`MS-###`), WBS, critical path, de-risk buffers, and
+   dedicated V&V time.
+2. Create traceable tickets (`TKT-###`) from
    [`resources/templates/07-issue-ticket.md`](./resources/templates/07-issue-ticket.md)
-   and index them in `tickets/BACKLOG.md` (and/or sync with an external tracker).
-   - Every ticket specifies `Traces-To` (`HLR`/`ARCH`/`LLR`/`RSK`/`MS`),
-     `Milestone` (`MS-###`), `Depends-On`, `Definition of Ready`, `Definition of
-     Done`, and `Verification Evidence`.
-   - Track statuses cleanly (`BACKLOG` -> `READY` -> `IN_PROGRESS` ->
-     `IN_REVIEW` -> `VERIFIED` -> `CLOSED`), closing only once verification
-     evidence is recorded.
+   and track them in `tickets/BACKLOG.md` (or synced tracker) with `Traces-To`,
+   `Milestone`, `Depends-On`, DoR, DoD, and `Verification Evidence`.
 
-### Phase 7: Detailed Design & Low-Level Requirements (`LLR-###`, `DES-###`, `DER-###`)
-
+### Phase 7: Detailed Design, LLRs & Config Specs (`LLR-###`, `DES-###`, `DER-###`, `CFG-###`)
 1. Author `docs/v-model/07-detailed-design-spec.md` using
    [`resources/templates/08-detailed-design-spec.md`](./resources/templates/08-detailed-design-spec.md).
-2. Decompose each `HLR-###` (and any `SSR-###`) + `ARCH-###` into testable
-   Low-Level Requirements (`LLR-###`) and module-level Detailed Design specs
-   (`DES-###`): state transitions, algorithms, formulas with units/bounds, data
-   structures, boundary behaviors, and error paths.
-3. Flag any derived LLR as `DER-###` with rationale *(plus `Safety-Impact` when
-   using `High-Assurance` / `Aerospace Overlay`)*.
-4. Update `docs/v-model/rtm.csv` and connect `TKT-###` tickets to `LLR-###`.
-5. **Gate — CDR (Critical Design Review)**: Confirm every `LLR` is unambiguous,
-   consistent with `ARCH`/`ICD`, and directly unit-testable.
+2. Decompose `HLR`/`ARCH`/`ICD` into directly unit-testable `LLR-###` and
+   `DES-###` (state machines, algorithms, bounds, units, error paths) plus
+   `CFG-###` specifications for any external configuration/parameter data files
+   that alter behavior (schema, valid ranges, checksums/versioning).
+3. Flag derived LLRs as `DER-###` with impact rationale; update `rtm.csv`.
+4. **Gate — CDR**: Verify every `LLR` and `CFG` is unambiguous and testable
+   against the Design Review Checklist.
 
-### Phase 8: Traceable Implementation (`SRC`)
+### Phase 8: Pre-Branch RFC & Traceable Implementation (`RFC-###`, `SRC`, `CFG`)
+1. **Pre-Branch RFC Gate**: Before creating a git branch and committing
+   changes, confirm `TKT-###` is `READY`, upstream `LLR`/`DES` are baselined,
+   and an `RFC-###` (`docs/v-model/rfcs/RFC-###-<slug>.md`) has been **created,
+   socialized, and aligned** with reviewers/stakeholders.
+2. Open the branch and implement production code (`src/`) and versioned
+   parameter/config data (`config/`) strictly matching `05-technical-guide.md`,
+   `DES-###`, and the approved `RFC-###`.
+3. Tag every source module (and config data artifact, where supported) with
+   `@trace LLR-###, ARCH-###, DES-###` (or `@trace-exempt <reason>` for purely
+   non-behavioral boilerplate). Avoid dead or untraceable code.
+4. Run build warnings, linters, type checks, static analysis, and config schema
+   validators; commit with `RFC:`, `Ticket:`, and `Traces-To:` trailers.
+5. Complete the **Code Review Checklist** before merging (independent reviewer
+   for `High-Criticality`).
 
-1. **Pre-Branch RFC Gate**: Before creating a branch and committing changes,
-   verify the active `TKT-###` is `READY`, upstream `LLR-###`/`DES-###` are
-   baselined, and an `RFC-###` (`docs/v-model/rfcs/RFC-###-<slug>.md`) has been
-   **created, socialized, and aligned** with reviewers/stakeholders.
-2. Create the feature/fix branch and implement code cleanly following
-   `05-technical-guide.md`, `DES-###`, and the approved `RFC-###`.
-3. Add machine-parseable traceability annotations to every production module
-   and key symbol (see
-   [`references/traceability-schema.md`](./references/traceability-schema.md)):
-   ```text
-   @trace LLR-001, LLR-002, ARCH-001, DES-001
-   ```
-4. Avoid untraced, gold-plated, or dead code. Mark genuinely non-behavioral
-   boilerplate `@trace-exempt <reason>`; tag and justify defensive code.
-5. Run build checks, linters, type checks, and static analysis.
-6. Reference `RFC-###`, `TKT-###`, and `LLR-###` in commits and pull requests.
-7. Complete code review per the chosen assurance profile before merging.
-
-### Phase 9: Unit Verification & Coverage (`UT-###` <-> `LLR-###`)
-
+### Phase 9: Unit, Config Data & Coverage Verification (`UT-###` <-> `LLR-###`, `CFG-###`)
 1. Author `docs/v-model/08-verification-plan.md` using
    [`resources/templates/09-verification-plan-and-test-spec.md`](./resources/templates/09-verification-plan-and-test-spec.md)
-   (recommended: draft `UT`/`IT`/`ST`/`AT` outlines in parallel with their
-   paired left-leg phases).
-2. Write requirements-based unit tests (`UT-###`) in `tests/unit/` covering:
-   - Normal-range behavior and equivalence classes
-   - Boundary and edge conditions
-   - Invalid inputs, error handling, and robustness / fault paths
-   - State transitions specified in `DES-###`
-3. Annotate every test with `@trace UT-###, LLR-###`.
-4. Measure test coverage against the target declared in `00-project-plan.md`
-   *(only applying DO-178C Statement/Decision/MC/DC thresholds if using the
-   `Aerospace Overlay` — see
-   [`references/verification-and-validation.md`](./references/verification-and-validation.md))*.
-5. Resolve coverage gaps by adding missing tests, adding missing `DER`/`LLR`
-   specs, deleting dead code, or documenting justified defensive branches.
+   (draft test specs alongside left-leg phases where possible).
+2. Implement requirements-based unit tests (`UT-###`) in `tests/unit/` covering
+   normal range, boundaries, robustness/invalid inputs, state transitions, and
+   `CFG-###` parameter validation—tagged `@trace UT-###, LLR-###`.
+3. **Review the Tests Themselves**: Run the Test Review Checklist in
+   `references/engineering-and-review-standards.md` to confirm tests verify the
+   requirement (not implementation quirks) and catch real faults.
+4. Measure coverage against `00-project-plan.md` and resolve gaps via the
+   4-bucket method (add missing test, add missing `DER`/`LLR`, delete dead
+   code, or document justified defensive branches).
 
-### Phase 10: Integration Verification (`IT-###` <-> `ARCH-###`, `ICD-###`)
-
-1. Implement and run integration tests (`IT-###`) in `tests/integration/`
-   covering every `ARCH-###` interaction and `ICD-###` contract: interface
-   schemas, serialization, error/timeout propagation, cross-module data and
-   control flow, concurrency, and performance/resource bounds.
-2. Annotate integration tests with `@trace IT-###, ARCH-###, ICD-###`.
-3. **Gate — TRR (Test Readiness Review)**: Confirm `IT-###` results pass, test
-   procedures for `ST-###`/`AT-###` are ready, and the test environment matches
-   the release candidate.
+### Phase 10: Integration & Built-Artifact Verification (`IT-###` <-> `ARCH-###`, `ICD-###`)
+1. Execute integration tests (`IT-###`) in `tests/integration/` covering module
+   interactions, `ICD-###` contracts, third-party wrapper boundaries, data &
+   control flow, concurrency, and resource/latency ceilings (`@trace IT-###,
+   ARCH-###, ICD-###`).
+2. **Verify the Built Artifact**: Run integration/system checks against the
+   actual compiled/packaged release artifact in a target-representative
+   environment (not just host unit mocks), documenting any host-vs-target
+   differences and verifying compiler/build-introduced behavior on critical paths.
+3. **Gate — TRR**: Confirm `IT-###` pass, `ST`/`AT` procedures are reviewed,
+   and test environments match the release candidate.
 
 ### Phase 11: System Verification (`ST-###` <-> `HLR-###`)
+1. Run all `ST-###` verification cases (`Test`, `Analysis`, `Inspection`,
+   `Demonstration`) against every `HLR-###` (and any `SSR-###`/`HAZ-###`),
+   tagging tests `@trace ST-###, HLR-###`.
+2. Open a traceable defect ticket (`TKT-###`) for any failure before fixing,
+   and re-run impacted regressions.
 
-1. Execute all system verification cases (`ST-###`) in `tests/system/` (plus
-   any recorded `Analysis`, `Inspection`, or `Demonstration` evidence) against
-   every `HLR-###` (and any `SSR-###` / `HAZ-###` mitigations if present).
-2. Annotate system tests with `@trace ST-###, HLR-###`.
-3. Log any unexpected failure as a defect ticket (`TKT-###`) so fixes stay
-   traceable and trigger targeted regression reruns.
-
-### Phase 12: Acceptance Validation, Traceability Audit & Release Summary (`AT-###`, `VR-###`)
-
-1. Execute Acceptance Validation (`AT-###`) in `tests/acceptance/` against
-   `SYS-REQ-###` and `ConOps` operational scenarios in a representative
-   environment.
-2. Record verification and validation results (`VR-###`), coverage numbers,
-   static-analysis results, build commit hash, and any open defect dispositions
-   in `docs/v-model/09-verification-report.md` using
-   [`resources/templates/10-verification-report.md`](./resources/templates/10-verification-report.md).
-3. Update `docs/v-model/rtm.csv` so every requirement links end-to-end through
-   its `VR-###` record and status (`VERIFIED_PASS` / `VERIFIED_FAIL` /
-   `WAIVED`).
-4. Run the automated bidirectional traceability auditor:
+### Phase 12: Acceptance Validation, Release Manifests & Process Assurance (`AT-###`, `VR-###`)
+1. Execute `AT-###` against `SYS-REQ-###` and `ConOps` scenarios on the built
+   release artifact in a representative operational environment.
+2. Complete `docs/v-model/09-verification-report.md` from
+   [`resources/templates/10-verification-report.md`](./resources/templates/10-verification-report.md),
+   including:
+   - All `VR-###` results (independently reviewed for hidden workarounds)
+   - Coverage, static analysis, and config validation summaries
+   - **Product Configuration Manifest** (exact hashes/versions of shipped code,
+     config data, docs, and built artifacts)
+   - **Build & Verification Environment Manifest** (exact toolchain, runtime,
+     OS, dependency lockfiles, and test-tool versions for reproducibility)
+   - **Process Assurance Sign-Off** (confirming all planned gates, RFCs,
+     reviews, deviations, and defects were completed per `00-project-plan.md`)
+3. Update `docs/v-model/rtm.csv` and run the bidirectional traceability audit:
    ```bash
-   # Standard profile:
    python3 <skill-dir>/scripts/verify_traceability.py \
      --root . \
      --strict \
      --require-verified \
-     --format markdown
-
-   # Add --safety-critical when using High-Assurance or Aerospace Overlay:
-   python3 <skill-dir>/scripts/verify_traceability.py \
-     --root . \
-     --strict \
-     --require-verified \
-     --safety-critical \
      --format markdown
    ```
-5. Resolve all reported findings (missing trace links, dangling IDs, untraced
-   code/tests, dependency cycles, spike leaks, or unverified requirements).
-6. **Gate — FCA / PCA / Release**: Confirm all requirements are verified and
-   validated (FCA), artifacts and `rtm.csv` match the tagged commit/build hash
-   (PCA), and all required `TKT-###` tickets are `VERIFIED` and `CLOSED`.
+4. **Gate — FCA / PCA / Release**: Zero audit errors, manifests match the
+   tagged build, process assurance checklist passed, and release tickets closed.
 
 ---
 
-## Adapting to Existing Codebases (Brownfield)
+## Brownfield Adoption
 
-When adopting this skill on an existing repository:
-
-1. Record a starting baseline commit and select an Assurance Profile.
-2. Backfill `SYS-REQ`, `HLR`, `ARCH`/`ICD`, and `LLR` from existing docs and
-   code, tagging inferred requirements `[INFERRED — NEEDS REVIEW]`.
-3. Capture known risks and legacy gaps as `RSK-###` entries in
-   `03-derisk-and-hazard-plan.md`.
-4. Add `@trace` tags to existing `src/` and `tests/`, run
-   `verify_traceability.py` to surface gaps, and open `TKT-###` tickets to close
-   them incrementally.
+1. Freeze a baseline commit and select a rigor tier.
+2. Backfill `SYS-REQ`, `HLR`, `ARCH`/`ICD`, `LLR`, and `CFG` from existing
+   behavior, marking inferred items `[INFERRED — NEEDS REVIEW]`.
+3. Log legacy debt and unverified dependencies as `RSK-###`, add `@trace` tags,
+   audit gaps with `verify_traceability.py`, and close them via `RFC` + `TKT`.
 
 ---
 
-## Validation Checklist Before Declaring Completion
+## Completion Checklist
 
-- [ ] Assurance Profile (`Standard`, `High-Assurance`, or `Aerospace Overlay`) and gate tailoring recorded in `00-project-plan.md`
-- [ ] All applicable V-Model docs created: requirements, de-risk plan, architecture & ICD, technical guide, timeline, detailed design, verification plan, and verification report
-- [ ] Each change had an `RFC-###` created, socialized, and aligned before branching and committing
-- [ ] Issue tickets (`tickets/` or synced tracker) trace to requirements/design/risks and match actual status
-- [ ] Derived requirements (`DER-###`) are explicitly labeled with rationale *(plus `Safety-Impact` if `--safety-critical` profile is active)*
-- [ ] Production code (`src/`) has zero untraced files, zero dead code, and zero imports/references to `spikes/`
-- [ ] Static checks, tests, and coverage meet the targets set in `00-project-plan.md` *(plus any opted-in aerospace overlay criteria)*
-- [ ] `verify_traceability.py --root . --strict --require-verified` exits `0` *(with `--safety-critical` if applicable)*
-- [ ] `09-verification-report.md` and `rtm.csv` accurately match executed verification runs
+- [ ] Rigor tier, CM/RFC policy, and coverage targets set in `00-project-plan.md`
+- [ ] All V-Model docs, `CFG-###` specs (if used), `rtm.csv`, and tickets current
+- [ ] Every change had an `RFC-###` created, socialized, and aligned before branching
+- [ ] Requirements, Design, Code, Test, and Process Assurance checklists passed
+- [ ] Third-party/legacy dependencies pinned, isolated via `ICD-###`, and verified
+- [ ] Built artifact and configuration data verified in target-representative env
+- [ ] `src/` has zero untraced files, zero dead code, and zero `spikes/` references
+- [ ] `verify_traceability.py --root . --strict --require-verified` exits `0`
+- [ ] `09-verification-report.md` records `VR-###` results and reproducible Product + Environment manifests

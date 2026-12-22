@@ -1,4 +1,4 @@
-# Detailed Design Specification & Low-Level Requirements (LLR / DES)
+# Detailed Design Specification, Low-Level Requirements & Config Specs (LLR / DES / CFG)
 
 - **Document ID**: `SDD-LLR-001`
 - **Version**: `0.1.0`
@@ -15,16 +15,14 @@
 ### LLR-001: <Atomic Low-Level Requirement Title>
 
 - **Traces-To**: HLR-001, ARCH-001, ICD-001
-- **DAL** *(optional)*: `<N/A or A–E>`
 - **Verification-Method**: Test
 - **Status**: DRAFT
-- **Statement**: `evaluate_mode_guard(ch_a, ch_b)` shall return `MODE_SAFE` whenever `abs(ch_a.rate_x - ch_b.rate_x) > 500` mrad/s for `>= 5` consecutive 10 ms cycles.
+- **Statement**: `enforce_retry_deadline(started_at_ms, now_ms, cfg)` shall return `ABORT_TIMEOUT` whenever `now_ms - started_at_ms > cfg.upstream_timeout_ms`.
 - **Boundary-Conditions**:
-  - `diff == 500` mrad/s -> remains `NOMINAL` (threshold is strictly greater than)
-  - `diff == 501` mrad/s for 4 cycles -> remains `NOMINAL`
-  - `diff == 501` mrad/s for 5 cycles -> transitions to `SAFE`
-  - Overflow / `NaN` / null input -> immediate `FAULT_INVALID_INPUT` -> `SAFE`
-- **Acceptance-Criteria**: Verified via `UT-001` (normal, boundary, fault-injection) with 100% DAL-required coverage.
+  - `elapsed == upstream_timeout_ms` -> `ALLOW_RETRY` (threshold is strictly greater than)
+  - `elapsed == upstream_timeout_ms + 1` -> `ABORT_TIMEOUT`
+  - `now_ms < started_at_ms` (clock skew) or invalid `cfg` -> `ERR_INVALID_INPUT`
+- **Acceptance-Criteria**: Verified via `UT-001` (normal, boundary, fault-injection) meeting coverage targets.
 
 ---
 
@@ -34,48 +32,63 @@
 
 - **Traces-To**: ARCH-001, LLR-001
 - **Target-Source-File**: `src/<module>/<file>.<ext>`
-- **WCET-Budget**: `<= <X> us`
-- **Stack-Budget**: `<= <Y> bytes`
-- **Dynamic-Allocation**: `NONE (static state struct only)`
+- **Latency / Memory Budget**: `<= <X> ms`, `<= <Y> KiB`
 
 #### Data Structures & Invariants
 ```text
-struct ModeGuardState {
-    uint8_t consecutive_fault_cycles;  // range: 0..5, saturating
-    Mode    current_mode;              // INIT | NOMINAL | DEGRADED | SAFE
-    uint32_t latched_fault_mask;       // bitmask of active faults
+struct RetryGuardState {
+    uint8_t attempt_count;        // range: 0..cfg.max_retries
+    uint64_t started_at_ms;       // monotonic clock timestamp
+    GuardMode mode;               // ACTIVE | ABORTED | COMPLETED
 };
 ```
 
 #### State Transition Table / Algorithm
 | Current State | Guard Condition | Next State | Output / Side Effect |
 | :--- | :--- | :--- | :--- |
-| `NOMINAL` | `input_invalid` | `SAFE` | Set `FAULT_INPUT_INVALID` |
-| `NOMINAL` | `diff > 500` and `count + 1 < 5` | `NOMINAL` | `count++` |
-| `NOMINAL` | `diff > 500` and `count + 1 >= 5` | `SAFE` | `count = 5`, set `FAULT_IMU_DIVERGE` |
-| `NOMINAL` | `diff <= 500` | `NOMINAL` | `count = 0` |
-| `SAFE` | Any flight input | `SAFE` | Latch persists until authorized ground reset |
+| `ACTIVE` | `input_invalid` | `ABORTED` | Return `ERR_INVALID_INPUT` |
+| `ACTIVE` | `elapsed > timeout_ms` | `ABORTED` | Return `ERR_UPSTREAM_TIMEOUT` |
+| `ACTIVE` | `attempt_count >= max_retries` | `ABORTED` | Return `ERR_RETRY_EXHAUSTED` |
+| `ACTIVE` | `elapsed <= timeout_ms` | `ACTIVE` | Increment `attempt_count`, allow retry |
 
 ---
 
-## 3. Derived Detailed-Design Requirements (`DER-###`)
+## 3. Configuration & Parameter Data Specifications (`CFG-###`)
+
+> Specify every external config file, lookup table, or feature flag set in
+> `config/` that changes software behavior.
+
+### CFG-001: <Configuration / Parameter Set Name>
+
+- **Traces-To**: HLR-001, ARCH-001
+- **Config-File**: `config/<name>.yaml`
+- **Verification-Method**: Test + Inspection
+- **Validation-Policy**: Validated in CI and strictly at startup; invalid files fail fast with `ERR_INVALID_CONFIG`.
+
+| Key | Type | Units | Valid Range / Enum | Default / Fallback | Cross-Field Invariant |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `upstream_timeout_ms` | `int` | `ms` | `50..30000` | `500` | Must exceed per-attempt connect timeout |
+| `max_retries` | `int` | count | `0..5` | `3` | — |
+
+---
+
+## 4. Derived Detailed-Design Requirements (`DER-###`)
 
 ### DER-002: <Derived Low-Level Requirement>
 
 - **Traces-To**: DES-001
-- **Safety-Impact** *(optional; required with `--safety-critical`)*: SIA-NONE | HAZ-001
-- **DAL** *(optional)*: `<N/A or A–E>`
+- **Impact**: `<None / Affects reliability, timing, or HAZ-###>`
 - **Verification-Method**: Test | Analysis
-- **Statement**: `<Exact requirement on internal counter saturation, endianness helper, etc.>`
-- **Rationale**: `<Why required (and safety impact note if applicable)>`
+- **Statement**: `<Exact requirement on monotonic clock usage, counter saturation, etc.>`
+- **Rationale**: `<Why required and impact analysis>`
 
 ---
 
-## 4. CDR Sign-Off Checklist
+## 5. CDR Sign-Off Checklist
 
-- [ ] 100% of `HLR-###`, `ARCH-###`, and `ICD-###` (plus any `SSR-###`) decomposed into `LLR`/`DES`
-- [ ] Every `LLR-###` has explicit normal + boundary + error criteria
-- [ ] All `DER-###` documented with rationale *(and Safety Impact Assessments if applicable)*
-- [ ] Design conforms to the engineering rules in `05-technical-guide.md` *(e.g., static allocation / no recursion if DAL A–C overlay is active)*
-- [ ] `rtm.csv` updated with `LLR`/`DES` mappings
+- [ ] Architecture & Detailed Design Review Checklist passed (`engineering-and-review-standards.md`)
+- [ ] 100% of `HLR-###`, `ARCH-###`, and `ICD-###` (plus any `SSR-###`) decomposed into `LLR`/`DES`/`CFG`
+- [ ] Every `LLR-###` and `CFG-###` has explicit normal, boundary, and error criteria
+- [ ] All `DER-###` documented with rationale and impact review
+- [ ] `rtm.csv` updated with `LLR`/`DES`/`CFG` mappings
 - [ ] Approved by: `<Name / Role / Date>`

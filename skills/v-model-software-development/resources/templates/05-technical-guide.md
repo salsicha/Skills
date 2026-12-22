@@ -7,21 +7,22 @@
 
 ---
 
-## 1. Pinned Toolchain & Environment (`GUIDE-001`)
+## 1. Pinned Toolchain & Build Environment Manifest (`GUIDE-001`)
 
 - **Traces-To**: ARCH-001
 
-| Tool | Role | Exact Pinned Version | Qualification Level *(optional, DO-330)* |
+| Tool / Component | Role | Exact Pinned Version / Digest | Verification / Sanity Check |
 | :--- | :--- | :--- | :--- |
-| Compiler / Runtime | Build | `<e.g., Python 3.12.7 / rustc 1.82.0 / gcc 13.2.1>` | N/A |
-| Build System | Reproducible Build | `<e.g., uv / Cargo / CMake 3.29.3>` | N/A |
-| Static Analyzer | Lint & Checks | `<e.g., ruff + mypy / clippy / clang-tidy>` | N/A *(or TQL-5)* |
-| Test & Coverage | V&V Execution | `<e.g., pytest + coverage.py / Unity + gcovr>` | N/A *(or TQL-5)* |
-| Trace Auditor | RTM Audit | `verify_traceability.py` | N/A *(or TQL-5)* |
+| OS / Base Image | Build & Test Host | `<e.g., macOS 15.x / debian:bookworm-slim@sha256:...>` | Pinned digest |
+| Compiler / Runtime | Build | `<e.g., Python 3.12.7 / rustc 1.82.0 / gcc 13.2.1>` | Version check in CI |
+| Build / Package Tool | Reproducible Build | `<e.g., uv 0.5.x / Cargo / CMake 3.29.3>` | Lockfile committed |
+| Static Analyzer | Lint & Type Checks | `<e.g., ruff + mypy / clippy / clang-tidy>` | Golden negative check |
+| Test & Coverage | V&V Execution | `<e.g., pytest + coverage.py / cargo test>` | Fault-injection smoke check |
+| Trace Auditor | RTM Audit | `verify_traceability.py` | Verified on test fixtures |
 
 ### Reproducible Setup Commands
 ```bash
-# Exact commands to provision environment and verify tool versions
+# Exact commands to provision environment, verify tool versions, and install locked deps
 ```
 
 ---
@@ -29,29 +30,25 @@
 ## 2. Coding Standard & Engineering Rules (`GUIDE-002`)
 
 - **Traces-To**: ARCH-001
-- **Base Standard**: `<Idiomatic language guide | MISRA C/C++ | NASA Power of 10 | Strict Rust | Typed Python>`
+- **Base Standard**: `<Idiomatic project style / strict static profile>`
 - **Project Rules**:
-  1. Clean builds with warnings addressed (warnings-as-errors recommended).
-  2. Explicit input validation, error handling, and overflow/`NaN`/`null` guards.
-  3. Clear physical units on domain variables/types where applicable (e.g., `_ms`, `_mrad_s`, `_bytes`).
-  4. Small, modular, easily unit-testable functions with zero unexplained dead code.
-  5. *(Optional — Aerospace / DAL A–C overlay only)*: No recursion, statically bounded loops, and no dynamic heap allocation after initialization.
+  1. Clean builds with warnings treated as errors (`-Werror` / strict lint & type checks).
+  2. Explicit input validation at every `ICD-###` boundary, explicit error handling, and overflow/`NaN`/`null` guards.
+  3. Explicit units on domain variables/types where applicable (e.g., `_ms`, `_bytes`, `_usd_cents`).
+  4. Small, composable, reviewable functions with zero dead or unexplained code.
+  5. *(High-Criticality tier)*: Avoid recursion, bound all loops and resource pools, and enforce deterministic timeouts/isolation.
 
 ---
 
-## 3. Traceability Annotation Convention (`GUIDE-003`)
+## 3. Traceability & Configuration Data Convention (`GUIDE-003`)
 
 - **Traces-To**: ARCH-001
-- Every source file and critical function in `src/` MUST include:
+- Every source file in `src/` MUST include `@trace LLR-###, ARCH-###, DES-###` (or `@trace-exempt <reason>` for non-behavioral boilerplate).
+- Every test file in `tests/` MUST include `@trace UT-###, LLR-###` (or `IT`/`ST`/`AT` counterparts).
+- Every parameter/config file in `config/` MUST be traced to `CFG-###` (via `# @trace CFG-###` or `rtm.csv` + checksum) and validated against its schema in CI and on load.
+- Every branch requires a socialized `RFC-###` before creation; every commit includes:
   ```text
-  @trace LLR-###, ARCH-###, DES-###
-  ```
-- Every test file and test case in `tests/` MUST include:
-  ```text
-  @trace UT-###, LLR-###   # or IT-###/ARCH-###, ST-###/HLR-###, AT-###/SYS-REQ-###
-  ```
-- Every commit MUST include trailers:
-  ```text
+  RFC: RFC-###
   Ticket: TKT-###
   Traces-To: LLR-###, ARCH-###
   ```
@@ -66,14 +63,14 @@
 # 1. Clean reproducible build
 <build command>
 
-# 2. Static analysis & formatting check
-<lint / static-analysis command>
+# 2. Static analysis, lint, formatting & config schema validation
+<lint / static-analysis / config-check command>
 
-# 3. Unit tests + structural coverage (Statement / Decision / MC/DC)
+# 3. Unit & config tests + coverage
 <unit test & coverage command>
 
-# 4. Integration, System & Acceptance tests (SIL / PIL / HIL)
-<integration / system / acceptance test commands>
+# 4. Integration, System & Acceptance tests against the built artifact
+<built-artifact test commands>
 
 # 5. Bidirectional traceability audit
 python3 <path-to-skill>/scripts/verify_traceability.py --root . --strict --require-verified
@@ -81,8 +78,9 @@ python3 <path-to-skill>/scripts/verify_traceability.py --root . --strict --requi
 
 ---
 
-## 5. Runtime, Staging & Hardware Test Setup (`GUIDE-005`) *(as applicable)*
+## 5. Target-Representative Execution & Artifact Packaging (`GUIDE-005`)
 
 - **Traces-To**: ICD-001
-- Document simulator setup, target flashing procedure, hardware-in-the-loop
-  interlocks, calibration prerequisites, and artifact/log archiving paths.
+- Document how to build the release artifact (binary, container image, package),
+  stand up the target-representative test environment, verify real dependencies
+  and `config/` files, and capture checksums for the release manifests.

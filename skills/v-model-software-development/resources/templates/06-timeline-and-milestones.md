@@ -64,8 +64,8 @@
 | `6.0` | System Verification, Validation & Audit | `MS-006` | `TKT-020..` | `<Xd>` | `5.0` | Yes |
 
 > **Scheduling Tip**: Size dedicated Verification & Validation time to match
-> system criticality (e.g., 25%–35% for typical `Standard` projects; 40%–60% is
-> common if targeting aerospace safety-critical DAL A–C programs).
+> system criticality (e.g., 25%–35% for `Standard` projects; 40%–50%+ for
+> `High-Criticality` systems).
 
 ---
 

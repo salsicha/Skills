@@ -1,12 +1,11 @@
 # TKT-001: <Short Imperative Ticket Title>
 
-- **Type**: FEATURE | DESIGN | SPIKE | VERIFICATION | DEFECT/PR | CHANGE_REQUEST
+- **Type**: FEATURE | DESIGN | SPIKE | VERIFICATION | DEFECT | CHANGE_REQUEST
 - **Status**: BACKLOG | READY | IN_PROGRESS | IN_REVIEW | VERIFIED | CLOSED
 - **Priority**: P0-CRITICAL | P1-HIGH | P2-MEDIUM | P3-LOW
-- **DAL** *(optional)*: `<N/A or A–E>`
 - **Milestone**: MS-004
 - **Owner**: `<assignee>`
-- **Reviewer**: `<reviewer (independent from Owner under High-Assurance / DAL A–B)>`
+- **Reviewer**: `<reviewer (independent from Owner for High-Criticality)>`
 - **Traces-To**: HLR-001, ARCH-001, LLR-001
 - **Depends-On**: `<NONE or TKT-###>`
 - **External-Tracker-Ref**: `<Optional: GitHub #12 / JIRA-123>`
@@ -16,36 +15,37 @@
 ## 1. Objective & Scope
 
 Concise description of the work required, referencing exact specification
-sections (`HLR`, `ARCH`, `ICD`, `LLR`, `DES`, or `RSK`).
+sections (`HLR`, `ARCH`, `ICD`, `LLR`, `DES`, `CFG`, or `RSK`).
 
 ---
 
 ## 2. Definition of Ready (DoR)
 
-- [ ] Parent requirements (`HLR`/`SSR`/`LLR`/`ARCH`) are baselined
+- [ ] Parent requirements (`HLR`/`SSR`/`LLR`/`ARCH`/`CFG`) are baselined
 - [ ] `RFC-###` created, socialized, and aligned before creating a branch or committing
 - [ ] All blocking `Depends-On` tickets are `VERIFIED` or `CLOSED`
 - [ ] Verification criteria (`UT`/`IT`/`ST`/`AT` IDs) are defined
-- [ ] Safety impact assessed (if Change Request or Defect/PR)
+- [ ] Change impact & regression scope assessed (if Change Request or Defect)
 
 ---
 
 ## 3. Implementation & Change Impact Notes
 
-- **Target Files**: `src/...`, `tests/...`, `docs/v-model/...`
-- **Derived Requirements Added**: `<NONE or DER-### with Safety Impact>`
+- **RFC**: `RFC-001`
+- **Target Files**: `src/...`, `config/...`, `tests/...`, `docs/v-model/...`
+- **Derived Requirements Added**: `<NONE or DER-### with Impact review>`
 - **Regression Scope**: `<UT/IT/ST/AT IDs that must re-execute>`
 
 ---
 
 ## 4. Definition of Done (DoD) & Verification Evidence
 
-- [ ] Code/artifact conforms to `05-technical-guide.md`
-- [ ] All modified `src/` and `tests/` carry valid `@trace` tags
-- [ ] Lint / static analysis checks pass
-- [ ] Peer review completed *(independent reviewer if required by profile)* (Reviewer: `<name>`, Date: `<date>`)
+- [ ] Code & config artifacts conform to `05-technical-guide.md` with zero unwaived warnings
+- [ ] All modified `src/`, `config/`, and `tests/` carry valid trace links
+- [ ] Static analysis, lint, and config schema checks pass
+- [ ] Code Review Checklist AND Test Review Checklist passed (Reviewer: `<name>`, Date: `<date>`)
 - [ ] Required tests executed and passing (`Verifies`: `UT-001`)
-- [ ] Test coverage meets the target in `00-project-plan.md`
+- [ ] Coverage meets the target in `00-project-plan.md`
 - [ ] `rtm.csv` and `09-verification-report.md` updated
 - [ ] `verify_traceability.py --root . --strict` exits `0`
 

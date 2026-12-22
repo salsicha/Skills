@@ -2,11 +2,10 @@
 """Bidirectional V-Model Requirements Traceability Auditor.
 
 Zero-dependency Python 3 utility for validating end-to-end V-Model traceability
-across requirements, risks, optional hazards, architecture, ICDs, detailed
-design, tickets, production source code, tests, verification results, and the
-master Requirements Traceability Matrix (rtm.csv). Pass --safety-critical to
-also enforce safety-critical/aerospace overlay checks (e.g., mandatory
-Safety-Impact assessments on derived DER-### requirements).
+across requirements, risks, optional critical failure modes, architecture,
+ICDs, detailed design, configuration specs (CFG), RFCs, tickets, production
+source code, configuration data files, tests, verification results, and the
+master Requirements Traceability Matrix (rtm.csv).
 
 Exit codes:
   0 - Audit passed (0 errors; and 0 warnings when --strict is set)
@@ -43,6 +42,7 @@ CANONICAL_PREFIXES = (
     "RFC",
     "LLR",
     "DES",
+    "CFG",
     "DER",
     "UT",
     "IT",
@@ -59,6 +59,7 @@ HEADING_ID_RE = re.compile(
 META_BULLET_RE = re.compile(r"^\s*-\s+\*\*([A-Za-z0-9_\-/ ]+)\*\*\s*:\s*(.+?)\s*$")
 META_PLAIN_RE = re.compile(r"^\s*-\s+([A-Za-z][A-Za-z0-9_\-/ ]{1,30})\s*:\s*(.+?)\s*$")
 TRACE_TAG_RE = re.compile(r"@trace\b([^\n\r*]*)")
+JSON_TRACE_RE = re.compile(r'"_trace"\s*:\s*(\[[^\]]*\]|"[^"]*")')
 TRACE_EXEMPT_RE = re.compile(r"@trace-exempt\b")
 SPIKE_REF_RE = re.compile(
     r"(?:^|[\s\"'(/<])spikes/|(?:\b(?:from|import|use)\s+spikes(?:\b|\.|::))"
@@ -323,10 +324,11 @@ def validate_rtm_csv(
     rtm_path: Path,
     root: Path,
     artifacts: Dict[str, Artifact],
-    has_src_files: bool,
+    has_artifact_files: bool,
     findings: List[Finding],
-) -> Set[str]:
+) -> Tuple[Set[str], Set[str]]:
     covered_in_rtm: Set[str] = set()
+    rtm_artifact_files: Set[str] = set()
     if not rtm_path.exists():
         findings.append(
             Finding(
@@ -336,7 +338,7 @@ def validate_rtm_csv(
                 "Master RTM CSV file not found",
             )
         )
-        return covered_in_rtm
+        return covered_in_rtm, rtm_artifact_files
 
     required_cols = {
         "sys_req_id",
@@ -356,7 +358,7 @@ def validate_rtm_csv(
         reader = csv.DictReader(fh)
         if reader.fieldnames is None:
             findings.append(Finding("ERROR", "RTM_SCHEMA", rel_rtm, "RTM CSV is empty"))
-            return covered_in_rtm
+            return covered_in_rtm, rtm_artifact_files
 
         missing_cols = required_cols - set(reader.fieldnames)
         if missing_cols:
@@ -368,7 +370,7 @@ def validate_rtm_csv(
                     f"RTM CSV missing required columns: {', '.join(sorted(missing_cols))}",
                 )
             )
-            return covered_in_rtm
+            return covered_in_rtm, rtm_artifact_files
 
         for row_idx, row in enumerate(reader, start=2):
             row_label = f"{rel_rtm}:L{row_idx}"
@@ -397,10 +399,11 @@ def validate_rtm_csv(
                         )
 
             code_col = (row.get("code_artifacts") or "").strip()
-            if has_src_files and code_col and code_col.upper() not in ("N/A", "NONE", "TBD"):
+            if code_col and code_col.upper() not in ("N/A", "NONE", "TBD"):
                 for entry in [c.strip() for c in code_col.split(";") if c.strip()]:
                     file_part = entry.split("::")[0].strip()
-                    if not (root / file_part).exists():
+                    rtm_artifact_files.add(file_part)
+                    if has_artifact_files and not (root / file_part).exists():
                         findings.append(
                             Finding(
                                 "ERROR",
@@ -410,9 +413,9 @@ def validate_rtm_csv(
                             )
                         )
 
-    # Ensure every HLR, SSR, LLR, DER appears in RTM
+    # Ensure every HLR, SSR, LLR, CFG, DER appears in RTM
     for art_id, art in sorted(artifacts.items()):
-        if art.prefix in ("HLR", "SSR", "LLR", "DER") and art_id not in covered_in_rtm:
+        if art.prefix in ("HLR", "SSR", "LLR", "CFG", "DER") and art_id not in covered_in_rtm:
             findings.append(
                 Finding(
                     "ERROR",
@@ -422,7 +425,42 @@ def validate_rtm_csv(
                 )
             )
 
-    return covered_in_rtm
+    return covered_in_rtm, rtm_artifact_files
+
+
+def scan_config_directory(
+    directory: Path,
+    root: Path,
+    rtm_files: Set[str],
+    findings: List[Finding],
+) -> Dict[str, Set[str]]:
+    config_traces: Dict[str, Set[str]] = {}
+    for fpath in iter_code_files(directory):
+        rel_path = str(fpath.relative_to(root))
+        try:
+            text = fpath.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+
+        is_exempt = bool(TRACE_EXEMPT_RE.search(text))
+        found_ids: Set[str] = set()
+        for match in TRACE_TAG_RE.finditer(text):
+            found_ids.update(extract_ids(match.group(1)))
+        for match in JSON_TRACE_RE.finditer(text):
+            found_ids.update(extract_ids(match.group(1)))
+
+        config_traces[rel_path] = found_ids
+
+        if not found_ids and not is_exempt and rel_path not in rtm_files:
+            findings.append(
+                Finding(
+                    "ERROR",
+                    "UNTRACED_CONFIG",
+                    rel_path,
+                    "Config file has no @trace / _trace annotation, is not @trace-exempt, and is not listed in rtm.csv",
+                )
+            )
+    return config_traces
 
 
 def audit_project(
@@ -430,10 +468,10 @@ def audit_project(
     docs_dir: Path,
     tickets_dir: Path,
     src_dir: Path,
+    config_dir: Path,
     tests_dir: Path,
     rtm_path: Path,
     require_verified: bool,
-    safety_critical: bool = False,
 ) -> Dict[str, object]:
     findings: List[Finding] = []
     artifacts: Dict[str, Artifact] = {}
@@ -547,6 +585,10 @@ def audit_project(
         "ICD": ({"SYS-REQ", "HLR", "SSR", "ARCH", "DER"}, "ICD must trace backward to SYS-REQ/HLR/SSR/ARCH/DER"),
         "LLR": ({"HLR", "SSR", "ARCH", "ICD", "DER"}, "LLR must trace backward to HLR/SSR/ARCH/ICD/DER"),
         "DES": ({"ARCH", "LLR", "ICD", "DER"}, "DES must trace backward to ARCH/LLR/ICD/DER"),
+        "CFG": (
+            {"SYS-REQ", "HLR", "SSR", "ARCH", "ICD", "LLR", "DES", "DER"},
+            "CFG must trace backward to an upstream requirement, architecture, ICD, or design ID",
+        ),
         "DER": ({"ARCH", "DES", "ADR", "LLR"}, "DER must trace backward to ARCH/DES/ADR/LLR"),
         "SPIKE": ({"RSK", "ARCH", "HLR", "HAZ"}, "SPIKE must trace backward to RSK/ARCH/HLR/HAZ"),
         "RFC": (
@@ -562,20 +604,6 @@ def audit_project(
             if not any(id_prefix(p) in allowed_parents for p in parent_pool):
                 findings.append(Finding("ERROR", "ORPHAN_ARTIFACT", art_id, msg))
 
-        if art.prefix == "DER" and safety_critical:
-            sia_ok = ("SIA-NONE" in art.safety_impact_raw.upper()) or any(
-                id_prefix(x) == "HAZ" for x in art.safety_impact_ids
-            )
-            if not sia_ok:
-                findings.append(
-                    Finding(
-                        "ERROR",
-                        "DERIVED_SAFETY_IMPACT",
-                        art_id,
-                        "Derived requirement (DER) must declare Safety-Impact: SIA-NONE or a valid HAZ-### (--safety-critical)",
-                    )
-                )
-
         if art.prefix == "TKT":
             if not (art.traces_to or art.verifies or art.milestone):
                 findings.append(
@@ -589,8 +617,8 @@ def audit_project(
 
         # Verification artifact backward rules
         verify_rules: Dict[str, Tuple[Set[str], str]] = {
-            "UT": ({"LLR", "DES", "DER"}, "UT must verify at least one LLR, DES, or DER"),
-            "IT": ({"ARCH", "ICD"}, "IT must verify at least one ARCH or ICD"),
+            "UT": ({"LLR", "DES", "DER", "CFG"}, "UT must verify at least one LLR, DES, DER, or CFG"),
+            "IT": ({"ARCH", "ICD", "CFG"}, "IT must verify at least one ARCH, ICD, or CFG"),
             "ST": ({"HLR", "SSR", "HAZ", "DER"}, "ST must verify at least one HLR, SSR, HAZ, or DER"),
             "AT": ({"SYS-REQ", "HAZ"}, "AT must verify at least one SYS-REQ or HAZ"),
             "VR": ({"UT", "IT", "ST", "AT"}, "VR must verify at least one UT, IT, ST, or AT"),
@@ -700,6 +728,7 @@ def audit_project(
 
     verification_expectations = [
         ("LLR", {"UT"}, "LLR"),
+        ("CFG", {"UT", "IT"}, "CFG"),
         ("ARCH", {"IT"}, "ARCH"),
         ("ICD", {"IT"}, "ICD"),
         ("HLR", {"ST"}, "HLR"),
@@ -748,8 +777,22 @@ def audit_project(
     # 7. Dependency cycle check
     detect_dependency_cycles(artifacts, findings)
 
-    # 8. RTM CSV check
-    validate_rtm_csv(rtm_path, root, artifacts, has_src_files, findings)
+    # 8. RTM CSV check & config directory scan
+    _, rtm_artifact_files = validate_rtm_csv(
+        rtm_path, root, artifacts, has_src_files or config_dir.exists(), findings
+    )
+    config_traces = scan_config_directory(config_dir, root, rtm_artifact_files, findings)
+    for fpath, ids in config_traces.items():
+        for ref_id in ids:
+            if ref_id not in artifacts:
+                findings.append(
+                    Finding(
+                        "ERROR",
+                        "DANGLING_CONFIG_TRACE",
+                        fpath,
+                        f"@trace/_trace references undefined ID '{ref_id}'",
+                    )
+                )
 
     # Summary counts
     counts_by_prefix: Dict[str, int] = defaultdict(int)
@@ -765,6 +808,7 @@ def audit_project(
             "total_artifacts": len(artifacts),
             "counts_by_prefix": dict(sorted(counts_by_prefix.items())),
             "source_files_scanned": len(src_traces),
+            "config_files_scanned": len(config_traces),
             "test_files_scanned": len(test_traces),
             "errors": len(errors),
             "warnings": len(warnings),
@@ -795,6 +839,7 @@ def render_markdown(report: Dict[str, object]) -> str:
         f"- **Verdict**: **{verdict}** (`{summary['errors']}` errors, `{summary['warnings']}` warnings)",
         f"- **Total Artifacts Indexed**: `{summary['total_artifacts']}`",
         f"- **Source Files Scanned**: `{summary['source_files_scanned']}`",
+        f"- **Config Files Scanned**: `{summary['config_files_scanned']}`",
         f"- **Test Files Scanned**: `{summary['test_files_scanned']}`",
         "",
         "## Artifact Inventory",
@@ -836,17 +881,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--docs-dir", default="docs/v-model", help="Relative path to V-Model docs")
     parser.add_argument("--tickets-dir", default="tickets", help="Relative path to issue tickets")
     parser.add_argument("--src-dir", default="src", help="Relative path to production source code")
+    parser.add_argument("--config-dir", default="config", help="Relative path to versioned parameter/config data")
     parser.add_argument("--tests-dir", default="tests", help="Relative path to tests")
     parser.add_argument("--rtm", default="docs/v-model/rtm.csv", help="Relative path to master RTM CSV")
     parser.add_argument(
         "--require-verified",
         action="store_true",
         help="Treat missing verification cases, unlinked test code, or missing PASS VR records as errors",
-    )
-    parser.add_argument(
-        "--safety-critical",
-        action="store_true",
-        help="Enable optional safety-critical/aerospace overlay checks (e.g., mandatory Safety-Impact on DER-###)",
     )
     parser.add_argument(
         "--strict",
@@ -871,10 +912,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         docs_dir=root / args.docs_dir,
         tickets_dir=root / args.tickets_dir,
         src_dir=root / args.src_dir,
+        config_dir=root / args.config_dir,
         tests_dir=root / args.tests_dir,
         rtm_path=root / args.rtm,
         require_verified=args.require_verified,
-        safety_critical=args.safety_critical,
     )
 
     if args.format == "json":
