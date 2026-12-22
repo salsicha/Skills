@@ -63,9 +63,11 @@ Every stage below serves four foundational principles:
    Moveable Feast* / *Death in the Afternoon*). **This is how "truth" works**:
    ask *"what does the character know that no one has ever heard before?"* and
    *"what do I (the narrator) know that no one has ever heard before?"* Reveal
-   these truths through the course of the story. Write from the *one truest
-   sentence you know*, and build an **iceberg** of deep detail in Stage 2 so
-   omissions carry felt weight—never leaving a false note.
+   these truths through the course of the story. **Stories (for the character)
+   end with a new knowledge "truth" the reader has never heard before, and
+   hopefully the reader and narrator will also find new knowledge.** Write from
+   the *one truest sentence you know*, and build an **iceberg** of deep detail
+   in Stage 2 so omissions carry felt weight—never leaving a false note.
 3. **The "But / Therefore" Engine (Trey Parker & Matt Stone)**: Never stitch a
    story together with *"and then … and then …"*. Connect every beat with
    **"but"** (complication, reversal, opposing will) or **"therefore"** (direct
@@ -145,8 +147,9 @@ before entering Stage 4:
    in this scene? What does each person want, and what contradicts that desire?
    **Be empathetic**—understand every character (including the antagonist) from
    the inside so their choices feel human and true.
-3. **Decide how their story should end**: Anchor the ending bookend—how do
-   these characters transform, pay the price, or land (for now)?
+3. **Decide how their story should end**: Anchor the ending bookend—what new
+   knowledge "truth" (never heard before by the reader) does the character
+   reach, and how do they transform or land (for now)?
 4. **Build out the bridge**: Now that you have the characters and bookends,
    continue through the workflow below—gather telling details (Stage 2 as
    needed), identify the important events (Stage 4), sequence them via `but /
@@ -220,8 +223,11 @@ end feels clearer right now — start there.**
 - **If starting with the ending**: Find the image, decision, realization,
   reversal, punchline, or quiet shift where the story *actually lands* (often
   one or two beats *earlier* than the writer's first instinct — cut the speech
-  explaining the moral). Then work backward to ask: *Where must the character
-  or reader start so that ending feels both surprising and inevitable?*
+  explaining the moral). **Stories (for the character) end with a new knowledge
+  "truth" the reader has never heard before, and hopefully the reader and
+  narrator will also find new knowledge.** Then work backward: *Where must the
+  character or reader start so that ending feels both surprising and
+  inevitable?*
 - **If starting with the beginning**: **Skip the tour, start with something
   that makes the reader ask a question.** Cut the guided tour of setting,
   backstory, family tree, or morning routine; drop straight into the latest
@@ -237,7 +243,8 @@ end feels clearer right now — start there.**
 
 - **Gate Check**: The beginning skips the tour, establishes the tension, and
   makes the reader ask a question immediately; the ending delivers a resonant
-  change or reframe that mirrors, pays off, or inverts it.
+  change and a new knowledge "truth" the reader has never heard before (ideally
+  unlocking new knowledge for the reader and narrator too).
 
 ### Stage 4: Identify the Episodes and Main Events
 

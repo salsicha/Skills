@@ -18,7 +18,9 @@ Use these when the writer is inventing a story from a blank page:
   stepping **empathetically** into their shoes — why does their side feel
   completely justified to *them*?
 - **The ending bookend**: Given who these people are and what they want, how
-  should their story end? What has flipped or transformed by the final image?
+  should their story end? What **new knowledge "truth"** (that the reader has
+  never heard before) does the character arrive at—and what new knowledge might
+  the narrator and reader discover too?
 - Once the characters and bookends exist, jump cleanly to **Stage 4** (main
   events) and **Stage 5** (sequencing + five-part outline), pulling in extra
   Stage 2 telling details wherever a character needs sharper focus.
@@ -84,6 +86,9 @@ Use these when the writer is inventing a story from a blank page:
 ## Stage 3: Anchoring Ending and Beginning (In Either Order)
 
 ### Starting at the Ending
+- What **new knowledge "truth"** (that the reader has never heard before) does
+  the character arrive at by the end — and what new knowledge might the reader
+  and narrator discover alongside them?
 - What is the last image, sound, or line you want echoing in the reader's head
   five seconds after they stop reading?
 - Wait — what happens *one beat before* that ending? What happens if we cut the

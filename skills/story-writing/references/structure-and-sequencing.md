@@ -26,9 +26,12 @@ beginning. Aim for one of these proven **deltas**:
 > mailbox with oven mitts"*) — readers gladly absorb context *after* they have
 > a question they want answered.
 >
-> **Ending Rule of Thumb**: Stop at the *resonance point*, not the *debrief*.
-> Once the emotional or narrative shift occurs, resist adding an explanatory
-> bow (*"And that's when I learned that family really is everything."*).
+> **Ending Rule of Thumb**: **Stories (for the character) end with a new
+> knowledge "truth" the reader has never heard before, and hopefully the reader
+> and narrator will also find new knowledge.** Stop at the *resonance point*
+> where that truth clicks into place, not the *debrief* — resist adding an
+> explanatory bow (*"And that's when I learned that family really is
+> everything."*).
 
 ---
 

@@ -39,6 +39,8 @@
   - *Question sparked*: `<the immediate question the reader wants answered>`
 - **Where they end up (for now) (Flipped Ending)**:
   - `<Final image, choice, reframe, or line>`
+  - *New knowledge "truth" reached (character)*: `<the truth the character arrives at that the reader has never heard before>`
+  - *New knowledge unlocked (reader & narrator)*: `<what fresh truth the narrator and reader discover alongside them>`
 - **The Flip / Delta**:
   - *From*: `<starting state / belief / relationship / meaning>`
   - *To*: `<ending state / belief / relationship / meaning>`
