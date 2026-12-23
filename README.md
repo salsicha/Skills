@@ -11,7 +11,7 @@ Codex, Cursor, and other `agentskills.io`-compatible agents).
 | Skill | Description | Path |
 | :--- | :--- | :--- |
 | **`v-model-software-development`** | General-purpose, high-rigor V-Model software development framework covering requirements planning, de-risk planning & quarantined spikes, architecture & ICD design, third-party dependency isolation, technical guide creation, timeline & milestone planning, traceable issue tickets, pre-branch RFC socialization, detailed design, configuration data & built-artifact verification, structured review checklists (requirements, design, code, tests, process assurance), reproducible release manifests, full V&V, and automated 100% bidirectional traceability. | [`skills/v-model-software-development/`](./skills/v-model-software-development/SKILL.md) |
-| **`story-writing`** | Literary collaborator, developmental editor, creative writing partner, and critical reader for publishable literary fiction, operating in explicit modes (`DISCOVER`, `DESIGN`, `EXPERIMENT`, `DRAFT`, `CRITIQUE`, `REVISE`, `LINE EDIT`, `PROOFREAD`). | [`skills/story-writing/`](./skills/story-writing/SKILL.md) |
+| **`story-writing`** | Literary collaborator, developmental editor, creative writing partner, and critical reader for publishable literary fiction, operating in explicit modes (`DISCOVER`, `DESIGN`, `EXPERIMENT`, `SIMULATE`, `DRAFT`, `CRITIQUE`, `REVISE`, `LINE EDIT`, `PROOFREAD`). | [`skills/story-writing/`](./skills/story-writing/SKILL.md) |
 
 ---
 
